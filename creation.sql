@@ -130,12 +130,34 @@ BEGIN
     DECLARE montant DECIMAL(15,2);
     DECLARE total DECIMAL(20,2);
     declare mes varchar(255);
-    declare budgetCampagne DECIMAL(10,2);
     SELECT montant_budget INTO montant FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
     SELECT SUM(budget) INTO total FROM CAMPAGNE WHERE MONTH(date_debut)=MONTH(NEW.date_debut) AND YEAR(date_debut)=YEAR(NEW.date_debut);
     if total+new.budget>montant then
-        set mes = concat ('nouvelle campagne impossible, vous dépassez le budget de ',(total+new.budget)-montant,'€');
+        set mes = concat ('nouvelle campagne impossible, vous dépassez le budget mensuel de ',(total+new.budget)-montant,'€');
         signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
     end if;
 END |
 delimiter ;
+
+DELIMITER |
+
+CREATE TRIGGER verif_habilitation_mobiliser
+BEFORE INSERT ON MOBILISER
+FOR EACH ROW
+BEGIN
+    -- Vérifie si le chercheur possède AU MOINS une habilitation requise
+    IF NOT EXISTS (
+        SELECT 1
+        FROM APPARTINIR A
+        JOIN REQUERIR R ON A.idPlate = R.idPlate
+        JOIN POSSEDER P ON R.idH = P.idH
+        WHERE A.id_campagne = NEW.id_campagne
+          AND P.idChercheur = NEW.idChercheur
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Erreur : le chercheur doit avoir au moins une habilitation requise pour travailler sur cette campagne.';
+    END IF;
+END |
+
+DELIMITER ;
+
