@@ -10,7 +10,7 @@ create table PLATEFORME(
     idPlate int,
     nom varchar(50),
     nbPers int,
-    coût_par_jour DECIMAL(15,2),
+    cout_par_jour DECIMAL(15,2),
     maintenance int,
     idH int,
     primary key(idPlate)
@@ -52,7 +52,7 @@ create table MOBILISER(
     primary key(idChercheur,id_campagne)
 );
 
-create table APPARTINIR(
+create table APPARTENIR(
     id_campagne int,
     idPlate int,
     primary key(id_campagne,idPlate)
@@ -124,8 +124,40 @@ ALTER TABLE NECCESITER ADD FOREIGN KEY(idMaintenance) REFERENCES MAINTENANCE(idM
 ALTER TABLE NECCESITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
 
 
+DELIMITER |
+CREATE FUNCTION total_budget_mois(mois INT, annee INT)
+RETURNS DECIMAL(20,2)
+DETERMINISTIC
+BEGIN
+    DECLARE total DECIMAL(20,2);
+    SELECT IFNULL(SUM(budget), 0) INTO total
+    FROM CAMPAGNE
+    WHERE MONTH(date_debut) = mois AND YEAR(date_debut) = annee;
+    RETURN total;
+END |
+DELIMITER ;
+
+
+
 delimiter |
 CREATE TRIGGER ajoutCampagneArgent BEFORE INSERT ON CAMPAGNE FOR EACH ROW
+BEGIN
+    DECLARE montant DECIMAL(15,2);
+    DECLARE total DECIMAL(20,2);
+    declare mes varchar(255);
+    SELECT montant_budget INTO montant FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
+    SELECT total_budget_mois(MONTH(NEW.date_debut), YEAR(NEW.date_debut)) INTO total;
+    if total+new.budget>montant then
+        set mes = concat ('nouvelle campagne impossible, vous dépassez le budget mensuel de ',(total+new.budget)-montant,'€');
+        signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
+    end if;
+END |
+delimiter ;
+
+
+
+delimiter |
+CREATE TRIGGER updateCampagneArgent BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
 BEGIN
     DECLARE montant DECIMAL(15,2);
     DECLARE total DECIMAL(20,2);
@@ -139,27 +171,58 @@ BEGIN
 END |
 delimiter ;
 
-DELIMITER |
 
-CREATE TRIGGER verif_habilitation_mobiliser
-BEFORE INSERT ON MOBILISER
-FOR EACH ROW
+DELIMITER |
+CREATE TRIGGER ajoutCoutChercheur BEFORE INSERT ON MOBILISER FOR EACH ROW
 BEGIN
-    -- Vérifie si le chercheur possède AU MOINS une habilitation requise
+    UPDATE CAMPAGNE set budget=budget+
+    (select salaire_par_jour from CHERCHEUR where idChercheur=new.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER ajoutCoutPlate BEFORE INSERT ON CAMPAGNE FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (select cout_par_jour from PLATEFORME where idPlate=new.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER ajoutCoutMateriel BEFORE INSERT ON UTILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (CEIL((select duree_jour from CAMPAGNE where id_campagne=new.id_campagne)/(select dureeJoure from MATERIEL where idMat=new.idMat))
+    *
+    (select prix from MATERIEL where idMat=new.idMat))
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+
+DELIMITER |
+CREATE TRIGGER verif_habilitation_mobiliser BEFORE INSERT ON MOBILISER FOR EACH ROW
+BEGIN
     IF NOT EXISTS (
-        SELECT 1
-        FROM APPARTINIR A
-        JOIN REQUERIR R ON A.idPlate = R.idPlate
-        JOIN POSSEDER P ON R.idH = P.idH
-        WHERE A.id_campagne = NEW.id_campagne
-          AND P.idChercheur = NEW.idChercheur
-    ) THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'Erreur : le chercheur doit avoir au moins une habilitation requise pour travailler sur cette campagne.';
+        SELECT *
+        FROM APPARTENIR natural join REQUERIR natural join POSSEDER 
+        WHERE id_campagne = new.id_campagne
+          AND idChercheur = new.idChercheur
+    ) THEN SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erreur : le chercheur doit avoir au moins une habilitation requise pour travailler sur cette campagne.';
     END IF;
 END |
-
 DELIMITER ;
+
+
+
+
 
 
 DELIMITER |
