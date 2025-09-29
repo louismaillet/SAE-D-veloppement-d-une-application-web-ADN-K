@@ -12,7 +12,6 @@ create table PLATEFORME(
     nbPers int,
     cout_par_jour DECIMAL(15,2),
     maintenance int,
-    idH int,
     primary key(idPlate)
 );
 
@@ -41,7 +40,6 @@ create table CAMPAGNE(
     budget DECIMAL(15,2),
     status_ varchar(50),
     lieu varchar(50),
-    idPlate int,
     idChercheurPatron int,
     primary key(id_campagne)
 );
@@ -99,6 +97,12 @@ create table UTILISER(
     primary key(idMat,id_campagne)
 );
 
+create table DIRIGER(
+    id_campagne int,
+    idChercheur int,
+    primary key(id_campagne,idChercheur)
+);
+
 CREATE TABLE BUDGET_MENSUEL(
     id_budget INT,
     mois INT CHECK (mois BETWEEN 1 AND 12),
@@ -122,6 +126,8 @@ ALTER TABLE MOBILISER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campag
 ALTER TABLE MOBILISER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 ALTER TABLE NECCESITER ADD FOREIGN KEY(idMaintenance) REFERENCES MAINTENANCE(idMaintenance);
 ALTER TABLE NECCESITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
+ALTER TABLE DIRIGER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
+ALTER TABLE DIRIGER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 
 
 DELIMITER |
