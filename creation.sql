@@ -11,7 +11,7 @@ create table PLATEFORME(
     nom varchar(50),
     nbPers int,
     cout_par_jour DECIMAL(15,2),
-    maintenance int,
+    tps_avant_maintenance int,
     primary key(idPlate)
 );
 
