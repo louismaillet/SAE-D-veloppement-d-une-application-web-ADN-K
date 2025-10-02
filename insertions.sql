@@ -290,58 +290,45 @@ INSERT INTO APPARTENIR VALUES (15, 1);
 INSERT INTO APPARTENIR VALUES (20, 1);
 INSERT INTO APPARTENIR VALUES (25, 12);
 
--- Insertion des données dans la table MOBILISER (50 insertions)
+-- Insertion des données dans la table MOBILISER (40 insertions)
 -- Chercheurs mobilisés sur campagnes (respecte les habilitations via REQUERIR)
-INSERT INTO MOBILISER VALUES (1, 1);
-INSERT INTO MOBILISER VALUES (2, 2);
-INSERT INTO MOBILISER VALUES (3, 3);
-INSERT INTO MOBILISER VALUES (4, 4);
-INSERT INTO MOBILISER VALUES (5, 5);
-INSERT INTO MOBILISER VALUES (6, 1);
-INSERT INTO MOBILISER VALUES (7, 6);
-INSERT INTO MOBILISER VALUES (8, 7);
-INSERT INTO MOBILISER VALUES (9, 8);
-INSERT INTO MOBILISER VALUES (10, 9);
-INSERT INTO MOBILISER VALUES (11, 10);
-INSERT INTO MOBILISER VALUES (12, 3);
-INSERT INTO MOBILISER VALUES (13, 11);
-INSERT INTO MOBILISER VALUES (14, 12);
-INSERT INTO MOBILISER VALUES (1, 13);
-INSERT INTO MOBILISER VALUES (2, 14);
-INSERT INTO MOBILISER VALUES (7, 15);
-INSERT INTO MOBILISER VALUES (8, 16);
-INSERT INTO MOBILISER VALUES (3, 17);
-INSERT INTO MOBILISER VALUES (4, 18);
-INSERT INTO MOBILISER VALUES (9, 19);
-INSERT INTO MOBILISER VALUES (10, 20);
-INSERT INTO MOBILISER VALUES (13, 21);
-INSERT INTO MOBILISER VALUES (7, 22);
-INSERT INTO MOBILISER VALUES (12, 23);
-INSERT INTO MOBILISER VALUES (14, 24);
-INSERT INTO MOBILISER VALUES (27, 25);
-INSERT INTO MOBILISER VALUES (28, 26);
-INSERT INTO MOBILISER VALUES (29, 27);
-INSERT INTO MOBILISER VALUES (30, 28);
-INSERT INTO MOBILISER VALUES (31, 29);
-INSERT INTO MOBILISER VALUES (32, 30);
-INSERT INTO MOBILISER VALUES (33, 3);
-INSERT INTO MOBILISER VALUES (34, 5);
-INSERT INTO MOBILISER VALUES (35, 7);
-INSERT INTO MOBILISER VALUES (36, 9);
-INSERT INTO MOBILISER VALUES (37, 11);
-INSERT INTO MOBILISER VALUES (38, 13);
-INSERT INTO MOBILISER VALUES (19, 15);
-INSERT INTO MOBILISER VALUES (20, 17);
-INSERT INTO MOBILISER VALUES (21, 19);
-INSERT INTO MOBILISER VALUES (22, 21);
-INSERT INTO MOBILISER VALUES (23, 23);
-INSERT INTO MOBILISER VALUES (24, 2);
-INSERT INTO MOBILISER VALUES (25, 4);
-INSERT INTO MOBILISER VALUES (26, 6);
-INSERT INTO MOBILISER VALUES (11, 8);
-INSERT INTO MOBILISER VALUES (15, 10);
-INSERT INTO MOBILISER VALUES (16, 12);
-INSERT INTO MOBILISER VALUES (17, 14);
+-- Assignations validées selon les habilitations requises
+INSERT INTO MOBILISER VALUES (1, 1);   -- Chercheur 1 a habilitations 1,3,13 -> campagne 1 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (2, 2);   -- Chercheur 2 a habilitations 2,13,15 -> campagne 2 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (12, 3);  -- Chercheur 12 a habilitations 3,7,14 -> campagne 3 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (19, 4);  -- Chercheur 19 a habilitations 7,3 -> campagne 4 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (5, 5);   -- Chercheur 5 a habilitations 6,15 -> campagne 5 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (6, 1);   -- Chercheur 6 a habilitations 1,2,3 -> campagne 1 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (7, 6);   -- Chercheur 7 a habilitations 9,3 -> campagne 6 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (5, 7);   -- Chercheur 5 a habilitations 6,15 -> campagne 7 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (4, 8);   -- Chercheur 4 a habilitations 5,10 -> campagne 8 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (4, 9);   -- Chercheur 4 a habilitations 5,10 -> campagne 9 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (11, 10); -- Chercheur 11 a habilitations 13,6 -> campagne 10 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (10, 11); -- Chercheur 10 a habilitations 12,14,2 -> campagne 11 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (11, 12); -- Chercheur 11 a habilitations 13,6 -> campagne 12 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (1, 13);  -- Chercheur 1 a habilitations 1,3,13 -> campagne 13 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (19, 14); -- Chercheur 19 a habilitations 7,3 -> campagne 14 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (4, 15);  -- Chercheur 4 a habilitations 5,10 -> campagne 15 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (8, 16);  -- Chercheur 8 a habilitations 8,4 -> campagne 16 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (30, 3);  -- Chercheur 30 a habilitations 7,3 -> campagne 3 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (10, 20); -- Chercheur 10 a habilitations 12,14,2 -> campagne 20 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (13, 21); -- Chercheur 13 a habilitations 9,3 -> campagne 21 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (7, 22);  -- Chercheur 7 a habilitations 9,3 -> campagne 22 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (12, 23); -- Chercheur 12 a habilitations 3,7,14 -> campagne 23 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (7, 24);  -- Chercheur 7 a habilitations 9,3 -> campagne 24 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (27, 25); -- Chercheur 27 a habilitations 3 -> campagne 25 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (4, 26);  -- Chercheur 4 a habilitations 5,10 -> campagne 26 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (1, 27);  -- Chercheur 1 a habilitations 1,3,13 -> campagne 27 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (21, 28); -- Chercheur 21 a habilitations 5 -> campagne 28 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (8, 29);  -- Chercheur 8 a habilitations 8,4 -> campagne 29 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (13, 3);  -- Chercheur 13 a habilitations 9,3 -> campagne 3 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (35, 7);  -- Chercheur 35 a habilitations 6 -> campagne 7 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (37, 11); -- Chercheur 37 a habilitations 9 -> campagne 11 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (22, 21); -- Chercheur 22 a habilitations 6,12 -> campagne 21 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (24, 2);  -- Chercheur 24 a habilitations 1,2 -> campagne 2 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (25, 4);  -- Chercheur 25 a habilitations 14,15 -> campagne 4 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (26, 9);  -- Chercheur 26 a habilitations 10 -> campagne 9 utilise plateformes nécessitant ces habilitations
+INSERT INTO MOBILISER VALUES (15, 10); -- Chercheur 15 a habilitations 10,5 -> campagne 10 utilise plateformes nécessitant ces habilitations
 
 -- Insertion des données dans la table MATERIEL (25 insertions)
 -- durabilite = durée de vie en jours
