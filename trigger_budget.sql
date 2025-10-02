@@ -1,0 +1,107 @@
+/*
+COUT DE LA PLATEFORME
+*/
+DELIMITER |
+CREATE TRIGGER insertCoutPlate BEFORE INSERT ON APPARTENIR FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (select cout_par_jour from PLATEFORME where idPlate=new.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER updateCoutPlate BEFORE UPDATE ON APPARTENIR FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select cout_par_jour from PLATEFORME where idPlate=old.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+    UPDATE CAMPAGNE set budget=budget+
+    (select cout_par_jour from PLATEFORME where idPlate=new.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+/*
+COUT DES CHERCHEURS
+Ce trigger est un peu inutile car on peut pas changer une chercheur par un autre.
+On peut juste en ajouter à la campagne ou le supprimer de la campagne
+*/
+
+DELIMITER |
+CREATE TRIGGER insertCoutChercheur BEFORE INSERT ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (select salaire_par_jour from CHERCHEUR where idChercheur=new.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER updateCoutChercheur BEFORE UPDATE ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select salaire_par_jour from CHERCHEUR where idChercheur=old.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+    UPDATE CAMPAGNE set budget=budget+
+    (select salaire_par_jour from CHERCHEUR where idChercheur=new.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER deleteCoutChercheur BEFORE DELETE ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select salaire_par_jour from CHERCHEUR where idChercheur=old.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+END |
+DELIMITER ;
+
+/*
+COUT DU MATERIEL UTILISER SUR LA CAMPAGNE
+*/
+
+DELIMITER |
+CREATE TRIGGER insertCoutMateriel BEFORE INSERT ON UTILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    CEIL(
+        (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne)
+        /
+        (select durabilite from MATERIEL where idMat=new.idMat)
+    )
+    *
+    (select prix from MATERIEL where idMat=new.idMat)
+    where id_campagne=new.id_campagne;
+END |
+DELIMITER ;
+
+DELIMITER |
+CREATE TRIGGER deleteCoutMateriel BEFORE DELETE ON UTILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    CEIL(
+        (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne)
+        /
+        (select durabilite from MATERIEL where idMat=old.idMat)
+    )
+    *
+    (select prix from MATERIEL where idMat=old.idMat)
+    where id_campagne=old.id_campagne;
+END |
+DELIMITER ;

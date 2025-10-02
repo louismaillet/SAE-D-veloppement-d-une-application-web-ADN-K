@@ -87,7 +87,7 @@ create table MATERIEL(
     idMat int,
     nomMat varchar(100),
     prix decimal(10,2),
-    dureeJoure int, 
+    durabilite int, 
     primary key(idMat)
 );
 
@@ -95,12 +95,6 @@ create table UTILISER(
     idMat int,
     id_campagne int,
     primary key(idMat,id_campagne)
-);
-
-create table DIRIGER(
-    id_campagne int,
-    idChercheur int,
-    primary key(id_campagne,idChercheur)
 );
 
 CREATE TABLE BUDGET_MENSUEL(
@@ -114,7 +108,6 @@ CREATE TABLE BUDGET_MENSUEL(
 
 ALTER TABLE UTILISER ADD FOREIGN KEY(idMat) REFERENCES MATERIEL(idMat);
 ALTER TABLE UTILISER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
-ALTER TABLE PLATEFORME ADD FOREIGN KEY(idH) REFERENCES HABILITATION(idH);
 ALTER TABLE ECHANTILLION ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
 ALTER TABLE OBTENIR ADD FOREIGN KEY(idE) REFERENCES ECHANTILLION(idE);
 ALTER TABLE OBTENIR ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
@@ -126,10 +119,8 @@ ALTER TABLE MOBILISER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campag
 ALTER TABLE MOBILISER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 ALTER TABLE NECCESITER ADD FOREIGN KEY(idMaintenance) REFERENCES MAINTENANCE(idMaintenance);
 ALTER TABLE NECCESITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
-ALTER TABLE DIRIGER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
-ALTER TABLE DIRIGER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 
-
+/*
 DELIMITER |
 CREATE FUNCTION total_budget_mois(mois INT, annee INT)
 RETURNS DECIMAL(20,2)
@@ -259,4 +250,4 @@ BEGIN
     END IF;
 END |
 DELIMITER ;
-
+*/
