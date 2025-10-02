@@ -1,6 +1,6 @@
 -- Insertion des chercheurs
 INSERT INTO CHERCHEUR (idChercheur, nom, prenom, salaire_par_jour) VALUES 
-(1, 'Dupont', 'Marie', 350.00),
+(1, 'Dupont', 'Marie', 200.0),
 (2, 'Martin', 'Pierre', 420.00),
 (3, 'Durand', 'Sophie', 380.00),
 (4, 'Bernard', 'Jean', 400.00),
@@ -73,6 +73,20 @@ select budget from CAMPAGNE;
 
 DELETE FROM MOBILISER
 WHERE idChercheur IN (1, 2, 3, 4, 5);
+
+select budget from CAMPAGNE;
+
+insert into BUDGET_MENSUEL(id_budget, mois, annee,montant_budget) values
+(1,10,2025,10000);
+
+-- Mobilisation des chercheurs pour la campagne
+INSERT INTO MOBILISER (idChercheur, id_campagne) VALUES 
+(1, 1);
+
+select budget from CAMPAGNE;
+
+INSERT INTO MOBILISER (idChercheur, id_campagne) VALUES 
+(2, 1);
 
 select budget from CAMPAGNE;
 

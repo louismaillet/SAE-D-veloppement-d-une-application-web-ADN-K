@@ -105,3 +105,23 @@ BEGIN
     where id_campagne=old.id_campagne;
 END |
 DELIMITER ;
+
+/*
+SI LE COUT NE DEPASSE PAS LE BUDGET DU MOIS
+*/
+
+delimiter |
+CREATE TRIGGER insertCampagneArgent BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
+BEGIN
+    DECLARE budget_mois DECIMAL(15,2);
+    DECLARE total_budget_mois DECIMAL(20,2);
+    declare mes varchar(255);
+    SELECT montant_budget INTO budget_mois FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
+    /* cela compte aussi l'ancien cout de la campagne que on regarde donc ca le compte en double après avec la ligne new.budget + total_budget_mois*/
+    SELECT IFNULL(SUM(budget), 0) INTO total_budget_mois FROM CAMPAGNE WHERE MONTH(date_debut) = MONTH(NEW.date_debut) AND YEAR(date_debut) = YEAR(NEW.date_debut);
+    if new.budget>budget_mois then
+        set mes = concat ('Ajout impossbile, vous dépassez le budget mensuel global de ',new.budget-budget_mois,'€');
+        signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
+    end if;
+END |
+delimiter ;

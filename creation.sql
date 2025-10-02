@@ -122,28 +122,6 @@ ALTER TABLE NECCESITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
 
 /*
 
-
-
-delimiter |
-CREATE TRIGGER ajoutCampagneArgent BEFORE INSERT ON CAMPAGNE FOR EACH ROW
-BEGIN
-    DECLARE montant DECIMAL(15,2);
-    DECLARE total DECIMAL(20,2);
-    declare mes varchar(255);
-    SELECT montant_budget INTO montant FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
-    SELECT total_budget_mois(MONTH(NEW.date_debut), YEAR(NEW.date_debut)) INTO total;
-    if total+new.budget>montant then
-        set mes = concat ('nouvelle campagne impossible, vous dépassez le budget mensuel de ',(total+new.budget)-montant,'€');
-        signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
-    end if;
-END |
-delimiter ;
-
-
-
-
-
-
 DELIMITER |
 CREATE TRIGGER checkMobilisationUnique
 BEFORE INSERT ON MOBILISER
