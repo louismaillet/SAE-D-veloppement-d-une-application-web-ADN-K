@@ -13,8 +13,8 @@ INSERT INTO PLATEFORME (idPlate, nom, nbPers, cout_par_jour, maintenance) VALUES
 (2, 'Plateforme Océanographique Beta', 8, 500.00, 30);
 
 -- Insertion d'une campagne utilisant cette plateforme
-INSERT INTO CAMPAGNE (id_campagne, date_debut, duree_jour, budget, status_, lieu, idChercheurPatron) VALUES 
-(1, '2025-10-15', 14, 0, 'Planifiée', 'Foret Orléans', 2);
+INSERT INTO CAMPAGNE (id_campagne, date_debut, duree_jour, status_, lieu, idChercheurPatron) VALUES 
+(1, '2025-10-15', 14, 'Planifiée', 'Foret Orléans', 2);
 
 select budget,duree_jour from CAMPAGNE;
 select cout_par_jour from PLATEFORME;
