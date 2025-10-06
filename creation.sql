@@ -71,7 +71,6 @@ create table OBTENIR(
 
 create table MAINTENANCE(
     idMaintenance int,
-    datePlanifie DATE,
     dateRealise DATE,
     commentaire varchar(255),
     primary key(idMaintenance)
