@@ -485,22 +485,22 @@ INSERT INTO OBTENIR VALUES (18, 38);
 INSERT INTO OBTENIR VALUES (19, 39);
 INSERT INTO OBTENIR VALUES (20, 40);
 
--- Insertion des données dans la table MAINTENANCE (15 insertions)
-INSERT INTO MAINTENANCE VALUES (1, '2025-01-10', '2025-01-11', 'Nettoyage et calibration');
-INSERT INTO MAINTENANCE VALUES (2, '2025-02-05', '2025-02-06', 'Remplacement filtres');
-INSERT INTO MAINTENANCE VALUES (3, '2025-03-12', '2025-03-13', 'Vérification des capteurs');
-INSERT INTO MAINTENANCE VALUES (4, '2025-04-01', '2025-04-02', 'Mise à jour logiciel');
-INSERT INTO MAINTENANCE VALUES (5, '2025-04-20', '2025-04-21', 'Révision générale');
-INSERT INTO MAINTENANCE VALUES (6, '2025-05-10', '2025-05-11', 'Calibration RMN');
-INSERT INTO MAINTENANCE VALUES (7, '2025-06-05', '2025-06-06', 'Remplacement tubes centrifuge');
-INSERT INTO MAINTENANCE VALUES (8, '2025-06-20', '2025-06-21', 'Test performance');
-INSERT INTO MAINTENANCE VALUES (9, '2025-07-10', '2025-07-11', 'Révision sécurité');
-INSERT INTO MAINTENANCE VALUES (10, '2025-08-01', '2025-08-02', 'Mise à jour firmware');
-INSERT INTO MAINTENANCE VALUES (11, '2025-08-15', '2025-08-16', 'Contrôle qualité');
-INSERT INTO MAINTENANCE VALUES (12, '2025-09-01', '2025-09-02', 'Réparation détecteurs');
-INSERT INTO MAINTENANCE VALUES (13, '2025-09-10', '2025-09-11', 'Nettoyage filtres');
-INSERT INTO MAINTENANCE VALUES (14, '2025-10-01', '2025-10-02', 'Calibration instruments');
-INSERT INTO MAINTENANCE VALUES (15, '2025-10-15', '2025-10-16', 'Vérification sécurité');
+-- MAINTENANCE schema: (idMaintenance, dateRealise, commentaire)
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (1, '2025-01-10', 'Nettoyage et calibration');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (2, '2025-02-05', 'Remplacement filtres');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (3, '2025-03-12', 'Vérification des capteurs');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (4, '2025-04-01', 'Mise à jour logiciel');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (5, '2025-04-20', 'Révision générale');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (6, '2025-05-10', 'Calibration RMN');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (7, '2025-06-05', 'Remplacement tubes centrifuge');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (8, '2025-06-20', 'Test performance');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (9, '2025-07-10', 'Révision sécurité');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (10, '2025-08-01', 'Mise à jour firmware');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (11, '2025-08-15', 'Contrôle qualité');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (12, '2025-09-01', 'Réparation détecteurs');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (13, '2025-09-10', 'Nettoyage filtres');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (14, '2025-10-01', 'Calibration instruments');
+INSERT INTO MAINTENANCE (idMaintenance, dateRealise, commentaire) VALUES (15, '2025-10-15', 'Vérification sécurité');
 
 -- Insertion des données dans la table NECCESITER (15 insertions)
 INSERT INTO NECCESITER VALUES (1, 1);
