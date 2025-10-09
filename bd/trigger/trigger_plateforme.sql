@@ -26,7 +26,7 @@ END |
 DELIMITER ;
 
 DELIMITER |
-CREATE TRIGGER verif_chevauchement_plateforme_insert BEFORE UPDATE ON APPARTENIR FOR EACH ROW
+CREATE TRIGGER verif_chevauchement_plateforme_update BEFORE UPDATE ON APPARTENIR FOR EACH ROW
 BEGIN
     DECLARE v_date_debut DATE;
     DECLARE v_date_fin DATE;

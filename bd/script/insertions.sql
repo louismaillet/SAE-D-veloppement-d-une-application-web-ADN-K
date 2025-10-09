@@ -217,7 +217,7 @@ INSERT INTO BUDGET_MENSUEL VALUES (12, 12, 2025, 155000.00);
 -- Insertion des données dans la table CAMPAGNE (30 insertions)
 -- Budget initialisé à 0.0 (sera calculé par les triggers)
 INSERT INTO CAMPAGNE VALUES (1, '2025-01-15', 10, 0.0, 'En cours', 'Paris', 6);
-INSERT INTO CAMPAGNE VALUES (2, '2025-01-20', 15, 0.0, 'Planifiée', 'Lyon', 10);
+INSERT INTO CAMPAGNE VALUES (2, '2025-01-25', 15, 0.0, 'Planifiée', 'Lyon', 10);
 INSERT INTO CAMPAGNE VALUES (3, '2025-02-05', 12, 0.0, 'En cours', 'Marseille', 12);
 INSERT INTO CAMPAGNE VALUES (4, '2025-02-10', 8, 0.0, 'Terminée', 'Toulouse', 14);
 INSERT INTO CAMPAGNE VALUES (5, '2025-03-01', 20, 0.0, 'En cours', 'Nice', 6);
