@@ -3,7 +3,8 @@ create table CHERCHEUR(
     nom varchar(50),
     prenom varchar(50),
     salaire_par_jour DECIMAL(10,2),
-    primary key (idChercheur)
+    primary key (idChercheur),
+    UNIQUE(nom, prenom)
 );
 
 create table PLATEFORME(
@@ -11,8 +12,9 @@ create table PLATEFORME(
     nom varchar(50),
     nbPers int,
     cout_par_jour DECIMAL(15,2),
-    tps_avant_maintenance int,
-    primary key(idPlate)
+    jour_avant_maintenance int,
+    primary key(idPlate),
+    UNIQUE(nom)
 );
 
 create table HABILITATION(
@@ -56,7 +58,7 @@ create table APPARTENIR(
     primary key(id_campagne,idPlate)
 );
 
-create table ECHANTILLION(
+create table ECHANTILLON(
     idE int,
     fichier_sequence varchar(100),
     id_campagne int,
@@ -76,7 +78,7 @@ create table MAINTENANCE(
     primary key(idMaintenance)
 );
 
-create table NECCESITER(
+create table NECESSITER(
     idMaintenance int,
     idPlate int,
     primary key(idMaintenance,idPlate)
@@ -107,8 +109,8 @@ CREATE TABLE BUDGET_MENSUEL(
 
 ALTER TABLE UTILISER ADD FOREIGN KEY(idMat) REFERENCES MATERIEL(idMat);
 ALTER TABLE UTILISER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
-ALTER TABLE ECHANTILLION ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
-ALTER TABLE OBTENIR ADD FOREIGN KEY(idE) REFERENCES ECHANTILLION(idE);
+ALTER TABLE ECHANTILLON ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
+ALTER TABLE OBTENIR ADD FOREIGN KEY(idE) REFERENCES ECHANTILLON(idE);
 ALTER TABLE OBTENIR ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 ALTER TABLE POSSEDER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
 ALTER TABLE POSSEDER ADD FOREIGN KEY(idH) REFERENCES HABILITATION(idH);
@@ -116,5 +118,8 @@ ALTER TABLE REQUERIR ADD FOREIGN KEY(idH) REFERENCES HABILITATION(idH);
 ALTER TABLE REQUERIR ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
 ALTER TABLE MOBILISER ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
 ALTER TABLE MOBILISER ADD FOREIGN KEY(idChercheur) REFERENCES CHERCHEUR(idChercheur);
-ALTER TABLE NECCESITER ADD FOREIGN KEY(idMaintenance) REFERENCES MAINTENANCE(idMaintenance);
-ALTER TABLE NECCESITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
+ALTER TABLE NECESSITER ADD FOREIGN KEY(idMaintenance) REFERENCES MAINTENANCE(idMaintenance);
+ALTER TABLE NECESSITER ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
+ALTER TABLE CAMPAGNE ADD FOREIGN KEY(idChercheurPatron) REFERENCES CHERCHEUR(idChercheur);
+ALTER TABLE APPARTENIR ADD FOREIGN KEY(id_campagne) REFERENCES CAMPAGNE(id_campagne);
+ALTER TABLE APPARTENIR ADD FOREIGN KEY(idPlate) REFERENCES PLATEFORME(idPlate);
