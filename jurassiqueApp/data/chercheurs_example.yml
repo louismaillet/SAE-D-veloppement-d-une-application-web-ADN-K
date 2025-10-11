@@ -1,0 +1,30 @@
+ - nom: Dupont
+   prenom: Marie
+   salaire_par_jour: 450.0
+   habilitations:
+     - "Manipulation génétique niveau 1"
+     - "PCR et séquençage"
+
+ - nom: Martin
+   prenom: Jean
+   salaire_par_jour: 520.0
+   habilitations:
+     - "Manipulation génétique niveau 2"
+
+ - nom: Bernard
+   prenom: Sophie
+   salaire_par_jour: 380.0
+   habilitations: []
+
+ - nom: Robert
+   prenom: Marc
+   salaire_par_jour: 550.0
+   habilitations:
+     - "Bioinformatique"
+     - "Génomique"
+
+ - nom: Petit
+   prenom: Anne
+   salaire_par_jour: 420.0
+   habilitations:
+     - "Culture cellulaire"
