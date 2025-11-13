@@ -1,8 +1,6 @@
 from .app import app
 from flask import render_template, request, url_for, redirect, flash, session
-
 import logging as lg
-
 @app.route('/')
 @app.route('/index/')
 def index():
