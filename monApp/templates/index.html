@@ -2,26 +2,49 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Page d'accueil</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Laboratoire de Paléontologie</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> 
 </head>
 <body>
-    <section class="login">
-        <img src="/static/logo.png" alt="Logo" class="logo">
-        <form class="login-form">
-            <h2>Connexion</h2>
-            <label for="username">Nom d'utilisateur</label><br>
-            <input type="text" id="username" name="username"><br><br>
+    <div class="login-container">
+        
+        <div class="form-section">
+            <div class="logo-header">
+                <img src="/static/Images/logo_index.png" alt="Logo Laboratoire de Paléontologie" class="logo-icon">
+                <div class="logo-text">
+                    <p class="main-title">Laboratoire de Paléontologie</p>
+                    <p class="subtitle">UNIVERSITÉ D'ORLÉANS</p>
+                </div>
+            </div>
 
-            <label for="password">Mot de passe</label><br>
-            <input type="password" id="password" name="password"><br><br>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" value="************" required>
+                </div>
 
-            <button type="submit">Se connecter</button>
-        </form>
-    </section>
-    <section class="image-gauche">
-        <img src="/static/bg.jpg" alt="Arrière-plan" class="bg-image">
-        <img src="/static/overlay.png" alt="Image par dessus" class="overlay-image">
-    </section>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" value="............" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <div>
+                        <input type="checkbox" id="show-password">
+                        <label for="show-password">Afficher mot de passe</label>
+                    </div>
+                    <a href="#" class="signup-link">S'inscrire</a>
+                </div>
+                
+                <button type="submit" class="connect-button">Se connecter</button>
+            </form>
+        </div>
+
+        <div class="visual-section">
+            </div>
+
+    </div>
 </body>
 </html>
