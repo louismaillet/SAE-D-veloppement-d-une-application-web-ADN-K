@@ -167,10 +167,88 @@ class EspeceHypothetique(Espece):
             return statistics.mean(distances_filles)
         except (TypeError, NotImplementedError):
             return float('nan') 
+        
+# <-------------------- code fait par ia pour l'affichage --------------------->
 
     def __repr__(self) -> str:
         # MODIFIÉ : Affichage récursif pour voir la structure de l'arbre
         return f"<Ancetre(filles={repr(self.filles)})>"
+
+
+# nouvelle fonction d'affichage en arbre lisible
+def _format_espece(espece, prefix: str = "") -> list:
+    """
+    Renvoie une liste de lignes (strings) représentant l'espèce en forme d'arbre.
+    Utilise ├─ / └─ et │ pour la mise en forme.
+    """
+    # feuille (espèce avérée)
+    if isinstance(espece, EspeceAveree):
+        seq = "".join(espece.adn.sequence)
+        return [f"{prefix}{espece.nom} [{seq}]"]
+    # ancêtre (noeud interne)
+    lines = [f"{prefix}Ancêtre"]
+    for i, child in enumerate(espece.filles):
+        is_last = (i == len(espece.filles) - 1)
+        branch = "└─ " if is_last else "├─ "
+        # pour les descendants, on concatène le préfixe + branche :
+        child_lines = _format_espece(child, prefix + branch)
+        # pour les lignes suivantes du même enfant, on veut conserver l'alignement
+        if len(child_lines) > 1:
+            aligned = [child_lines[0]]
+            for extra in child_lines[1:]:
+                spacer = "   " if is_last else "│  "
+                aligned.append(prefix + spacer + extra.lstrip())
+            lines.extend(aligned)
+        else:
+            lines.extend(child_lines)
+    return lines
+
+def format_arbre(espece) -> str:
+    """Renvoie une chaîne multi-lignes représentant l'arbre."""
+    return "\n".join(_format_espece(espece))
+ 
+# -------------------- fin du code fait par ia --------------------->
+
+
+# amélioration de __repr__ pour EspeceHypothetique : afficher l'arbre
+try:
+    class EspeceHypothetique(Espece):
+        """
+        Représente une espèce hypothétique (ancêtre), définie par un ensemble 
+        d'espèces "filles" qui en descendent.
+        """
+
+        def __init__(self, filles: List[Espece]):
+            if not filles:
+                raise ValueError("Une espèce hypothétique doit avoir au moins une espèce fille.")
+            self.filles = filles
+
+        @property
+        def nom(self) -> str:
+            # Le "nom" d'un ancêtre est une représentation de ses enfants
+            return f"Ancetre({[f.nom for f in self.filles]})"
+
+        def distance(self, autre: 'Espece', func_dist: callable) -> float: # MODIFIÉ
+            """
+            Calcule la distance de cette espèce hypothétique (A) à une autre espèce (B).
+            
+            distance(A_hyp, B) = moyenne( distance(B, fille_de_A) )
+            """
+            try:
+                # MODIFIÉ : Propage func_dist dans l'appel récursif
+                distances_filles = [autre.distance(fille, func_dist) for fille in self.filles]
+                return statistics.mean(distances_filles)
+            except (TypeError, NotImplementedError):
+                return float('nan') 
+
+        def __repr__(self) -> str:
+            try:
+                return format_arbre(self)
+            except Exception:
+                return super().__repr__()
+            
+except Exception as e:
+    print(f"Erreur lors de la redéfinition de EspeceHypothetique: {e}")
 
 
 def reconstruire_arbre(echantillons_adn: List[Adn], fonction_distance: callable) -> Espece:
@@ -230,3 +308,151 @@ def reconstruire_arbre(echantillons_adn: List[Adn], fonction_distance: callable)
 
     # 5. Il ne reste que la racine de l'arbre
     return especes_vivantes[0]
+
+
+
+def fichier_to_lst(fichier):
+    res = []
+    with open(fichier, 'r') as fh:
+        for contenu in fh:
+            for char in contenu.strip():
+                if char in ['A', 'T', 'C', 'G']:
+                    res.append(char)
+    return res
+
+if __name__ == "__main__":
+
+    print("Bienvenue dans le simulateur d'ADN!")
+    
+    # --- Création d'une séquence ADN ---
+    print("\n--- Création d'une séquence ADN ---")
+    fini = False
+    while not fini:
+        try:
+            taille_adn = int(input("Entrez la taille de la séquence ADN à créer: "))
+            fini = True
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre entier.")
+    adn1 = Adn(taille_adn)
+    print(f"Séquence ADN initiale: {adn1}")
+
+    # --- Mutation simple ---
+    print("\n--- Mutation simple ---")
+    fini = False
+    while not fini:
+        try:
+            p_mutation = float(input("Entrez la probabilité de mutation (ex: 0.1 pour 10%): "))
+            if 0.00 <= p_mutation <= 1.0:
+                fini = True
+            else:
+                print("La probabilité doit être comprise entre 0.00 et 1.0.")
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre flottant.")
+
+    adn1_mutated = Adn(taille_adn) 
+    adn1_mutated.sequence = list(adn1.sequence)
+    adn1_mutated.muter(p_mutation)
+    print(f"Séquence ADN après mutation simple: {adn1_mutated}")
+
+    # --- Mutations par type ---
+    print("\n--- Mutations par type ---")
+    fini = False
+    while not fini:
+        try:
+            p_remplacement = float(input("Probabilité de remplacement (ex: 0.05): "))
+            if 0.00 <= p_remplacement <= 1.0:
+                fini = True
+            else:
+                print("La probabilité de remplacement doit être comprise entre 0.00 et 1.0.")
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre flottant.")
+
+    fini = False
+    while not fini:
+        try :
+            p_insertion = float(input("Probabilité d'insertion (ex: 0.02): "))
+            if 0.00 <= p_insertion <= 1.0:
+                fini = True
+            else:
+                print("La probabilité d'insertion doit être comprise entre 0.00 et 1.0.")
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre flottant.")
+
+    fini = False
+    while not fini:
+        try :
+            p_deletion = float(input("Probabilité de délétion (ex: 0.03): "))
+            if 0.00 <= p_deletion <= 1.0:
+                fini = True
+            else:
+                print("La probabilité de délétion doit être comprise entre 0.00 et 1.0.")
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre flottant.")
+
+    adn1_mutated_types = Adn(taille_adn)
+    adn1_mutated_types.sequence = list(adn1.sequence)
+    adn1_mutated_types.muter_types(p_remplacement, p_insertion, p_deletion)
+    print(f"Séquence ADN après mutations par type: {adn1_mutated_types}")
+
+    # --- Calcul de distances ---
+    print("\n--- Calcul de distances entre séquences ADN ---")
+    fini = False
+    while not fini:
+        try:
+            taille_adn2 = int(input("Entrez la taille de la deuxième séquence ADN pour la comparaison: "))
+            fini = True
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre entier.")
+    adn2 = Adn(taille_adn2)
+    print(f"Séquence ADN 1: {adn1}")
+    print(f"Séquence ADN 2: {adn2}")
+
+    dist_naif = Adn.distance_naif(adn1, adn2)
+    print(f"Distance naïve entre ADN1 et ADN2: {dist_naif}")
+
+    dist_levenshtein = Adn.distance_levenshtein(adn1, adn2)
+    print(f"Distance de Levenshtein entre ADN1 et ADN2: {dist_levenshtein}")
+
+    # --- Reconstruction d'arbre phylogénétique ---
+    print("\n--- Reconstruction d'arbre phylogénétique ---")
+    fini = False
+    while not fini:
+        try:
+            num_echantillons = int(input("Combien d'échantillons ADN voulez-vous pour l'arbre? (min 2): "))
+            fini = True
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre entier.")
+    if num_echantillons < 2:
+        num_echantillons = 2
+        print("Minimum 2 échantillons requis, réglé à 2.")
+
+    fini = False
+    while not fini:
+        try:
+            taille_echantillon = int(input("Quelle taille pour chaque échantillon ADN? "))
+            fini = True
+        except ValueError:
+            print("Entrée invalide. Veuillez entrer un nombre entier.")
+    echantillons = [Adn(taille_echantillon) for _ in range(num_echantillons)]
+    print("Échantillons ADN créés:")
+    for i, adn_sample in enumerate(echantillons):
+        print(f"  Echantillon {i+1}: {adn_sample}")
+
+    choix_dist = input("Quelle fonction de distance utiliser? (naif/levenshtein): ").lower()
+    if choix_dist == "levenshtein":
+        func_dist_arbre = Adn.distance_levenshtein
+        print("Utilisation de la distance de Levenshtein pour l'arbre.")
+    elif choix_dist == "naif":
+        func_dist_arbre = Adn.distance_naif
+        print("Utilisation de la distance naïve pour l'arbre.")
+    else:
+        print("Fonction de distance non reconnue. Utilisation de la distance naïve par défaut.")
+        func_dist_arbre = Adn.distance_naif
+        print("Utilisation de la distance naïve pour l'arbre.")
+
+    print("\nReconstruction de l'arbre en cours...")
+    arbre_phylogenetique = reconstruire_arbre(echantillons, func_dist_arbre)
+    print("\nArbre phylogénétique reconstruit (racine):")
+    print(repr(arbre_phylogenetique))
+
+    print("\nFin du simulateur.")
