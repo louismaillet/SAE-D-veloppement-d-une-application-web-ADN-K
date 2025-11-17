@@ -14,6 +14,7 @@ class Chercheur(db.Model):
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
     campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
+    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs")
 
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
@@ -91,6 +92,7 @@ class Campagne(db.Model):
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
     utiliser = db.relationship("Utiliser", back_populates="campagne")
+    chercheurs = db.relationship("Chercheur", secondary="MOBILISER", back_populates="campagnes")
 
     def __repr__(self):
         return f"<Campagne {self.id_campagne} lieu={self.lieu}>"
