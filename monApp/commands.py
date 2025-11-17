@@ -114,20 +114,20 @@ def loaddb(filename):
         db.session.merge(obj)
     db.session.commit()
 
-    # POSSEDER
-    for entry in data.get('POSSEDER', []) or []:
-        obj = Posseder(
-            idChercheur=entry.get('id_chercheur'),
-            idH=entry.get('id_habilitation')
-        )
-        db.session.merge(obj)
-    db.session.commit()
-
     # REQUERIR
     for entry in data.get('REQUERIR', []) or []:
         obj = Requerir(
             idH=entry.get('id_habilitation'),
             idPlate=entry.get('id_plateforme')
+        )
+        db.session.merge(obj)
+    db.session.commit()
+
+    # POSSEDER
+    for entry in data.get('POSSEDER', []) or []:
+        obj = Posseder(
+            idChercheur=entry.get('id_chercheur'),
+            idH=entry.get('id_habilitation')
         )
         db.session.merge(obj)
     db.session.commit()
@@ -145,21 +145,21 @@ def loaddb(filename):
         )
         db.session.merge(obj)
     db.session.commit()
+    
+    # APPARTENIR
+    for entry in data.get('APPARTENIR', []) or []:
+        obj = Appartenir(
+            id_campagne=entry.get('id_campagne'),
+            idPlate=entry.get('id_plateforme')
+        )
+        db.session.merge(obj)
+    db.session.commit()
 
     # MOBILISER
     for entry in data.get('MOBILISER', []) or []:
         obj = Mobiliser(
             idChercheur=entry.get('id_chercheur'),
             id_campagne=entry.get('id_campagne')
-        )
-        db.session.merge(obj)
-    db.session.commit()
-
-    # APPARTENIR
-    for entry in data.get('APPARTENIR', []) or []:
-        obj = Appartenir(
-            id_campagne=entry.get('id_campagne'),
-            idPlate=entry.get('id_plateforme')
         )
         db.session.merge(obj)
     db.session.commit()

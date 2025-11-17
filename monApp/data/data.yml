@@ -486,7 +486,7 @@ POSSEDER:
 REQUERIR:
   - id_habilitation: 1
     id_plateforme: 1
-  - id_habilitation: 2
+  - id_habilitation: 3
     id_plateforme: 1
   - id_habilitation: 13
     id_plateforme: 1
@@ -544,6 +544,38 @@ REQUERIR:
     id_plateforme: 15
   - id_habilitation: 4
     id_plateforme: 16
+
+# Ajout d'entrées REQUERIR pour la plateforme 20 (plus d'habilitations requises)
+  - id_habilitation: 1
+    id_plateforme: 20
+  - id_habilitation: 2
+    id_plateforme: 20
+  - id_habilitation: 3
+    id_plateforme: 20
+  - id_habilitation: 4
+    id_plateforme: 20
+  - id_habilitation: 5
+    id_plateforme: 20
+  - id_habilitation: 6
+    id_plateforme: 20
+  - id_habilitation: 7
+    id_plateforme: 20
+  - id_habilitation: 8
+    id_plateforme: 20
+  - id_habilitation: 9
+    id_plateforme: 20
+  - id_habilitation: 10
+    id_plateforme: 20
+  - id_habilitation: 11
+    id_plateforme: 20
+  - id_habilitation: 12
+    id_plateforme: 20
+  - id_habilitation: 13
+    id_plateforme: 20
+  - id_habilitation: 14
+    id_plateforme: 20
+  - id_habilitation: 15
+    id_plateforme: 20
 
 # Insertion des données dans BUDGET_MENSUEL (12 insertions)
 BUDGET_MENSUEL:

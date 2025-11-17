@@ -1,4 +1,5 @@
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import event, DDL
 from datetime import datetime
 from .app import db
 
@@ -214,3 +215,245 @@ class BudgetMensuel(db.Model):
 
     def __repr__(self):
         return f"<BudgetMensuel {self.mois}/{self.annee} montant={self.montant_budget}>"
+
+
+
+# DDL trigger creation for MySQL/MariaDB: create trigger after table creation
+# * triggers gestion stock plats
+trigger_insert_cout_plate = DDL('''
+CREATE TRIGGER insertCoutPlate BEFORE INSERT ON APPARTENIR FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (select cout_par_jour from PLATEFORME where idPlate=new.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END ;''')
+
+event.listen(Appartenir.__table__, 'after_create', trigger_insert_cout_plate)
+
+trigger_update_cout_plate = DDL('''
+CREATE TRIGGER updateCoutPlate BEFORE UPDATE ON APPARTENIR FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select cout_par_jour from PLATEFORME where idPlate=old.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+    UPDATE CAMPAGNE set budget=budget+
+    (select cout_par_jour from PLATEFORME where idPlate=new.idPlate)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END ;''')
+
+event.listen(Appartenir.__table__, 'after_create', trigger_update_cout_plate)
+
+trigger_insert_cout_chercheur = DDL('''
+CREATE TRIGGER insertCoutChercheur BEFORE INSERT ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    (select salaire_par_jour from CHERCHEUR where idChercheur=new.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END ;''')
+
+event.listen(Mobiliser.__table__, 'after_create', trigger_insert_cout_chercheur)
+
+trigger_update_cout_chercheur = DDL('''
+CREATE TRIGGER updateCoutChercheur BEFORE UPDATE ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select salaire_par_jour from CHERCHEUR where idChercheur=old.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+    UPDATE CAMPAGNE set budget=budget+
+    (select salaire_par_jour from CHERCHEUR where idChercheur=new.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne) 
+    where id_campagne=new.id_campagne;
+END ;''')
+
+event.listen(Mobiliser.__table__, 'after_create', trigger_update_cout_chercheur)
+
+trigger_delete_cout_chercheur = DDL('''
+CREATE TRIGGER deleteCoutChercheur BEFORE DELETE ON MOBILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    (select salaire_par_jour from CHERCHEUR where idChercheur=old.idChercheur)
+    *
+    (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne) 
+    where id_campagne=old.id_campagne;
+END ;''')
+
+event.listen(Mobiliser.__table__, 'after_create', trigger_delete_cout_chercheur)
+
+
+trigger_insert_cout_materiel = DDL('''
+CREATE TRIGGER insertCoutMateriel BEFORE INSERT ON UTILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget+
+    CEIL(
+        (select duree_jour from CAMPAGNE where id_campagne=new.id_campagne)
+        /
+        (select durabilite from MATERIEL where idMat=new.idMat)
+    )
+    *
+    (select prix from MATERIEL where idMat=new.idMat)
+    where id_campagne=new.id_campagne;
+END ;''')
+
+event.listen(Utiliser.__table__, 'after_create', trigger_insert_cout_materiel)
+
+trigger_update_cout_materiel = DDL('''
+CREATE TRIGGER deleteCoutMateriel BEFORE DELETE ON UTILISER FOR EACH ROW
+BEGIN
+    UPDATE CAMPAGNE set budget=budget-
+    CEIL(
+        (select duree_jour from CAMPAGNE where id_campagne=old.id_campagne)
+        /
+        (select durabilite from MATERIEL where idMat=old.idMat)
+    )
+    *
+    (select prix from MATERIEL where idMat=old.idMat)
+    where id_campagne=old.id_campagne;
+END ;''')
+
+event.listen(Utiliser.__table__, 'after_create', trigger_update_cout_materiel)
+
+trigger_insert_cout_campagne = DDL('''
+CREATE TRIGGER insertCampagneArgent BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
+BEGIN
+    DECLARE budget_mois DECIMAL(15,2);
+    declare mes varchar(255);
+    SELECT montant_budget INTO budget_mois FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
+    if new.budget>budget_mois then
+        set mes = concat ('Ajout impossbile, vous dépassez le budget mensuel global de ',new.budget-budget_mois,'€');
+        signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
+    end if;
+END ;''')
+
+event.listen(Campagne.__table__, 'after_create', trigger_insert_cout_campagne)
+
+trigger_check_mobilisation_unique = DDL('''
+CREATE TRIGGER checkMobilisationUnique
+BEFORE INSERT ON MOBILISER
+FOR EACH ROW
+BEGIN
+    DECLARE dateDebutNew DATE;
+    DECLARE dureeNew INT;
+    DECLARE dateFinNew DATE;                                                               
+    DECLARE conflit INT DEFAULT 0;
+
+    SELECT date_debut, duree_jour INTO dateDebutNew, dureeNew FROM CAMPAGNE 
+    WHERE id_campagne = NEW.id_campagne;
+
+    SET dateFinNew = DATE_ADD(dateDebutNew, INTERVAL (dureeNew-1) DAY);
+    
+    SELECT COUNT(*) INTO conflit FROM MOBILISER M JOIN CAMPAGNE C ON M.id_campagne = C.id_campagne
+    WHERE M.idChercheur = NEW.idChercheur
+      AND (
+            dateDebutNew <= DATE_ADD(C.date_debut, INTERVAL (C.duree_jour-1) DAY)
+            AND dateFinNew >= C.date_debut
+          );
+
+    IF conflit > 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Ce chercheur est déjà mobilisé sur une autre campagne pendant cette période !';
+    END IF;
+END ;''')
+
+event.listen(Mobiliser.__table__, 'after_create', trigger_check_mobilisation_unique)
+
+trigger_habilitation_mobiliser = DDL('''
+CREATE TRIGGER verif_habilitation_mobiliser BEFORE INSERT ON MOBILISER FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (
+        SELECT *
+        FROM APPARTENIR natural join REQUERIR natural join POSSEDER 
+        WHERE id_campagne = new.id_campagne
+          AND idChercheur = new.idChercheur
+    ) THEN SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erreur : le chercheur doit avoir au moins une habilitation requise pour travailler sur cette campagne.';
+    END IF;
+END ;''')
+
+event.listen(Mobiliser.__table__, 'after_create', trigger_habilitation_mobiliser)
+
+trigger_check_maintenance_before_campagne = DDL('''
+CREATE TRIGGER checkMaintenanceAvantCampagne BEFORE INSERT ON APPARTENIR FOR EACH ROW
+BEGIN
+    if (select jour_avant_maintenance from PLATEFORME where idPlate=NEW.idPlate) < (select duree_jour from CAMPAGNE where id_campagne=NEW.id_campagne) then
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La plateforme n a pas assez de temps avant la prochaine maintenance pour cette campagne !, Veuillez prévoir une maintenance avant de lancer cette campagne';
+    end if;
+    UPDATE PLATEFORME set jour_avant_maintenance=jour_avant_maintenance-(select duree_jour from CAMPAGNE where id_campagne=NEW.id_campagne) where idPlate=NEW.idPlate;
+END ;''')
+
+event.listen(Appartenir.__table__, 'after_create', trigger_check_maintenance_before_campagne)
+
+trigger_ajout_maintenance = DDL('''
+CREATE TRIGGER ajoutMaintenance AFTER INSERT ON NECESSITER FOR EACH ROW
+BEGIN
+    UPDATE PLATEFORME set jour_avant_maintenance=(select jour_avant_maintenance from PLATEFORME where idPlate=NEW.idPlate)+FLOOR(75 + (RAND() * (100 - 75 + 1))) where idPlate=NEW.idPlate;
+END ;''')
+
+event.listen(Necessiter.__table__, 'after_create', trigger_ajout_maintenance)
+
+trigger_verif_chevauchement_plateforme_insert = DDL('''
+CREATE TRIGGER verif_chevauchement_plateforme_insert BEFORE INSERT ON APPARTENIR FOR EACH ROW
+BEGIN
+    DECLARE v_date_debut DATE;
+    DECLARE v_date_fin DATE;
+    
+    -- Récupérer les infos de la nouvelle campagne
+    SELECT date_debut, DATE_ADD(date_debut, INTERVAL duree_jour - 1 DAY)
+    INTO v_date_debut, v_date_fin
+    FROM CAMPAGNE
+    WHERE id_campagne = NEW.id_campagne;
+    
+    -- Vérifier s'il existe un conflit
+    IF EXISTS (
+        SELECT * FROM APPARTENIR natural join CAMPAGNE 
+        WHERE idPlate = new.idPlate AND id_campagne != new.id_campagne AND NOT (
+              v_date_fin < date_debut 
+              OR 
+              v_date_debut > DATE_ADD(date_debut, INTERVAL duree_jour - 1 DAY)
+          )
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erreur : La plateforme est déjà mobilisée sur cette période';
+    END IF;
+END ;''')
+
+event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_insert)
+
+trigger_verif_chevauchement_plateforme_update = DDL('''
+CREATE TRIGGER verif_chevauchement_plateforme_update BEFORE UPDATE ON APPARTENIR FOR EACH ROW
+BEGIN
+    DECLARE v_date_debut DATE;
+    DECLARE v_date_fin DATE;
+    
+    -- Récupérer les infos de la nouvelle campagne
+    SELECT date_debut, DATE_ADD(date_debut, INTERVAL duree_jour - 1 DAY)
+    INTO v_date_debut, v_date_fin
+    FROM CAMPAGNE
+    WHERE id_campagne = NEW.id_campagne;
+    
+    -- Vérifier s'il existe un conflit
+    IF EXISTS (
+        SELECT * FROM APPARTENIR natural join CAMPAGNE 
+        WHERE idPlate = new.idPlate AND id_campagne != new.id_campagne AND NOT (
+              v_date_fin < date_debut 
+              OR 
+              v_date_debut > DATE_ADD(date_debut, INTERVAL duree_jour - 1 DAY)
+          )
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Erreur : La plateforme est déjà mobilisée sur cette période';
+    END IF;
+END ;''')
+
+event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_update)
+
