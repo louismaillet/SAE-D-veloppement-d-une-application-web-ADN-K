@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Paléontologie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='campagne.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="navbar">
+            <div class="logo">
+                <i class="fas fa-skull-crossbones"></i>
+                <div>
+                    <strong>Laboratoire de Paléontologie</strong>
+                    <span>Université d'Orléans</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="nav-item active">Accueil</a>
+                <a href="#" class="nav-item">Paramètres</a>
+                <a href="#" class="nav-item">Se déconnecter</a>
+            </nav>
+            <div class="user-actions">
+                <i class="far fa-bell icon" aria-label="Notifications"></i>
+                <div class="avatar-sm" role="img" aria-label="Avatar de l'utilisateur"></div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <article class="card calendar-card">
+                <h3>Septembre, 2020</h3>
+                <div class="calendar-header">
+                    <i class="fas fa-chevron-left arrow" aria-label="Mois précédent"></i>
+                    <i class="fas fa-chevron-right arrow" aria-label="Mois suivant"></i>
+                </div>
+                <div class="calendar-grid">
+                    <div class="day-label">Lun</div>
+                    <div class="day-label">Mar</div>
+                    <div class="day-label">Mer</div>
+                    <div class="day-label">Jeu</div>
+                    <div class="day-label">Ven</div>
+                    <div class="day-label">Sam</div>
+                    <div class="day-label">Dim</div>
+                    
+                    <div class="day-num empty"></div>
+                    <div class="day-num empty"></div>
+                    <div class="day-num empty"></div>
+                    <div class="day-num">1</div>
+                    <div class="day-num">2</div>
+                    <div class="day-num">3</div>
+                    <div class="day-num">4</div>
+                    <div class="day-num">5</div>
+                    <div class="day-num">6</div>
+                    <div class="day-num">7</div>
+                    <div class="day-num">8</div>
+                    <div class="day-num">9</div>
+                    <div class="day-num">10</div>
+                    <div class="day-num">11</div>
+                    <div class="day-num">12</div>
+                    <div class="day-num">13</div>
+                    <div class="day-num">14</div>
+                    <div class="day-num">15</div>
+                    <div class="day-num active-day">16</div>
+                    <div class="day-num selected-day">17</div>
+                    <div class="day-num">18</div>
+                    <div class="day-num">19</div>
+                    <div class="day-num">20</div>
+                    <div class="day-num">21</div>
+                    <div class="day-num">22</div>
+                    <div class="day-num">23</div>
+                    <div class="day-num">24</div>
+                    <div class="day-num">25</div>
+                    <div class="day-num">26</div>
+                    <div class="day-num">27</div>
+                    <div class="day-num">28</div>
+                    <div class="day-num">29</div>
+                    <div class="day-num">30</div>
+                    <div class="day-num empty">31</div>
+                </div> <!-- .calendar-grid -->
+            </article> <!-- .calendar-card -->
+
+            <article class="card map-card">
+                <div class="france-map-placeholder">
+                    <i class="fas fa-map-marker-alt location-pin"></i>
+                </div>
+            </article> <!-- .map-card -->
+
+            <article class="card excavation-site-card">
+                <figure class="site-image-placeholder"></figure>
+                <div class="site-info">
+                    <h4 class="site-title">Site de fouille préhistorique<br>La Grotte du Remed-Rèu</h4>
+                    <div class="location-details">
+                        <i class="fas fa-map-marker-alt location-icon"></i>
+                        <span>Vallée de l'Aune, massif du Montcier</span>
+                    </div>
+                    <div class="site-manager">
+                        <div class="avatar-xs" role="img" aria-label="Avatar de Dr. Antonia Kösbyé"></div>
+                        <span>Dr. Antonia Kösbyé</span>
+                    </div>
+                    <button class="btn-choose">Choisir</button>
+                </div>
+            </article> <!-- .excavation-site-card -->
+
+            <article class="card user-list-card">
+                <ul class="user-list">
+                    <li class="user-item">
+                        <div class="avatar-md user-1" role="img" aria-label="Avatar de Lucas Morel"></div>
+                        <h4 class="user-name">Lucas Morel</h4>
+                        <i class="fas fa-wifi icon-user" aria-label="En ligne"></i>
+                        <button class="btn-add">Ajouter</button>
+                    </li>
+                    <li class="user-item">
+                        <div class="avatar-md user-2" role="img" aria-label="Avatar d'Élodie Laurent"></div>
+                        <h4 class="user-name">Élodie Laurent</h4>
+                        <i class="fas fa-user-tie icon-user" aria-label="Manager"></i>
+                        <button class="btn-add">Ajouter</button>
+                    </li>
+                    <li class="user-item">
+                        <div class="avatar-md user-3" role="img" aria-label="Avatar de Camille Dupuis"></div>
+                        <h4 class="user-name">Camille Dupuis</h4>
+                        <i class="fas fa-wifi icon-user" aria-label="En ligne"></i>
+                        <button class="btn-add">Ajouter</button>
+                    </li>
+                </ul>
+            </article> <!-- .user-list-card -->
+
+            <section class="upload-area">
+                <div class="card upload-card" role="button" tabindex="0">
+                    <i class="fas fa-upload upload-icon"></i>
+                    <p>Téléverser</p>
+                </div>
+                <button class="btn-create-campaign">Créer campagne</button>
+            </section> <!-- .upload-area -->
+
+        </main>
+    </div>
+</body>
+</html>
