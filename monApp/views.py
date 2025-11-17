@@ -9,3 +9,7 @@ def index():
 @app.route('/campagne/')
 def campagne():
         return render_template("campagne.html")
+
+@app.route('/page-fouille/')
+def page_fouille():
+        return render_template("page-fouille.html")
