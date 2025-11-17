@@ -1,0 +1,148 @@
+:root {
+    --color-primary-dark: #2A5D5A; 
+    --color-background-light: #F7F7F7; 
+    --color-form-background: #E8EDE8; 
+    --color-button: #447B78; 
+    --color-text-dark: #333333;
+    --color-text-light: #FFFFFF;
+    --color-link: #447B78;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-background-light);
+}
+
+.login-container {
+    display: flex;
+    width: 900px;
+    height: 600px;
+    border-radius: 20px;
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.form-section {
+    width: 45%; 
+    background-color: var(--color-form-background);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.logo-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 60px;
+}
+
+.logo-icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+    border-radius: 50%;
+}
+
+.logo-text .main-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+}
+
+.logo-text .subtitle {
+    font-size: 10px;
+    margin: 0;
+    color: var(--color-text-dark);
+}
+
+.login-form {
+    width: 100%;
+    max-width: 280px; 
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--color-text-dark);
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-button);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: var(--color-text-light); 
+    color: var(--color-text-dark);
+    font-size: 16px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.checkbox-group > div {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.checkbox-group a.signup-link {
+    color: var(--color-link);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.connect-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-button);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.connect-button:hover {
+    background-color: #3e6d6b;
+}
+
+.visual-section {
+    width: 55%; 
+    background-color: var(--color-primary-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-image: url('/static/Images/index.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

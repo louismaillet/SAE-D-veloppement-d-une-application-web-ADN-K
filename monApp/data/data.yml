@@ -1,0 +1,1458 @@
+# ============================================
+# SCRIPT DE PEUPLEMENT DE LA BASE DE DONNÉES
+# ============================================
+
+# Insertion des données dans la table HABILITATION (15 insertions)
+HABILITATION:
+  - id_habilitation: 1
+    nom: 'Manipulation génétique niveau 1'
+  - id_habilitation: 2
+    nom: 'Manipulation génétique niveau 2'
+  - id_habilitation: 3
+    nom: 'Biologie moléculaire'
+  - id_habilitation: 4
+    nom: 'Microbiologie'
+  - id_habilitation: 5
+    nom: 'Chimie organique'
+  - id_habilitation: 6
+    nom: 'Bioinformatique'
+  - id_habilitation: 7
+    nom: 'Immunologie'
+  - id_habilitation: 8
+    nom: 'Virologie'
+  - id_habilitation: 9
+    nom: 'Culture cellulaire'
+  - id_habilitation: 10
+    nom: 'Spectroscopie'
+  - id_habilitation: 11
+    nom: 'Chromatographie'
+  - id_habilitation: 12
+    nom: 'Microscopie électronique'
+  - id_habilitation: 13
+    nom: 'PCR et séquençage'
+  - id_habilitation: 14
+    nom: 'Protéomique'
+  - id_habilitation: 15
+    nom: 'Génomique'
+
+# Insertion des données dans la table CHERCHEUR (50 insertions)
+CHERCHEUR:
+  - id_chercheur: 1
+    nom: 'Dupont'
+    prenom: 'Marie'
+    tarif_horaire: 450.00
+  - id_chercheur: 2
+    nom: 'Martin'
+    prenom: 'Jean'
+    tarif_horaire: 520.00
+  - id_chercheur: 3
+    nom: 'Bernard'
+    prenom: 'Sophie'
+    tarif_horaire: 380.00
+  - id_chercheur: 4
+    nom: 'Dubois'
+    prenom: 'Pierre'
+    tarif_horaire: 490.00
+  - id_chercheur: 5
+    nom: 'Thomas'
+    prenom: 'Julie'
+    tarif_horaire: 410.00
+  - id_chercheur: 6
+    nom: 'Robert'
+    prenom: 'Marc'
+    tarif_horaire: 550.00
+  - id_chercheur: 7
+    nom: 'Petit'
+    prenom: 'Anne'
+    tarif_horaire: 420.00
+  - id_chercheur: 8
+    nom: 'Richard'
+    prenom: 'Paul'
+    tarif_horaire: 480.00
+  - id_chercheur: 9
+    nom: 'Durand'
+    prenom: 'Claire'
+    tarif_horaire: 390.00
+  - id_chercheur: 10
+    nom: 'Leroy'
+    prenom: 'François'
+    tarif_horaire: 530.00
+  - id_chercheur: 11
+    nom: 'Moreau'
+    prenom: 'Isabelle'
+    tarif_horaire: 460.00
+  - id_chercheur: 12
+    nom: 'Simon'
+    prenom: 'Michel'
+    tarif_horaire: 500.00
+  - id_chercheur: 13
+    nom: 'Laurent'
+    prenom: 'Catherine'
+    tarif_horaire: 370.00
+  - id_chercheur: 14
+    nom: 'Lefebvre'
+    prenom: 'Nicolas'
+    tarif_horaire: 510.00
+  - id_chercheur: 15
+    nom: 'Michel'
+    prenom: 'Sandrine'
+    tarif_horaire: 440.00
+  - id_chercheur: 16
+    nom: 'Garcia'
+    prenom: 'David'
+    tarif_horaire: 470.00
+  - id_chercheur: 17
+    nom: 'David'
+    prenom: 'Nathalie'
+    tarif_horaire: 400.00
+  - id_chercheur: 18
+    nom: 'Bertrand'
+    prenom: 'Olivier'
+    tarif_horaire: 490.00
+  - id_chercheur: 19
+    nom: 'Roux'
+    prenom: 'Émilie'
+    tarif_horaire: 430.00
+  - id_chercheur: 20
+    nom: 'Vincent'
+    prenom: 'Thomas'
+    tarif_horaire: 520.00
+  - id_chercheur: 21
+    nom: 'Fournier'
+    prenom: 'Laure'
+    tarif_horaire: 380.00
+  - id_chercheur: 22
+    nom: 'Morel'
+    prenom: 'Julien'
+    tarif_horaire: 460.00
+  - id_chercheur: 23
+    nom: 'Girard'
+    prenom: 'Valérie'
+    tarif_horaire: 410.00
+  - id_chercheur: 24
+    nom: 'Andre'
+    prenom: 'Philippe'
+    tarif_horaire: 540.00
+  - id_chercheur: 25
+    nom: 'Mercier'
+    prenom: 'Caroline'
+    tarif_horaire: 450.00
+  - id_chercheur: 26
+    nom: 'Blanc'
+    prenom: 'Stéphane'
+    tarif_horaire: 480.00
+  - id_chercheur: 27
+    nom: 'Guerin'
+    prenom: 'Martine'
+    tarif_horaire: 420.00
+  - id_chercheur: 28
+    nom: 'Boyer'
+    prenom: 'Laurent'
+    tarif_horaire: 500.00
+  - id_chercheur: 29
+    nom: 'Garnier'
+    prenom: 'Sylvie'
+    tarif_horaire: 390.00
+  - id_chercheur: 30
+    nom: 'Chevalier'
+    prenom: 'Patrick'
+    tarif_horaire: 530.00
+  - id_chercheur: 31
+    nom: 'Fabre'
+    prenom: 'Monique'
+    tarif_horaire: 440.00
+  - id_chercheur: 32
+    nom: 'Rousseau'
+    prenom: 'Christian'
+    tarif_horaire: 470.00
+  - id_chercheur: 33
+    nom: 'Henry'
+    prenom: 'Brigitte'
+    tarif_horaire: 400.00
+  - id_chercheur: 34
+    nom: 'Duval'
+    prenom: 'Alain'
+    tarif_horaire: 510.00
+  - id_chercheur: 35
+    nom: 'Lefevre'
+    prenom: 'Christiane'
+    tarif_horaire: 380.00
+  - id_chercheur: 36
+    nom: 'Bonnet'
+    prenom: 'Bruno'
+    tarif_horaire: 490.00
+  - id_chercheur: 37
+    nom: 'Fontaine'
+    prenom: 'Francine'
+    tarif_horaire: 420.00
+  - id_chercheur: 38
+    nom: 'Roussel'
+    prenom: 'Georges'
+    tarif_horaire: 460.00
+  - id_chercheur: 39
+    nom: 'Lemoine'
+    prenom: 'Hélène'
+    tarif_horaire: 430.00
+  - id_chercheur: 40
+    nom: 'Robin'
+    prenom: 'Henri'
+    tarif_horaire: 520.00
+  - id_chercheur: 41
+    nom: 'Barbier'
+    prenom: 'Jacqueline'
+    tarif_horaire: 390.00
+  - id_chercheur: 42
+    nom: 'Arnaud'
+    prenom: 'Jacques'
+    tarif_horaire: 500.00
+  - id_chercheur: 43
+    nom: 'Martinez'
+    prenom: 'Jeanne'
+    tarif_horaire: 410.00
+  - id_chercheur: 44
+    nom: 'Gerard'
+    prenom: 'Louis'
+    tarif_horaire: 530.00
+  - id_chercheur: 45
+    nom: 'Clement'
+    prenom: 'Madeleine'
+    tarif_horaire: 440.00
+  - id_chercheur: 46
+    nom: 'Gauthier'
+    prenom: 'Marcel'
+    tarif_horaire: 480.00
+  - id_chercheur: 47
+    nom: 'Perrin'
+    prenom: 'Marguerite'
+    tarif_horaire: 400.00
+  - id_chercheur: 48
+    nom: 'Renard'
+    prenom: 'Maurice'
+    tarif_horaire: 510.00
+  - id_chercheur: 49
+    nom: 'Roy'
+    prenom: 'Michèle'
+    tarif_horaire: 420.00
+  - id_chercheur: 50
+    nom: 'Colin'
+    prenom: 'Pierre'
+    tarif_horaire: 490.00
+
+# Insertion des données dans la table PLATEFORME (20 insertions)
+PLATEFORME:
+  - id_plateforme: 1
+    nom: 'Séquençage NGS'
+    capacite: 8
+    cout_journalier: 3500.00
+    stock: 100
+  - id_plateforme: 2
+    nom: 'Microscopie confocale'
+    capacite: 4
+    cout_journalier: 2200.00
+    stock: 100
+  - id_plateforme: 3
+    nom: 'Cytométrie flux'
+    capacite: 5
+    cout_journalier: 1800.00
+    stock: 100
+  - id_plateforme: 4
+    nom: 'Protéomique'
+    capacite: 6
+    cout_journalier: 2800.00
+    stock: 100
+  - id_plateforme: 5
+    nom: 'Génomique fonctionnelle'
+    capacite: 7
+    cout_journalier: 3200.00
+    stock: 100
+  - id_plateforme: 6
+    nom: 'Culture cellulaire L2'
+    capacite: 10
+    cout_journalier: 1500.00
+    stock: 100
+  - id_plateforme: 7
+    nom: 'Bioinformatique'
+    capacite: 12
+    cout_journalier: 2500.00
+    stock: 100
+  - id_plateforme: 8
+    nom: 'Spectrométrie masse'
+    capacite: 5
+    cout_journalier: 3800.00
+    stock: 100
+  - id_plateforme: 9
+    nom: 'RMN 600MHz'
+    capacite: 3
+    cout_journalier: 4200.00
+    stock: 100
+  - id_plateforme: 10
+    nom: 'Cristallographie'
+    capacite: 4
+    cout_journalier: 2900.00
+    stock: 100
+  - id_plateforme: 11
+    nom: 'Imagerie cellulaire'
+    capacite: 6
+    cout_journalier: 2100.00
+    stock: 100
+  - id_plateforme: 12
+    nom: 'PCR temps réel'
+    capacite: 8
+    cout_journalier: 1600.00
+    stock: 100
+  - id_plateforme: 13
+    nom: 'Western blot'
+    capacite: 5
+    cout_journalier: 1200.00
+    stock: 100
+  - id_plateforme: 14
+    nom: 'ELISA automatisé'
+    capacite: 4
+    cout_journalier: 1400.00
+    stock: 100
+  - id_plateforme: 15
+    nom: 'Chromatographie HPLC'
+    capacite: 6
+    cout_journalier: 2600.00
+    stock: 100
+  - id_plateforme: 16
+    nom: 'Microbiologie L3'
+    capacite: 8
+    cout_journalier: 3000.00
+    stock: 100
+  - id_plateforme: 17
+    nom: 'Animalerie'
+    capacite: 15
+    cout_journalier: 2300.00
+    stock: 100
+  - id_plateforme: 18
+    nom: 'Chimie analytique'
+    capacite: 7
+    cout_journalier: 2000.00
+    stock: 100
+  - id_plateforme: 19
+    nom: 'Biologie moléculaire'
+    capacite: 9
+    cout_journalier: 1900.00
+    stock: 100
+  - id_plateforme: 20
+    nom: 'Génotypage'
+    capacite: 6
+    cout_journalier: 2400.00
+    stock: 100
+
+# Insertion des données dans la table POSSEDER (70 insertions)
+POSSEDER:
+  - id_chercheur: 1
+    id_habilitation: 1
+  - id_chercheur: 1
+    id_habilitation: 3
+  - id_chercheur: 1
+    id_habilitation: 13
+  - id_chercheur: 2
+    id_habilitation: 2
+  - id_chercheur: 2
+    id_habilitation: 13
+  - id_chercheur: 2
+    id_habilitation: 15
+  - id_chercheur: 3
+    id_habilitation: 4
+  - id_chercheur: 3
+    id_habilitation: 7
+  - id_chercheur: 4
+    id_habilitation: 5
+  - id_chercheur: 4
+    id_habilitation: 10
+  - id_chercheur: 5
+    id_habilitation: 6
+  - id_chercheur: 5
+    id_habilitation: 15
+  - id_chercheur: 6
+    id_habilitation: 1
+  - id_chercheur: 6
+    id_habilitation: 2
+  - id_chercheur: 6
+    id_habilitation: 3
+  - id_chercheur: 7
+    id_habilitation: 9
+  - id_chercheur: 7
+    id_habilitation: 3
+  - id_chercheur: 8
+    id_habilitation: 8
+  - id_chercheur: 8
+    id_habilitation: 4
+  - id_chercheur: 9
+    id_habilitation: 11
+  - id_chercheur: 9
+    id_habilitation: 5
+  - id_chercheur: 10
+    id_habilitation: 12
+  - id_chercheur: 10
+    id_habilitation: 14
+  - id_chercheur: 10
+    id_habilitation: 2
+  - id_chercheur: 11
+    id_habilitation: 13
+  - id_chercheur: 11
+    id_habilitation: 6
+  - id_chercheur: 12
+    id_habilitation: 3
+  - id_chercheur: 12
+    id_habilitation: 7
+  - id_chercheur: 12
+    id_habilitation: 14
+  - id_chercheur: 13
+    id_habilitation: 9
+  - id_chercheur: 13
+    id_habilitation: 3
+  - id_chercheur: 14
+    id_habilitation: 1
+  - id_chercheur: 14
+    id_habilitation: 15
+  - id_chercheur: 14
+    id_habilitation: 2
+  - id_chercheur: 15
+    id_habilitation: 10
+  - id_chercheur: 15
+    id_habilitation: 5
+  - id_chercheur: 16
+    id_habilitation: 11
+  - id_chercheur: 16
+    id_habilitation: 14
+  - id_chercheur: 17
+    id_habilitation: 4
+  - id_chercheur: 17
+    id_habilitation: 9
+  - id_chercheur: 18
+    id_habilitation: 2
+  - id_chercheur: 18
+    id_habilitation: 13
+  - id_chercheur: 19
+    id_habilitation: 7
+  - id_chercheur: 19
+    id_habilitation: 3
+  - id_chercheur: 20
+    id_habilitation: 8
+  - id_chercheur: 20
+    id_habilitation: 3
+  - id_chercheur: 21
+    id_habilitation: 5
+  - id_chercheur: 22
+    id_habilitation: 6
+  - id_chercheur: 22
+    id_habilitation: 12
+  - id_chercheur: 23
+    id_habilitation: 9
+  - id_chercheur: 24
+    id_habilitation: 1
+  - id_chercheur: 24
+    id_habilitation: 2
+  - id_chercheur: 25
+    id_habilitation: 14
+  - id_chercheur: 25
+    id_habilitation: 15
+  - id_chercheur: 26
+    id_habilitation: 10
+  - id_chercheur: 27
+    id_habilitation: 3
+  - id_chercheur: 28
+    id_habilitation: 2
+  - id_chercheur: 28
+    id_habilitation: 13
+  - id_chercheur: 29
+    id_habilitation: 4
+  - id_chercheur: 30
+    id_habilitation: 7
+  - id_chercheur: 30
+    id_habilitation: 3
+  - id_chercheur: 31
+    id_habilitation: 11
+  - id_chercheur: 32
+    id_habilitation: 5
+  - id_chercheur: 33
+    id_habilitation: 13
+  - id_chercheur: 34
+    id_habilitation: 1
+  - id_chercheur: 35
+    id_habilitation: 6
+  - id_chercheur: 36
+    id_habilitation: 8
+  - id_chercheur: 37
+    id_habilitation: 9
+  - id_chercheur: 38
+    id_habilitation: 12
+
+# Insertion des données dans la table REQUERIR (30 insertions)
+REQUERIR:
+  - id_habilitation: 1
+    id_plateforme: 1
+  - id_habilitation: 2
+    id_plateforme: 1
+  - id_habilitation: 13
+    id_plateforme: 1
+  - id_habilitation: 3
+    id_plateforme: 2
+  - id_habilitation: 12
+    id_plateforme: 2
+  - id_habilitation: 3
+    id_plateforme: 3
+  - id_habilitation: 7
+    id_plateforme: 3
+  - id_habilitation: 14
+    id_plateforme: 4
+  - id_habilitation: 3
+    id_plateforme: 4
+  - id_habilitation: 15
+    id_plateforme: 5
+  - id_habilitation: 6
+    id_plateforme: 5
+  - id_habilitation: 9
+    id_plateforme: 6
+  - id_habilitation: 3
+    id_plateforme: 6
+  - id_habilitation: 6
+    id_plateforme: 7
+  - id_habilitation: 15
+    id_plateforme: 7
+  - id_habilitation: 10
+    id_plateforme: 8
+  - id_habilitation: 14
+    id_plateforme: 8
+  - id_habilitation: 5
+    id_plateforme: 9
+  - id_habilitation: 10
+    id_plateforme: 9
+  - id_habilitation: 5
+    id_plateforme: 10
+  - id_habilitation: 12
+    id_plateforme: 11
+  - id_habilitation: 9
+    id_plateforme: 11
+  - id_habilitation: 13
+    id_plateforme: 12
+  - id_habilitation: 3
+    id_plateforme: 12
+  - id_habilitation: 3
+    id_plateforme: 13
+  - id_habilitation: 14
+    id_plateforme: 13
+  - id_habilitation: 7
+    id_plateforme: 14
+  - id_habilitation: 11
+    id_plateforme: 15
+  - id_habilitation: 5
+    id_plateforme: 15
+  - id_habilitation: 4
+    id_plateforme: 16
+
+# Insertion des données dans BUDGET_MENSUEL (12 insertions)
+BUDGET_MENSUEL:
+  - id_budget: 1
+    mois: 1
+    annee: 2025
+    montant: 150000.00
+  - id_budget: 2
+    mois: 2
+    annee: 2025
+    montant: 140000.00
+  - id_budget: 3
+    mois: 3
+    annee: 2025
+    montant: 160000.00
+  - id_budget: 4
+    mois: 4
+    annee: 2025
+    montant: 155000.00
+  - id_budget: 5
+    mois: 5
+    annee: 2025
+    montant: 170000.00
+  - id_budget: 6
+    mois: 6
+    annee: 2025
+    montant: 145000.00
+  - id_budget: 7
+    mois: 7
+    annee: 2025
+    montant: 135000.00
+  - id_budget: 8
+    mois: 8
+    annee: 2025
+    montant: 140000.00
+  - id_budget: 9
+    mois: 9
+    annee: 2025
+    montant: 165000.00
+  - id_budget: 10
+    mois: 10
+    annee: 2025
+    montant: 175000.00
+  - id_budget: 11
+    mois: 11
+    annee: 2025
+    montant: 150000.00
+  - id_budget: 12
+    mois: 12
+    annee: 2025
+    montant: 155000.00
+
+# Insertion des données dans la table CAMPAGNE (30 insertions)
+CAMPAGNE:
+  - id_campagne: 1
+    date_debut: '2025-01-15'
+    duree_jours: 10
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Paris'
+    id_chercheur_responsable: 6
+  - id_campagne: 2
+    date_debut: '2025-01-25'
+    duree_jours: 15
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Lyon'
+    id_chercheur_responsable: 10
+  - id_campagne: 3
+    date_debut: '2025-02-05'
+    duree_jours: 12
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Marseille'
+    id_chercheur_responsable: 12
+  - id_campagne: 4
+    date_debut: '2025-02-10'
+    duree_jours: 8
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Toulouse'
+    id_chercheur_responsable: 14
+  - id_campagne: 5
+    date_debut: '2025-03-01'
+    duree_jours: 20
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Nice'
+    id_chercheur_responsable: 6
+  - id_campagne: 6
+    date_debut: '2025-03-15'
+    duree_jours: 14
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Nantes'
+    id_chercheur_responsable: 18
+  - id_campagne: 7
+    date_debut: '2025-04-01'
+    duree_jours: 18
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Strasbourg'
+    id_chercheur_responsable: 20
+  - id_campagne: 8
+    date_debut: '2025-04-10'
+    duree_jours: 10
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Montpellier'
+    id_chercheur_responsable: 24
+  - id_campagne: 9
+    date_debut: '2025-05-05'
+    duree_jours: 16
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Bordeaux'
+    id_chercheur_responsable: 6
+  - id_campagne: 10
+    date_debut: '2025-05-20'
+    duree_jours: 12
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Lille'
+    id_chercheur_responsable: 10
+  - id_campagne: 11
+    date_debut: '2025-06-01'
+    duree_jours: 9
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Rennes'
+    id_chercheur_responsable: 28
+  - id_campagne: 12
+    date_debut: '2025-06-15'
+    duree_jours: 13
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Reims'
+    id_chercheur_responsable: 30
+  - id_campagne: 13
+    date_debut: '2025-07-01'
+    duree_jours: 11
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Le Havre'
+    id_chercheur_responsable: 12
+  - id_campagne: 14
+    date_debut: '2025-07-10'
+    duree_jours: 15
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Saint-Étienne'
+    id_chercheur_responsable: 14
+  - id_campagne: 15
+    date_debut: '2025-08-05'
+    duree_jours: 17
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Toulon'
+    id_chercheur_responsable: 6
+  - id_campagne: 16
+    date_debut: '2025-08-20'
+    duree_jours: 10
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Grenoble'
+    id_chercheur_responsable: 18
+  - id_campagne: 17
+    date_debut: '2025-09-01'
+    duree_jours: 14
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Dijon'
+    id_chercheur_responsable: 20
+  - id_campagne: 18
+    date_debut: '2025-09-15'
+    duree_jours: 12
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Angers'
+    id_chercheur_responsable: 24
+  - id_campagne: 19
+    date_debut: '2025-10-01'
+    duree_jours: 16
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Nîmes'
+    id_chercheur_responsable: 6
+  - id_campagne: 20
+    date_debut: '2025-10-10'
+    duree_jours: 8
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Villeurbanne'
+    id_chercheur_responsable: 10
+  - id_campagne: 21
+    date_debut: '2025-11-01'
+    duree_jours: 13
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Le Mans'
+    id_chercheur_responsable: 28
+  - id_campagne: 22
+    date_debut: '2025-11-15'
+    duree_jours: 11
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Aix-en-Provence'
+    id_chercheur_responsable: 30
+  - id_campagne: 23
+    date_debut: '2025-12-01'
+    duree_jours: 15
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Clermont-Ferrand'
+    id_chercheur_responsable: 12
+  - id_campagne: 24
+    date_debut: '2025-12-10'
+    duree_jours: 9
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Brest'
+    id_chercheur_responsable: 14
+  - id_campagne: 25
+    date_debut: '2025-01-25'
+    duree_jours: 10
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Limoges'
+    id_chercheur_responsable: 18
+  - id_campagne: 26
+    date_debut: '2025-02-20'
+    duree_jours: 12
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Tours'
+    id_chercheur_responsable: 20
+  - id_campagne: 27
+    date_debut: '2025-03-20'
+    duree_jours: 14
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Amiens'
+    id_chercheur_responsable: 24
+  - id_campagne: 28
+    date_debut: '2025-04-25'
+    duree_jours: 11
+    budget: 0.0
+    statut: 'Terminée'
+    lieu: 'Metz'
+    id_chercheur_responsable: 6
+  - id_campagne: 29
+    date_debut: '2025-05-25'
+    duree_jours: 13
+    budget: 0.0
+    statut: 'En cours'
+    lieu: 'Besançon'
+    id_chercheur_responsable: 10
+  - id_campagne: 30
+    date_debut: '2025-06-25'
+    duree_jours: 10
+    budget: 0.0
+    statut: 'Planifiée'
+    lieu: 'Perpignan'
+    id_chercheur_responsable: 28
+
+# Insertion des données dans la table APPARTENIR (40 insertions)
+APPARTENIR:
+  - id_campagne: 1
+    id_plateforme: 1
+  - id_campagne: 1
+    id_plateforme: 12
+  - id_campagne: 2
+    id_plateforme: 1
+  - id_campagne: 2
+    id_plateforme: 5
+  - id_campagne: 3
+    id_plateforme: 13
+  - id_campagne: 3
+    id_plateforme: 19
+  - id_campagne: 3
+    id_plateforme: 6
+  - id_campagne: 4
+    id_plateforme: 4
+  - id_campagne: 5
+    id_plateforme: 5
+  - id_campagne: 5
+    id_plateforme: 9
+  - id_campagne: 6
+    id_plateforme: 6
+  - id_campagne: 7
+    id_plateforme: 7
+  - id_campagne: 8
+    id_plateforme: 8
+  - id_campagne: 9
+    id_plateforme: 9
+  - id_campagne: 10
+    id_plateforme: 10
+  - id_campagne: 11
+    id_plateforme: 11
+  - id_campagne: 11
+    id_plateforme: 2
+  - id_campagne: 12
+    id_plateforme: 12
+  - id_campagne: 13
+    id_plateforme: 13
+  - id_campagne: 14
+    id_plateforme: 14
+  - id_campagne: 15
+    id_plateforme: 15
+  - id_campagne: 16
+    id_plateforme: 16
+  - id_campagne: 17
+    id_plateforme: 17
+  - id_campagne: 18
+    id_plateforme: 18
+  - id_campagne: 19
+    id_plateforme: 19
+  - id_campagne: 20
+    id_plateforme: 20
+  - id_campagne: 21
+    id_plateforme: 2
+  - id_campagne: 22
+    id_plateforme: 3
+  - id_campagne: 23
+    id_plateforme: 4
+  - id_campagne: 24
+    id_plateforme: 6
+  - id_campagne: 25
+    id_plateforme: 7
+  - id_campagne: 26
+    id_plateforme: 8
+  - id_campagne: 27
+    id_plateforme: 1
+  - id_campagne: 28
+    id_plateforme: 15
+  - id_campagne: 29
+    id_plateforme: 16
+  - id_campagne: 30
+    id_plateforme: 17
+  - id_campagne: 10
+    id_plateforme: 1
+  - id_campagne: 15
+    id_plateforme: 1
+  - id_campagne: 20
+    id_plateforme: 1
+  - id_campagne: 25
+    id_plateforme: 12
+
+# Insertion des données dans la table MOBILISER (40 insertions)
+MOBILISER:
+  - id_chercheur: 1
+    id_campagne: 1
+  - id_chercheur: 2
+    id_campagne: 2
+  - id_chercheur: 12
+    id_campagne: 3
+  - id_chercheur: 19
+    id_campagne: 4
+  - id_chercheur: 5
+    id_campagne: 5
+  - id_chercheur: 6
+    id_campagne: 1
+  - id_chercheur: 7
+    id_campagne: 6
+  - id_chercheur: 5
+    id_campagne: 7
+  - id_chercheur: 4
+    id_campagne: 8
+  - id_chercheur: 4
+    id_campagne: 9
+  - id_chercheur: 11
+    id_campagne: 10
+  - id_chercheur: 10
+    id_campagne: 11
+  - id_chercheur: 11
+    id_campagne: 12
+  - id_chercheur: 1
+    id_campagne: 13
+  - id_chercheur: 19
+    id_campagne: 14
+  - id_chercheur: 4
+    id_campagne: 15
+  - id_chercheur: 8
+    id_campagne: 16
+  - id_chercheur: 30
+    id_campagne: 3
+  - id_chercheur: 10
+    id_campagne: 20
+  - id_chercheur: 13
+    id_campagne: 21
+  - id_chercheur: 7
+    id_campagne: 22
+  - id_chercheur: 12
+    id_campagne: 23
+  - id_chercheur: 7
+    id_campagne: 24
+  - id_chercheur: 27
+    id_campagne: 25
+  - id_chercheur: 4
+    id_campagne: 26
+  - id_chercheur: 1
+    id_campagne: 27
+  - id_chercheur: 21
+    id_campagne: 28
+  - id_chercheur: 8
+    id_campagne: 29
+  - id_chercheur: 13
+    id_campagne: 3
+  - id_chercheur: 35
+    id_campagne: 7
+  - id_chercheur: 37
+    id_campagne: 11
+  - id_chercheur: 22
+    id_campagne: 21
+  - id_chercheur: 24
+    id_campagne: 2
+  - id_chercheur: 25
+    id_campagne: 4
+  - id_chercheur: 26
+    id_campagne: 9
+  - id_chercheur: 15
+    id_campagne: 10
+
+# Insertion des données dans la table MATERIEL (25 insertions)
+MATERIEL:
+  - id_materiel: 1
+    nom: 'Kit extraction ADN'
+    prix: 150.00
+    durabilite_jours: 1
+  - id_materiel: 2
+    nom: 'Kit PCR Master Mix'
+    prix: 200.00
+    durabilite_jours: 1
+  - id_materiel: 3
+    nom: 'Micropipettes set'
+    prix: 800.00
+    durabilite_jours: 365
+  - id_materiel: 4
+    nom: 'Tubes centrifugeuse x1000'
+    prix: 80.00
+    durabilite_jours: 30
+  - id_materiel: 5
+    nom: 'Réactifs séquençage'
+    prix: 1200.00
+    durabilite_jours: 1
+  - id_materiel: 6
+    nom: 'Anticorps primaire'
+    prix: 350.00
+    durabilite_jours: 7
+  - id_materiel: 7
+    nom: 'Anticorps secondaire'
+    prix: 250.00
+    durabilite_jours: 7
+  - id_materiel: 8
+    nom: 'Kit ELISA'
+    prix: 450.00
+    durabilite_jours: 1
+  - id_materiel: 9
+    nom: 'Milieux culture cellulaire'
+    prix: 120.00
+    durabilite_jours: 14
+  - id_materiel: 10
+    nom: 'Plaques 96 puits x100'
+    prix: 180.00
+    durabilite_jours: 60
+  - id_materiel: 11
+    nom: 'Gants nitrile x1000'
+    prix: 60.00
+    durabilite_jours: 30
+  - id_materiel: 12
+    nom: 'Cônes pipettes x5000'
+    prix: 90.00
+    durabilite_jours: 60
+  - id_materiel: 13
+    nom: 'Lames microscope x500'
+    prix: 45.00
+    durabilite_jours: 90
+  - id_materiel: 14
+    nom: 'Réactifs Western blot'
+    prix: 380.00
+    durabilite_jours: 1
+  - id_materiel: 15
+    nom: 'Kit extraction protéines'
+    prix: 290.00
+    durabilite_jours: 1
+  - id_materiel: 16
+    nom: 'Membranes PVDF'
+    prix: 170.00
+    durabilite_jours: 30
+  - id_materiel: 17
+    nom: 'Enzymes restriction'
+    prix: 320.00
+    durabilite_jours: 7
+  - id_materiel: 18
+    nom: 'Marqueurs taille ADN'
+    prix: 140.00
+    durabilite_jours: 14
+  - id_materiel: 19
+    nom: 'Colonnes purification'
+    prix: 210.00
+    durabilite_jours: 7
+  - id_materiel: 20
+    nom: 'Kit clonage'
+    prix: 520.00
+    durabilite_jours: 1
+  - id_materiel: 21
+    nom: 'Plasmides vecteurs'
+    prix: 280.00
+    durabilite_jours: 1
+  - id_materiel: 22
+    nom: 'Bactéries compétentes'
+    prix: 190.00
+    durabilite_jours: 1
+  - id_materiel: 23
+    nom: 'Réactifs RMN'
+    prix: 680.00
+    durabilite_jours: 1
+  - id_materiel: 24
+    nom: 'Standards calibration'
+    prix: 240.00
+    durabilite_jours: 30
+  - id_materiel: 25
+    nom: 'Solvants HPLC'
+    prix: 310.00
+    durabilite_jours: 14
+
+# Insertion des données dans la table UTILISER (45 insertions)
+UTILISER:
+  - id_materiel: 1
+    id_campagne: 1
+  - id_materiel: 2
+    id_campagne: 1
+  - id_materiel: 3
+    id_campagne: 1
+  - id_materiel: 4
+    id_campagne: 2
+  - id_materiel: 5
+    id_campagne: 2
+  - id_materiel: 6
+    id_campagne: 3
+  - id_materiel: 7
+    id_campagne: 3
+  - id_materiel: 8
+    id_campagne: 4
+  - id_materiel: 9
+    id_campagne: 5
+  - id_materiel: 10
+    id_campagne: 5
+  - id_materiel: 11
+    id_campagne: 6
+  - id_materiel: 12
+    id_campagne: 6
+  - id_materiel: 13
+    id_campagne: 7
+  - id_materiel: 14
+    id_campagne: 8
+  - id_materiel: 15
+    id_campagne: 9
+  - id_materiel: 16
+    id_campagne: 9
+  - id_materiel: 17
+    id_campagne: 10
+  - id_materiel: 18
+    id_campagne: 10
+  - id_materiel: 19
+    id_campagne: 11
+  - id_materiel: 20
+    id_campagne: 11
+  - id_materiel: 21
+    id_campagne: 12
+  - id_materiel: 22
+    id_campagne: 12
+  - id_materiel: 23
+    id_campagne: 13
+  - id_materiel: 24
+    id_campagne: 13
+  - id_materiel: 25
+    id_campagne: 14
+  - id_materiel: 1
+    id_campagne: 15
+  - id_materiel: 2
+    id_campagne: 16
+  - id_materiel: 3
+    id_campagne: 17
+  - id_materiel: 4
+    id_campagne: 18
+  - id_materiel: 5
+    id_campagne: 19
+  - id_materiel: 6
+    id_campagne: 20
+  - id_materiel: 7
+    id_campagne: 21
+  - id_materiel: 8
+    id_campagne: 22
+  - id_materiel: 9
+    id_campagne: 23
+  - id_materiel: 10
+    id_campagne: 24
+  - id_materiel: 11
+    id_campagne: 25
+  - id_materiel: 12
+    id_campagne: 26
+  - id_materiel: 13
+    id_campagne: 27
+  - id_materiel: 14
+    id_campagne: 28
+  - id_materiel: 15
+    id_campagne: 29
+  - id_materiel: 16
+    id_campagne: 30
+
+# Insertion des données dans la table ECHANTILLON (30 insertions)
+ECHANTILLON:
+  - id_echantillon: 1
+    nom_fichier: 'seq_001.fasta'
+    id_campagne: 1
+  - id_echantillon: 2
+    nom_fichier: 'seq_002.fasta'
+    id_campagne: 2
+  - id_echantillon: 3
+    nom_fichier: 'seq_003.fasta'
+    id_campagne: 3
+  - id_echantillon: 4
+    nom_fichier: 'seq_004.fasta'
+    id_campagne: 4
+  - id_echantillon: 5
+    nom_fichier: 'seq_005.fasta'
+    id_campagne: 5
+  - id_echantillon: 6
+    nom_fichier: 'seq_006.fasta'
+    id_campagne: 6
+  - id_echantillon: 7
+    nom_fichier: 'seq_007.fasta'
+    id_campagne: 7
+  - id_echantillon: 8
+    nom_fichier: 'seq_008.fasta'
+    id_campagne: 8
+  - id_echantillon: 9
+    nom_fichier: 'seq_009.fasta'
+    id_campagne: 9
+  - id_echantillon: 10
+    nom_fichier: 'seq_010.fasta'
+    id_campagne: 10
+  - id_echantillon: 11
+    nom_fichier: 'seq_011.fasta'
+    id_campagne: 11
+  - id_echantillon: 12
+    nom_fichier: 'seq_012.fasta'
+    id_campagne: 12
+  - id_echantillon: 13
+    nom_fichier: 'seq_013.fasta'
+    id_campagne: 13
+  - id_echantillon: 14
+    nom_fichier: 'seq_014.fasta'
+    id_campagne: 14
+  - id_echantillon: 15
+    nom_fichier: 'seq_015.fasta'
+    id_campagne: 15
+  - id_echantillon: 16
+    nom_fichier: 'seq_016.fasta'
+    id_campagne: 16
+  - id_echantillon: 17
+    nom_fichier: 'seq_017.fasta'
+    id_campagne: 17
+  - id_echantillon: 18
+    nom_fichier: 'seq_018.fasta'
+    id_campagne: 18
+  - id_echantillon: 19
+    nom_fichier: 'seq_019.fasta'
+    id_campagne: 19
+  - id_echantillon: 20
+    nom_fichier: 'seq_020.fasta'
+    id_campagne: 20
+  - id_echantillon: 21
+    nom_fichier: 'seq_021.fasta'
+    id_campagne: 21
+  - id_echantillon: 22
+    nom_fichier: 'seq_022.fasta'
+    id_campagne: 22
+  - id_echantillon: 23
+    nom_fichier: 'seq_023.fasta'
+    id_campagne: 23
+  - id_echantillon: 24
+    nom_fichier: 'seq_024.fasta'
+    id_campagne: 24
+  - id_echantillon: 25
+    nom_fichier: 'seq_025.fasta'
+    id_campagne: 25
+  - id_echantillon: 26
+    nom_fichier: 'seq_026.fasta'
+    id_campagne: 26
+  - id_echantillon: 27
+    nom_fichier: 'seq_027.fasta'
+    id_campagne: 27
+  - id_echantillon: 28
+    nom_fichier: 'seq_028.fasta'
+    id_campagne: 28
+  - id_echantillon: 29
+    nom_fichier: 'seq_029.fasta'
+    id_campagne: 29
+  - id_echantillon: 30
+    nom_fichier: 'seq_030.fasta'
+    id_campagne: 30
+
+# Insertion des données dans la table OBTENIR (50 insertions)
+OBTENIR:
+  - id_echantillon: 1
+    id_chercheur: 1
+  - id_echantillon: 2
+    id_chercheur: 2
+  - id_echantillon: 3
+    id_chercheur: 3
+  - id_echantillon: 4
+    id_chercheur: 4
+  - id_echantillon: 5
+    id_chercheur: 5
+  - id_echantillon: 6
+    id_chercheur: 6
+  - id_echantillon: 7
+    id_chercheur: 7
+  - id_echantillon: 8
+    id_chercheur: 8
+  - id_echantillon: 9
+    id_chercheur: 9
+  - id_echantillon: 10
+    id_chercheur: 10
+  - id_echantillon: 11
+    id_chercheur: 11
+  - id_echantillon: 12
+    id_chercheur: 12
+  - id_echantillon: 13
+    id_chercheur: 13
+  - id_echantillon: 14
+    id_chercheur: 14
+  - id_echantillon: 15
+    id_chercheur: 15
+  - id_echantillon: 16
+    id_chercheur: 16
+  - id_echantillon: 17
+    id_chercheur: 17
+  - id_echantillon: 18
+    id_chercheur: 18
+  - id_echantillon: 19
+    id_chercheur: 19
+  - id_echantillon: 20
+    id_chercheur: 20
+  - id_echantillon: 21
+    id_chercheur: 21
+  - id_echantillon: 22
+    id_chercheur: 22
+  - id_echantillon: 23
+    id_chercheur: 23
+  - id_echantillon: 24
+    id_chercheur: 24
+  - id_echantillon: 25
+    id_chercheur: 25
+  - id_echantillon: 26
+    id_chercheur: 26
+  - id_echantillon: 27
+    id_chercheur: 27
+  - id_echantillon: 28
+    id_chercheur: 28
+  - id_echantillon: 29
+    id_chercheur: 29
+  - id_echantillon: 30
+    id_chercheur: 30
+  - id_echantillon: 1
+    id_chercheur: 21
+  - id_echantillon: 2
+    id_chercheur: 22
+  - id_echantillon: 3
+    id_chercheur: 23
+  - id_echantillon: 4
+    id_chercheur: 24
+  - id_echantillon: 5
+    id_chercheur: 25
+  - id_echantillon: 6
+    id_chercheur: 26
+  - id_echantillon: 7
+    id_chercheur: 27
+  - id_echantillon: 8
+    id_chercheur: 28
+  - id_echantillon: 9
+    id_chercheur: 29
+  - id_echantillon: 10
+    id_chercheur: 30
+  - id_echantillon: 11
+    id_chercheur: 31
+  - id_echantillon: 12
+    id_chercheur: 32
+  - id_echantillon: 13
+    id_chercheur: 33
+  - id_echantillon: 14
+    id_chercheur: 34
+  - id_echantillon: 15
+    id_chercheur: 35
+  - id_echantillon: 16
+    id_chercheur: 36
+  - id_echantillon: 17
+    id_chercheur: 37
+  - id_echantillon: 18
+    id_chercheur: 38
+  - id_echantillon: 19
+    id_chercheur: 39
+  - id_echantillon: 20
+    id_chercheur: 40
+
+# Insertion des données dans la table MAINTENANCE (20 insertions)
+MAINTENANCE:
+  - id_maintenance: 1
+    date_maintenance: '2025-01-10'
+    objet_concerne: 'plateforme 1'
+  - id_maintenance: 2
+    date_maintenance: '2025-01-20'
+    objet_concerne: 'plateforme 2'
+  - id_maintenance: 3
+    date_maintenance: '2025-02-05'
+    objet_concerne: 'plateforme 3'
+  - id_maintenance: 4
+    date_maintenance: '2025-02-18'
+    objet_concerne: 'plateforme 4'
+  - id_maintenance: 5
+    date_maintenance: '2025-03-10'
+    objet_concerne: 'plateforme 5'
+  - id_maintenance: 6
+    date_maintenance: '2025-03-22'
+    objet_concerne: 'plateforme 6'
+  - id_maintenance: 7
+    date_maintenance: '2025-04-05'
+    objet_concerne: 'plateforme 7'
+  - id_maintenance: 8
+    date_maintenance: '2025-04-18'
+    objet_concerne: 'plateforme 8'
+  - id_maintenance: 9
+    date_maintenance: '2025-05-02'
+    objet_concerne: 'plateforme 9'
+  - id_maintenance: 10
+    date_maintenance: '2025-05-15'
+    objet_concerne: 'plateforme 10'
+  - id_maintenance: 11
+    date_maintenance: '2025-06-01'
+    objet_concerne: 'plateforme 11'
+  - id_maintenance: 12
+    date_maintenance: '2025-06-20'
+    objet_concerne: 'plateforme 12'
+  - id_maintenance: 13
+    date_maintenance: '2025-07-05'
+    objet_concerne: 'plateforme 13'
+  - id_maintenance: 14
+    date_maintenance: '2025-07-22'
+    objet_concerne: 'plateforme 14'
+  - id_maintenance: 15
+    date_maintenance: '2025-08-10'
+    objet_concerne: 'plateforme 15'
+  - id_maintenance: 16
+    date_maintenance: '2025-08-25'
+    objet_concerne: 'plateforme 16'
+  - id_maintenance: 17
+    date_maintenance: '2025-09-05'
+    objet_concerne: 'plateforme 17'
+  - id_maintenance: 18
+    date_maintenance: '2025-09-18'
+    objet_concerne: 'plateforme 18'
+  - id_maintenance: 19
+    date_maintenance: '2025-10-05'
+    objet_concerne: 'plateforme 19'
+  - id_maintenance: 20
+    date_maintenance: '2025-10-20'
+    objet_concerne: 'plateforme 20'
+
+# Insertion des données dans la table NECESSITER (15 insertions)
+NECESSITER:
+  - id_maintenance: 1
+    id_plateforme: 1
+  - id_maintenance: 2
+    id_plateforme: 2
+  - id_maintenance: 3
+    id_plateforme: 3
+  - id_maintenance: 4
+    id_plateforme: 4
+  - id_maintenance: 5
+    id_plateforme: 5
+  - id_maintenance: 6
+    id_plateforme: 6
+  - id_maintenance: 7
+    id_plateforme: 7
+  - id_maintenance: 8
+    id_plateforme: 8
+  - id_maintenance: 9
+    id_plateforme: 9
+  - id_maintenance: 10
+    id_plateforme: 10
+  - id_maintenance: 11
+    id_plateforme: 11
+  - id_maintenance: 12
+    id_plateforme: 12
+  - id_maintenance: 13
+    id_plateforme: 13
+  - id_maintenance: 14
+    id_plateforme: 14
+  - id_maintenance: 15
+    id_plateforme: 15
+  - id_maintenance: 16
+    id_plateforme: 16
+  - id_maintenance: 17
+    id_plateforme: 17
+  - id_maintenance: 18
+    id_plateforme: 18
+  - id_maintenance: 19
+    id_plateforme: 19
+  - id_maintenance: 20
+    id_plateforme: 20
