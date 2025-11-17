@@ -253,6 +253,7 @@ button {
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
+    font-size: 0.9rem; /* Ajustement pour une meilleure lisibilité */
 }
 
 /* 2. Team Management */
@@ -405,7 +406,3 @@ button {
     background-color: var(--accent-blue);
     border-radius: 4px;
 }
-/* Différentes couleurs pour les barres (optionnel) */
-.tool-card:nth-child(2) .progress-bar-inner { background-color: var(--accent-green); }
-.tool-card:nth-child(3) .progress-bar-inner { background-color: var(--accent-blue); }
-.tool-card:nth-child(4) .progress-bar-inner { background-color: var(--accent-red); }
