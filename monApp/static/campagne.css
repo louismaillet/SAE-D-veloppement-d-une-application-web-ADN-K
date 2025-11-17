@@ -207,33 +207,24 @@ body {
     font-weight: bold;
 }
 
+/* Styles pour la sélection de la période */
+.day-num.range {
+    background-color: var(--hover-bg);
+    color: var(--primary-color);
+    border-radius: 0; /* Pour que les jours au milieu de la plage se "collent" */
+}
+
+.day-num.selected-range {
+    background-color: var(--primary-color);
+    color: var(--card-color);
+    font-weight: bold;
+}
+
 /* 2.2. Bloc Carte de France */
 .map-card {
-    padding: 0; /* Pas de padding pour cette carte pour maximiser l'espace */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.france-map-placeholder {
-    width: 80%;
-    height: 80%;
-    /* Simuler la forme de la carte avec une couleur de fond */
-    background-color: #333333; 
-    position: relative;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.location-pin {
-    position: absolute;
-    top: 25%; /* Position approximative dans le centre-ouest de la France */
-    left: 45%;
-    font-size: 2em;
-    color: #f04e4e; /* Rouge pour le marqueur */
-    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+    /* On retire le padding pour que la carte prenne toute la place */
+    padding: 0;
+    overflow: hidden; /* Assure que la carte ne dépasse pas les bords arrondis */
 }
 
 /* 2.3. Bloc Site de Fouille */
@@ -304,7 +295,8 @@ body {
 .user-list {
     list-style: none;
     padding: 0;
-    margin: 0;
+    max-height: 250px; /* Hauteur maximale avant que la scrollbar n'apparaisse */
+    overflow-y: auto; /* Ajoute une scrollbar verticale si nécessaire */
 }
 
 .user-item {
@@ -336,17 +328,21 @@ body {
 .user-name {
     flex-grow: 1;
     font-weight: bold;
-    color: var(--primary-color); 
+    color: var(--primary-color);
     margin: 0;
 }
 
-.icon-user {
-    color: var(--secondary-color);
-    font-size: 1.2em;
-    padding: 5px;
-    border: 1px solid var(--hover-bg);
-    border-radius: 50%;
+.user-details {
+    flex-grow: 1;
     margin-right: 15px;
+}
+
+.specialty-icon {
+    color: var(--secondary-color);
+    font-size: 1em;
+    display: block;
+    margin-top: 2px;
+    font-style: italic;
 }
 
 /* Bouton Ajouter */
