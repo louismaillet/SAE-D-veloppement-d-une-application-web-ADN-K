@@ -1,0 +1,411 @@
+/* ====================
+   Variables & Reset
+   ==================== */
+:root {
+    --bg-page: #f0f2f5;
+    --bg-container: #ffffff;
+    --bg-card: #fdfdfd; /* Très léger gris pour les cartes internes */
+    --bg-card-alt: #f5f5f5; /* Pour les éléments "actifs" ou grisés */
+    --text-primary: #333333;
+    --text-secondary: #757575;
+    --border-color: #eeeeee;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --border-radius-main: 24px;
+    --border-radius-card: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding: 2rem;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+}
+
+/* ====================
+   Layout principal
+   ==================== */
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    background-color: var(--bg-container);
+    border-radius: var(--border-radius-main);
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr; /* 3 colonnes de tailles différentes */
+    grid-template-rows: auto auto; /* 2 lignes */
+    gap: 1.5rem;
+    grid-template-areas:
+        "site team aside"
+        "tools tools aside"; /* Les outils prennent 2 colonnes, l'aside reste */
+}
+
+/* Fallback pour une meilleure répartition */
+@media (max-width: 1400px) {
+    .main-content {
+        grid-template-areas:
+            "site team aside"
+            "tools tools tools"; /* Les outils prennent 3 colonnes en bas */
+    }
+}
+
+/* Responsive (simplifié) */
+@media (max-width: 1100px) {
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "site team"
+            "aside aside"
+            "tools tools";
+    }
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "site"
+            "team"
+            "aside"
+            "tools";
+    }
+}
+
+
+/* ====================
+   Composants
+   ==================== */
+
+/* Styles de carte générique */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* Boutons */
+.btn {
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: white;
+}
+.btn-primary:hover { background-color: #2563eb; }
+
+.btn-delete {
+    background-color: var(--bg-card-alt);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+}
+.btn-delete:hover { background-color: #e0e0e0; }
+
+.btn-full-width {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.icon-button {
+    font-size: 1.5rem; /* Ajustez si vous utilisez de vraies icônes */
+    color: var(--text-secondary);
+}
+.avatar-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ====================
+   Header
+   ==================== */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+}
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.logo-text strong { font-size: 0.9rem; }
+.logo-text span { font-size: 0.75rem; color: var(--text-secondary); }
+
+.main-nav ul {
+    display: flex;
+    gap: 0.5rem;
+}
+.main-nav a {
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+.main-nav a.active,
+.main-nav a:hover {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+.main-nav a.active {
+    background-color: white; /* Comme sur la maquette */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-weight: 600;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ====================
+   Contenu
+   ==================== */
+
+/* 1. Site Info */
+.site-info-card {
+    grid-area: site;
+    display: flex;
+    flex-direction: column;
+}
+.site-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+.site-details h2 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+}
+.site-details h2 strong { font-size: 1.5rem; color: var(--text-primary); }
+.location {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    /* TODO: Ajouter une icône de localisation en flex */
+}
+.supervisor {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+/* 2. Team Management */
+.team-management-card {
+    grid-area: team;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.team-member {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+.team-member:hover { background-color: var(--bg-page); }
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.role-icon {
+    background-color: var(--bg-page);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem; /* Ajuster */
+    display: grid;
+    place-items: center;
+}
+
+/* 3. Sidebar */
+.sidebar {
+    grid-area: aside;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.notification-card {
+    text-align: center;
+    background-color: var(--bg-card-alt);
+}
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.notification-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.notification-actions .btn {
+    flex: 1;
+    color: white;
+}
+.btn-accept {
+    background-color: var(--accent-green);
+}
+.btn-reject {
+    background-color: var(--accent-red);
+}
+
+.activity-feed-card {
+    flex-grow: 1;
+}
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.activity-icon {
+    font-size: 1.25rem;
+    background-color: var(--bg-page);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+.activity-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+.activity-details strong { font-size: 0.9rem; }
+.activity-details .meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* 4. Tool Grid */
+.tool-grid {
+    grid-area: tools;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+.tool-card {
+    background-color: var(--bg-page);
+    border-radius: var(--border-radius-card);
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+.tool-card h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.tool-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+}
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.progress-bar-inner {
+    height: 100%;
+    background-color: var(--accent-blue);
+    border-radius: 4px;
+}
+/* Différentes couleurs pour les barres (optionnel) */
+.tool-card:nth-child(2) .progress-bar-inner { background-color: var(--accent-green); }
+.tool-card:nth-child(3) .progress-bar-inner { background-color: var(--accent-blue); }
+.tool-card:nth-child(4) .progress-bar-inner { background-color: var(--accent-red); }

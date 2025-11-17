@@ -76,3 +76,7 @@ def creer_campagne():
     db.session.commit()
     flash(f"La campagne à {lieu} a été créée avec succès !", "success")
     return redirect(url_for('campagne', id_campagne=nouvelle_campagne.id_campagne))
+
+@app.route('/page-fouille/')
+def page_fouille():
+        return render_template("page-fouille.html")

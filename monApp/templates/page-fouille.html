@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Paléontologie</title>
+    <link rel="stylesheet" href="../static/page-fouille.css">
+    </head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="main-header">
+            <div class="logo">
+                <img src="../static/Images/logo_index.png" alt="Logo Laboratoire de Paléontologie" class="logo-img">
+                <div class="logo-text">
+                    <strong>Laboratoire de Paléontologie</strong>
+                    <span>UNIVERSITÉ D'ORLÉANS</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Accueil</a></li>
+                    <li><a href="#">Paramètres</a></li>
+                    <li><a href="#">Se déconnecter</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-controls">
+                <button class="icon-button" aria-label="Notifications">🔔</button>
+                <img src="/images/avatar-user.jpg" alt="Avatar utilisateur" class="user-avatar">
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="card site-info-card">
+                <img src="/images/grotte-renard-feu.jpg" alt="La Grotte du Renard-Feu" class="site-image">
+                <div class="site-details">
+                    <h2>Site de fouille préhistorique<br><strong>La Grotte du Renard-Feu</strong></h2>
+                    <p class="location">
+                        Vallée de l'Aurène, massif du Montclair
+                    </p>
+                    <div class="supervisor">
+                        <img src="/images/avatar-amina.jpg" alt="Dr. Amina Kouyaté" class="avatar-small">
+                        <span>Dr. Amina Kouyaté</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card team-management-card">
+                <ul class="team-list">
+                    <li class="team-member">
+                        <div class="user-info">
+                            <img src="/images/avatar-lucas.jpg" alt="Lucas Morel" class="avatar-small">
+                            <span>Lucas Morel</span>
+                        </div>
+                        <div class="user-actions">
+                            <button class="icon-button role-icon" aria-label="Rôle">👤</button>
+                            <button class="btn btn-delete">Supprimer</button>
+                        </div>
+                    </li>
+                    <li class="team-member">
+                        <div class="user-info">
+                            <img src="/images/avatar-elodie.jpg" alt="Élodie Laurent" class="avatar-small">
+                            <span>Élodie Laurent</span>
+                        </div>
+                        <div class="user-actions">
+                            <button class="icon-button role-icon" aria-label="Rôle">🛠️</button>
+                            <button class="btn btn-delete">Supprimer</button>
+                        </div>
+                    </li>
+                    <li class="team-member">
+                        <div class="user-info">
+                            <img src="/images/avatar-camille.jpg" alt="Camille Dupuis" class="avatar-small">
+                            <span>Camille Dupuis</span>
+                        </div>
+                        <div class="user-actions">
+                            <button class="icon-button role-icon" aria-label="Rôle">🔬</button>
+                            <button class="btn btn-delete">Supprimer</button>
+                        </div>
+                    </li>
+                    </ul>
+                <button class="btn btn-primary btn-full-width">Ajouter</button>
+            </section>
+
+            <aside class="sidebar">
+                <div class="card notification-card">
+                    <div class="notification-header">
+                        <span>Achat nouvelle pelle</span>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="btn btn-accept">Accepter</button>
+                        <button class="btn btn-reject">Refuser</button>
+                    </div>
+                </div>
+
+                <div class="card activity-feed-card">
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <span class="activity-icon">🦴</span>
+                            <div class="activity-details">
+                                <strong>Ossements animaux</strong>
+                                <span class="meta">heure: 14:33</span>
+                                <span class="meta">archéologue: <strong>Julien Morel</strong></span>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <span class="activity-icon">🔥</span>
+                            <div class="activity-details">
+                                <strong>Foyers</strong>
+                                <span class="meta">heure: 11:21</span>
+                                <span class="meta">archéologue: <strong>Marc Lefevre</strong></span>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <span class="activity-icon">🐾</span>
+                            <div class="activity-details">
+                                <strong>Empreintes</strong>
+                                <span class="meta">heure: 10:05</span>
+                                <span class="meta">archéologue: <strong>Lucien Vidal</strong></span>
+                            </div>
+                        </li>
+                        </ul>
+                </div>
+            </aside>
+
+            <section class="card tool-grid">
+                <div class="tool-card">
+                    <h3>Pelle</h3>
+                    <img src="/images/pelle.png" alt="Pelle">
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Burin</h3>
+                    <img src="/images/burin.png" alt="Burin">
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Seau</h3>
+                    <img src="/images/seau.png" alt="Seau">
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" style="width: 95%;"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Pioche</h3>
+                    <img src="/images/pioche.png" alt="Pioche">
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" style="width: 40%;"></div>
+                    </div>
+                </div>
+                </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
