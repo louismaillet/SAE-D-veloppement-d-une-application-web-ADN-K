@@ -5,3 +5,7 @@ import logging as lg
 @app.route('/index/')
 def index():
         return render_template("index.html")
+
+@app.route('/campagne/')
+def campagne():
+        return render_template("campagne.html")
