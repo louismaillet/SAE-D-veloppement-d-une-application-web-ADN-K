@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Inscription</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    /* style minimal */
+    body{font-family:Arial, sans-serif;margin:2rem}
+    form{max-width:420px;margin:auto}
+    label{display:block;margin-top:0.75rem}
+    input{width:100%;padding:0.5rem;margin-top:0.25rem;box-sizing:border-box}
+    button{margin-top:1rem;padding:0.6rem 1rem}
+  </style>
+</head>
+<body>
+  <h1>Inscription</h1>
+  <form method="post" action="{{ url_for('inscription') }}">
+    <!-- Si vous utilisez Flask-WTF, insérez ici {{ form.hidden_tag() }} -->
+    <label for="nom">Nom</label>
+    <input id="nom" name="nom" type="text" required maxlength="100" autocomplete="family-name">
+
+    <label for="prenom">Prénom</label>
+    <input id="prenom" name="prenom" type="text" required maxlength="100" autocomplete="given-name">
+
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" name="mdp" type="password" required minlength="6" autocomplete="new-password">
+
+    <label for="mdp_confirm">Confirmer le mot de passe</label>
+    <input id="mdp_confirm" name="mdp_confirm" type="password" required minlength="6" autocomplete="new-password">
+
+    <button type="submit">S'inscrire</button>
+  </form>
+</body>
+</html>
