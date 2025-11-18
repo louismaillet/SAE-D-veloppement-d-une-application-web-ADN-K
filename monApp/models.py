@@ -15,6 +15,7 @@ class Chercheur(db.Model):
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
     campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
+    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs")
 
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"

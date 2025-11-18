@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion | Laboratoire de Paléontologie</title>
+
+<title>Connexion | Laboratoire de Paléontologie</title>
     <link rel="stylesheet" href="/static/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> 
-</head>
-<body>
     <div class="login-container">
         
         <div class="form-section">
             <div class="logo-header">
-                <img src="/static/Images/logo_index.png" alt="Logo Laboratoire de Paléontologie" class="logo-icon">
+                <img src="/static/images/logo_index.png" alt="Logo Laboratoire de Paléontologie" class="logo-icon">
                 <div class="logo-text">
                     <p class="main-title">Laboratoire de Paléontologie</p>
                     <p class="subtitle">UNIVERSITÉ D'ORLÉANS</p>
@@ -34,7 +28,9 @@
                     <a href="inscription.html" class="signup-link">S'inscrire</a>
                 </div>
                 
-                <button type="submit" class="connect-button">Se connecter</button>
+                <a href="{{ url_for('campagne') }}" class="connect-button" style="text-decoration: none; text-align: center; display: block; padding: 0.6rem 1rem; margin-top: 1rem;">
+                    Se connecter
+                </a>
             </form>
         </div>
 
@@ -42,5 +38,3 @@
             </div>
 
     </div>
-</body>
-</html>

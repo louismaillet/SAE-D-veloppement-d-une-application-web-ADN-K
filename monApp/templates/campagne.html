@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}<title>Gestion de Campagne</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='campagne.css') }}">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <!-- Font Awesome pour les icônes -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* Style pour la carte Leaflet */
+        #map {
+            height: 100%;
+            width: 100%;
+            border-radius: 15px;
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <div class="dashboard-container">
+        <!-- 2. Contenu Principal -->
+        <main class="dashboard-content">
+            <!-- Calendrier (placeholder) -->
+            <div class="card calendar-card">
+                <h3>Janvier 2025</h3>
+                <div class="calendar-header">
+                    <span class="arrow">&lt;</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+                <div class="calendar-grid">
+                    <!-- Jours de la semaine -->
+                    <div class="day-label">L</div>
+                    <div class="day-label">M</div>
+                    <div class="day-label">M</div>
+                    <div class="day-label">J</div>
+                    <div class="day-label">V</div>
+                    <div class="day-label">S</div>
+                    <div class="day-label">D</div>
+
+                    <!-- Jours du mois (Exemple pour Janvier 2025) -->
+                    <div class="day-num empty"></div>
+                    <div class="day-num empty"></div>
+                    <div class="day-num">1</div>
+                    <div class="day-num">2</div>
+                    <div class="day-num">3</div>
+                    <div class="day-num">4</div>
+                    <div class="day-num">5</div>
+                    <div class="day-num">6</div>
+                    <div class="day-num">7</div>
+                    <div class="day-num">8</div>
+                    <div class="day-num">9</div>
+                    <div class="day-num">10</div>
+                    <div class="day-num">11</div>
+                    <div class="day-num">12</div>
+                    <div class="day-num">13</div>
+                    <div class="day-num">14</div>
+                    <div class="day-num selected-day">15</div> <!-- Jour sélectionné -->
+                    <div class="day-num range">16</div>
+                    <div class="day-num range">17</div>
+                    <div class="day-num range">18</div>
+                    <div class="day-num range">19</div>
+                    <div class="day-num range">20</div>
+                    <div class="day-num range">21</div>
+                    <div class="day-num range">22</div>
+                    <div class="day-num range">23</div>
+                    <div class="day-num selected-range">24</div> <!-- Fin de la plage -->
+                    <div class="day-num active-day">25</div> <!-- Autre campagne -->
+                    <div class="day-num">26</div>
+                    <div class="day-num">27</div>
+                    <div class="day-num">28</div>
+                    <div class="day-num">29</div>
+                    <div class="day-num">30</div>
+                    <div class="day-num">31</div>
+                </div>
+            </div>
+
+            <!-- Carte Interactive -->
+            <div class="card map-card">
+                <div id="map"></div>
+            </div>
+
+            <!-- Informations sur le site sélectionné -->
+            <div class="card excavation-site-card">
+                <div class="site-image-placeholder"></div>
+                <h3 class="site-title">{{ campagne_selectionnee.lieu }}</h3>
+                <div class="location-details">
+                    <i class="location-icon fas fa-map-marker-alt"></i>
+                    <span>Début : {{ campagne_selectionnee.date_debut.strftime('%d/%m/%Y') }}</span>
+                </div>
+                <div class="site-manager">
+                    <div class="avatar-xs"></div>
+                    <span>Responsable : {{ campagne_selectionnee.chercheur_patron.prenom }} {{ campagne_selectionnee.chercheur_patron.nom }}</span>
+                </div>
+                <button class="btn-choose">Choisir ce site</button>
+            </div>
+
+            <!-- Liste des utilisateurs -->
+            <div class="card user-list-card">
+                <h3>Équipe mobilisée</h3>
+                <ul class="user-list">
+                    {% for chercheur in tous_les_chercheurs %}
+                    <li class="user-item">
+                        <div class="avatar-md"></div>
+                        <div class="user-details">
+                            <p class="user-name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
+                            <span class="specialty-icon">Spécialité principale</span>
+                        </div>
+                        <button class="btn-add">Ajouter</button>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Zone de création -->
+            <div class="upload-area">
+                <div class="card upload-card">
+                    <form action="{{ url_for('creer_campagne') }}" method="POST" id="creation-form">
+                        <h4>Créer une nouvelle campagne</h4>
+                        
+                        <label for="lieu">Lieu :</label>
+                        <input type="text" id="lieu" name="lieu" required>
+                        
+                        <label for="date_debut">Date de début :</label>
+                        <input type="date" id="date_debut" name="date_debut" required>
+                        
+                        <label for="duree_jours">Durée (jours) :</label>
+                        <input type="number" id="duree_jours" name="duree_jours" required>
+                        
+                        <label for="responsable">Responsable :</label>
+                        <select name="responsable" id="responsable" required>
+                            {% for chercheur in tous_les_chercheurs %}
+                            <option value="{{ chercheur.idChercheur }}">{{ chercheur.prenom }} {{ chercheur.nom }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <label for="chercheurs">Mobiliser :</label>
+                        <select name="chercheurs" id="chercheurs" multiple>
+                            {% for chercheur in tous_les_chercheurs %}
+                            <option value="{{ chercheur.idChercheur }}">{{ chercheur.prenom }} {{ chercheur.nom }}</option>
+                            {% endfor %}
+                        </select>
+
+                    </form>
+                </div>
+                <button type="submit" form="creation-form" class="btn-create-campaign">Créer campagne</button>
+            </div>
+        </main>
+        <!-- Leaflet JS -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+                crossorigin=""></script>
+
+    <script>
+        // 1. Initialisation de la carte
+        const map = L.map('map').setView([46.603354, 1.888334], 6); // Centre sur la France
+
+        // 2. Ajout du fond de carte (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // 3. Récupération des données des campagnes depuis Flask
+        const campagnes = JSON.parse('{{ campagnes_coords | tojson | safe }}');
+
+        // 4. Ajout des marqueurs pour chaque campagne
+        campagnes.forEach(campagne => {
+            if (campagne.coords) {
+                const marker = L.marker(campagne.coords).addTo(map);
+                marker.bindPopup(`<b>${campagne.lieu}</b><br><a href="/campagne/${campagne.id}">Voir détails</a>`);
+
+                // Quand on clique sur un marqueur, on met à jour le champ "lieu" du formulaire
+                marker.on('click', function() {
+                    document.getElementById('lieu').value = campagne.lieu;
+                });
+            }
+        });
+
+        // 5. Logique pour ajouter un marqueur au clic sur la carte
+        let nouveauMarqueur;
+        map.on('click', function(e) {
+            const lat = e.latlng.lat;
+            const lng = e.latlng.lng;
+
+            // Supprimer l'ancien marqueur s'il existe
+            if (nouveauMarqueur) {
+                map.removeLayer(nouveauMarqueur);
+            }
+
+            // Ajouter un nouveau marqueur
+            nouveauMarqueur = L.marker([lat, lng]).addTo(map);
+
+            // Remplir le champ lieu avec "Nouveau site" et mettre à jour les coordonnées
+            // (pour une implémentation plus avancée, on utiliserait une API de géocodage inversé)
+            document.getElementById('lieu').value = `Site (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            
+            // On pourrait aussi stocker les coordonnées dans des champs cachés du formulaire
+            // let latInput = document.getElementById('coord_lat');
+            // let lngInput = document.getElementById('coord_lng');
+            // if (!latInput) {
+            //     latInput = document.createElement('input');
+            //     latInput.type = 'hidden';
+            //     latInput.id = 'coord_lat';
+            //     latInput.name = 'coord_lat';
+            //     document.getElementById('creation-form').appendChild(latInput);
+                
+            //     lngInput = document.createElement('input');
+            //     lngInput.type = 'hidden';
+            //     lngInput.id = 'coord_lng';
+            //     lngInput.name = 'coord_lng';
+            //     document.getElementById('creation-form').appendChild(lngInput);
+            // }
+            // latInput.value = lat;
+            // lngInput.value = lng;
+        });
+
+    </script>
+    </div>
+{% endblock %}

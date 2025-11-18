@@ -141,7 +141,7 @@ body {
     justify-content: center;
     align-items: center;
     position: relative;
-    background-image: url('/static/Images/index.jpeg'); 
+    background-image: url('/static/images/index.jpeg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
