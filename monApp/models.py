@@ -89,11 +89,10 @@ class Campagne(db.Model):
     idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
 
     chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
-    mobiliser = db.relationship("Mobiliser", back_populates="campagne")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
     utiliser = db.relationship("Utiliser", back_populates="campagne")
-    chercheurs = db.relationship("Chercheur", secondary="MOBILISER", back_populates="campagnes")
+    mobiliser = db.relationship("Mobiliser", back_populates="campagne")
 
     def __repr__(self):
         return f"<Campagne {self.id_campagne} lieu={self.lieu}>"
