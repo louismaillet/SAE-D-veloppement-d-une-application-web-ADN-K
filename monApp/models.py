@@ -1,9 +1,10 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import event, DDL
 from datetime import datetime
-from .app import db
+from .app import db,login_manager
+from flask_login import UserMixin
 
-class Chercheur(db.Model):
+class Chercheur(db.Model,UserMixin):
     __tablename__ = 'CHERCHEUR'
 
     idChercheur = db.Column(db.Integer, primary_key=True)
@@ -11,14 +12,22 @@ class Chercheur(db.Model):
     prenom = db.Column(db.String(50), nullable=False)
     salaire_par_jour = db.Column(db.Numeric(10, 2))
 
+    identifiant = db.Column(db.String(15), unique=True)
+    mot_de_passe = db.Column(db.String(255))
+	# Rôle de l'utilisateur : 'user' (par défaut) ou 'admin'
+    role = db.Column(db.String(20), default='user')
+
     posseder = db.relationship("Posseder", back_populates="chercheur")
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
     campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
-    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs")
 
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
+
+@login_manager.user_loader
+def load_user(identifiant):
+    return db.session.get(Chercheur,identifiant)
 
 
 class Plateforme(db.Model):
