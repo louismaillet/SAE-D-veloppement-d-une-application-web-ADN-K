@@ -14,7 +14,7 @@
     <body>
         <header class="navbar" role="banner">
             <div class="nav-left">
-                <a href="{{ url_for('index') }}" title="Accueil">
+                <a href="{{ url_for('connexion') }}" title="Accueil">
                     <img src="{{ url_for('static', filename='images/logo_index.png') }}" alt="Logo" class="nav-logo">
                 </a>
             </div>
@@ -22,13 +22,13 @@
             <nav>
                 <ul class="nav-links">
                     <li >
-                        <a href="{{ url_for('index') }}">Accueil</a>
+                        <a href="{{ url_for('connexion') }}">Accueil</a>
                     </li>
                     <li >
                         <a href="{{ url_for('parametres') }}">Paramètres</a>
                     </li>
                     <li>
-                        <a href="{{ url_for('deconnexion') }}">Se déconnecter</a>
+                        <a href="{{ url_for('logout') }}">Se déconnecter</a>
                     </li>
 
                 </ul>
