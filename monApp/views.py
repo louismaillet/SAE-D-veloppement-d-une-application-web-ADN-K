@@ -155,7 +155,7 @@ def inscription():
 
 @app.route('/home_chercheur/')
 def home_chercheur():
-        return render_template("home_chercheur.html")
+        return render_template("home_chercheur.html",chercheur=current_user)
 
 @app.route('/home_admin/')
 def home_admin():
