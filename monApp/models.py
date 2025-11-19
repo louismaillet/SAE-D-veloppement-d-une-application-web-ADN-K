@@ -4,7 +4,7 @@ from datetime import datetime
 from .app import db,login_manager
 from flask_login import UserMixin
 
-class Chercheur(db.Model,UserMixin):
+class Chercheur(db.Model, UserMixin):
     __tablename__ = 'CHERCHEUR'
 
     idChercheur = db.Column(db.Integer, primary_key=True)
@@ -14,7 +14,6 @@ class Chercheur(db.Model,UserMixin):
 
     identifiant = db.Column(db.String(15), unique=True)
     mot_de_passe = db.Column(db.String(255))
-	# Rôle de l'utilisateur : 'user' (par défaut) ou 'admin'
     role = db.Column(db.String(20), default='user')
 
     posseder = db.relationship("Posseder", back_populates="chercheur")
@@ -22,12 +21,18 @@ class Chercheur(db.Model,UserMixin):
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
     campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
 
+    def get_id(self):
+        return self.identifiant
+
+    def is_admin(self):
+        return self.role == 'admin'
+
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
 
 @login_manager.user_loader
 def load_user(identifiant):
-    return db.session.get(Chercheur,identifiant)
+    return Chercheur.query.filter_by(identifiant=identifiant).first()
 
 
 class Plateforme(db.Model):

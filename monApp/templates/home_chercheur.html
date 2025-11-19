@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}<title>Home chercheur</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_chercheur.css') }}">
+{% endblock %}
+
+{% block main %}
+<h1>Bienvenue, {{ current_user.nom }} {{ current_user.prenom }}</h1>
+{% endblock %}

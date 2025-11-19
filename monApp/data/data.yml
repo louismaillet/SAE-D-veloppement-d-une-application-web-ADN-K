@@ -387,6 +387,18 @@ CHERCHEUR:
     identifiant: 'user50'
     mdp: 'pwd50'
     role: 'chercheur'
+  - id_chercheur: 51
+    nom: 'Akhemkham'
+    prenom: 'Mehdi'
+    identifiant: 'admin'
+    mdp: 'admin'
+    role: 'admin'
+  - id_chercheur: 52
+    nom: 'Maillet'
+    prenom: 'Louis'
+    identifiant: 'louis'
+    mdp: 'louis'
+    role: 'technique'
 
 # Insertion des données dans la table PLATEFORME (20 insertions)
 PLATEFORME:

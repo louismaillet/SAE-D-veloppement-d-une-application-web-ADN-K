@@ -13,7 +13,7 @@ class InscriptionForm(FlaskForm):
 
 class ConnexionForm(FlaskForm):
     identifiant = StringField('identifiant', validators=[DataRequired()])
-    mot_de_passe = PasswordField('mot_de_passe', validators=[DataRequired()])
+    mot_de_passe = PasswordField('mot de passe', validators=[DataRequired()])
     next = HiddenField()
 
     def get_authenticated_client(self):
