@@ -72,12 +72,18 @@ def loaddb(filename):
     db.session.commit()
 
     # CHERCHEUR
+    from hashlib import sha256
+    m = sha256()
     for entry in data.get('CHERCHEUR', []) or []:
+        m.update(entry.get('mdp').encode())
         obj = Chercheur(
             idChercheur=entry.get('id_chercheur'),
             nom=entry.get('nom'),
             prenom=entry.get('prenom', ''),
-            salaire_par_jour=entry.get('salaire_par_jour', entry.get('tarif_horaire'))
+            salaire_par_jour=entry.get('salaire_par_jour', entry.get('tarif_horaire')),
+            identifiant=entry.get('identifiant'),
+            mot_de_passe=m.hexdigest(),
+            role=entry.get('role', 'user')
         )
         db.session.merge(obj)
     db.session.commit()

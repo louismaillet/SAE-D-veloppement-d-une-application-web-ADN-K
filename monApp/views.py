@@ -4,6 +4,27 @@ from flask import render_template, request, url_for, redirect, flash, session
 from .app import db
 from .models import Campagne, Chercheur, Mobiliser
 import logging as lg
+from .forms import InscriptionForm, ConnexionForm
+from flask_login import login_user, logout_user, login_required, current_user
+from functools import wraps
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'admin':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def technique_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'technique':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
 
 @app.route('/')
 @app.route('/index/')
@@ -86,3 +107,24 @@ def creer_campagne():
 @app.route('/page-fouille/')
 def page_fouille():
         return render_template("page-fouille.html")
+
+@app.route('/connexion/', methods=['GET', 'POST'])
+def connexion():
+    lg.warning('connexion à la page de connexion')
+    form = ConnexionForm()
+    client = None
+    if not form.is_submitted():
+        form.next.data = request.args.get('next')
+    elif form.validate_on_submit():
+        try:
+            identifiant = (form.identifiant.data or '').strip()
+            pwd = (form.mot_de_passe.data or '').strip()
+        except Exception:
+            identifiant = ''
+            pwd = ''
+        client = form.get_authenticated_client()
+        if client:
+            login_user(client)
+            next = form.next.data or url_for("index")
+            return redirect(next)
+    return render_template("connexion.html", form=form)
