@@ -57,7 +57,7 @@ def campagne(id_campagne=2):
 
         # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
         campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
-        chercheurs_mobilises = campagne_selectionnee.chercheurs
+        chercheurs_mobilises = campagne_selectionnee.mobiliser
         
         # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
         tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
