@@ -14,8 +14,8 @@ class Chercheur(db.Model):
     posseder = db.relationship("Posseder", back_populates="chercheur")
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
-    campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
-    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs")
+    campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron", foreign_keys='Campagne.idChercheurPatron')
+    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs", overlaps="mobiliser")
 
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
@@ -87,13 +87,16 @@ class Campagne(db.Model):
     status_ = db.Column(db.String(50))
     lieu = db.Column(db.String(50))
     idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
+    # Coordonnées géographiques du site de fouille (optionnelles)
+    latitude = db.Column(db.Float)
+    longitude = db.Column(db.Float)
 
     chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
-    mobiliser = db.relationship("Mobiliser", back_populates="campagne")
+    mobiliser = db.relationship("Mobiliser", back_populates="campagne", overlaps="chercheurs,campagnes")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
     utiliser = db.relationship("Utiliser", back_populates="campagne")
-    chercheurs = db.relationship("Chercheur", secondary="MOBILISER", back_populates="campagnes")
+    chercheurs = db.relationship("Chercheur", secondary="MOBILISER", back_populates="campagnes", overlaps="mobiliser")
 
     def __repr__(self):
         return f"<Campagne {self.id_campagne} lieu={self.lieu}>"
@@ -105,8 +108,8 @@ class Mobiliser(db.Model):
     idChercheur = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'), primary_key=True)
     id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'), primary_key=True)
 
-    chercheur = db.relationship("Chercheur", back_populates="mobiliser")
-    campagne = db.relationship("Campagne", back_populates="mobiliser")
+    chercheur = db.relationship("Chercheur", back_populates="mobiliser", overlaps="campagnes,chercheurs")
+    campagne = db.relationship("Campagne", back_populates="mobiliser", overlaps="campagnes,chercheurs")
 
     def __repr__(self):
         return f"<Mobiliser chercheur={self.idChercheur} campagne={self.id_campagne}>"
@@ -456,4 +459,3 @@ BEGIN
 END ;''')
 
 event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_update)
-

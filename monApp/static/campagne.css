@@ -1,448 +1,307 @@
-/* Variables de Couleur */
-:root {
-    --bg-color-light: #f3f5f6;
-    --bg-color-dark: #e8ecee;
-    --primary-color: #2e5c6a; /* Couleur du texte principal et icônes */
-    --secondary-color: #a4b2b6; /* Couleur de la grille de fond et des séparateurs */
-    --card-color: #ffffff;
-    --shadow-color: rgba(0, 0, 0, 0.05);
-    --hover-bg: #e0e5e8;
-}
-
-/* Base et Conteneur */
+/* General Setup */
 body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-color-dark);
+    background-color: #f0f2f5; /* Light grey/green background */
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     min-height: 100vh;
-}
-
-.dashboard-container {
-    width: 90%;
-    max-width: 1200px;
-    background-color: var(--bg-color-light);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px var(--shadow-color);
-    padding: 30px;
-    margin: 40px 0;
-}
-
-/* Composant de Carte Général */
-.card {
-    background-color: var(--card-color);
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: 0 4px 10px var(--shadow-color);
-    display: flex;
-    flex-direction: column;
-}
-
-/* 1. Barre de Navigation Supérieure */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 30px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--primary-color);
-}
-
-.logo i {
-    font-size: 24px;
-    padding: 8px;
-    background-color: var(--hover-bg);
-    border-radius: 50%;
-}
-
-.logo span {
-    font-size: 0.8em;
-    color: var(--secondary-color);
-}
-
-.main-nav {
-    display: flex;
-    gap: 40px;
-}
-
-.nav-item {
-    text-decoration: none;
-    color: var(--secondary-color);
-    font-weight: 500;
-    padding: 5px 10px;
-    transition: color 0.3s;
-}
-
-.nav-item.active {
-    color: var(--primary-color);
-    font-weight: bold;
-    border-bottom: 2px solid var(--primary-color);
-}
-
-.user-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.icon {
-    font-size: 1.2em;
-    color: var(--secondary-color);
-}
-
-/* Avatars (simulés) */
-.avatar-sm, .avatar-md, .avatar-xs {
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    /* Couleurs pour simuler des personnes différentes */
-    background-image: linear-gradient(135deg, #a4b2b6 0%, #7e8c90 100%); 
-}
-
-.avatar-sm {
-    width: 30px;
-    height: 30px;
-}
-.avatar-xs {
-    width: 20px;
-    height: 20px;
-}
-
-
-/* 2. Contenu Principal du Tableau de Bord (Grille) */
-.dashboard-content {
-    display: grid;
-    gap: 20px;
-    /* Définition de la grille: 2 colonnes principales à gauche, 1 colonne pour les cartes à droite */
-    grid-template-areas:
-        "calendar map site"
-        "users map site-placeholder"; /* J'ajoute un placeholder pour la zone libre en bas à droite */
-    grid-template-columns: 1fr 1.2fr 1fr;
-}
-
-/* Attribution des Zones de Grille */
-.calendar-card { grid-area: calendar; }
-.map-card { grid-area: map; }
-.excavation-site-card { grid-area: site; }
-.user-list-card { grid-area: users; }
-.upload-area { grid-area: site-placeholder; }
-
-/* 2.1. Bloc Calendrier */
-.calendar-card {
-    position: relative;
-    padding-top: 50px; /* Espace pour le titre et les flèches */
-}
-
-.calendar-card h3 {
-    position: absolute;
-    top: 20px;
-    left: 20px;
     margin: 0;
-    color: var(--primary-color);
+    padding: 20px;
+}
+
+/* Dashboard Layout (Grid) */
+.dashboard-container {
+    display: grid;
+    /* Defines the 2x2 grid layout */
+    grid-template-columns: 450px 1fr; /* Adjust sizes as necessary */
+    grid-template-rows: auto auto; 
+    gap: 30px; /* Spacing between major cards */
+    max-width: 1400px;
+    width: 100%;
+}
+
+/* Card Styling */
+.card {
+    background-color: white;
+    border-radius: 25px; /* Rounded corners */
+    padding: 20px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+/* --- CALENDAR CARD (TOP LEFT) --- */
+
+.calendar-card {
+    /* Specific padding/layout for the calendar */
 }
 
 .calendar-header {
-    position: absolute;
-    top: 20px;
-    right: 20px;
     display: flex;
-    gap: 10px;
-}
-
-.calendar-header .arrow {
-    background-color: var(--hover-bg);
-    padding: 5px 8px;
-    border-radius: 8px;
-    color: var(--secondary-color);
-    cursor: pointer;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    font-size: 0.9em;
-}
-
-.day-label {
-    color: var(--secondary-color);
-    padding: 10px 0;
-    font-weight: bold;
-}
-
-.day-num {
-    color: var(--primary-color);
-    padding: 10px 0;
-    margin: 2px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.day-num:hover:not(.empty):not(.selected-day) {
-    background-color: var(--hover-bg);
-}
-
-.day-num.empty {
-    color: var(--secondary-color);
-    opacity: 0.4;
-    cursor: default;
-}
-
-.day-num.active-day {
-    color: #4CAF50; /* Vert pour l'exemple */
-    font-weight: bold;
-}
-
-.day-num.selected-day {
-    background-color: var(--primary-color);
-    color: var(--card-color);
-    font-weight: bold;
-}
-
-/* Styles pour la sélection de la période */
-.day-num.range {
-    background-color: var(--hover-bg);
-    color: var(--primary-color);
-    border-radius: 0; /* Pour que les jours au milieu de la plage se "collent" */
-}
-
-.day-num.selected-range {
-    background-color: var(--primary-color);
-    color: var(--card-color);
-    font-weight: bold;
-}
-
-/* 2.2. Bloc Carte de France */
-.map-card {
-    /* On retire le padding pour que la carte prenne toute la place */
-    padding: 0;
-    overflow: hidden; /* Assure que la carte ne dépasse pas les bords arrondis */
-}
-
-/* 2.3. Bloc Site de Fouille */
-.excavation-site-card {
-    padding: 10px;
-    overflow: hidden; /* Pour contenir l'image et le texte */
-}
-
-.site-image-placeholder {
-    height: 150px; /* Hauteur de l'image */
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="#a4b2b6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="white">Site</text></svg>');
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 15px;
+}
+
+.calendar-header h2 {
+    font-size: 1.2em;
+    color: #4a4a4a;
+}
+
+.calendar-nav .nav-button {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    padding: 10px 0;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+thead th {
+    color: #888;
+    font-weight: normal;
+}
+
+.current-day {
+    background-color: #5cb85c; /* Example green background */
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+/* --- MAP & SITE INFO (TOP RIGHT) --- */
+
+.map-container {
+    background-color: white; 
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0; /* La carte Leaflet n'a pas besoin de padding interne */
+    /* La hauteur sera déterminée par la grille */
+    min-height: 250px; /* Hauteur minimale pour être visible */
+}
+
+.france-map-placeholder {
+    /* Represents the black France map silhouette */
+    background-color: black;
+    /* Use the image's aspect ratio/size */
+    width: 250px; 
+    height: 250px; 
+    border-radius: 50%; /* Just to give it a solid presence, replace with SVG/Image */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-marker {
+    color: white;
+    font-size: 24px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.site-info-wrapper {
+    /* Prendra la largeur de la colonne de la grille */
+    display: flex;
+    align-items: center;
+    background-color: #e6f1f0; /* Light green/grey background */
+}
+
+.site-info-card {
+    /* Content inside the right panel */
+}
+
+.site-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 10px;
 }
 
 .site-title {
     font-weight: bold;
-    color: var(--primary-color);
-    margin: 0;
-    line-height: 1.2;
+    font-size: 1.1em;
+    margin-bottom: 10px;
 }
 
-.location-details {
+.location {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin: 10px 0;
+    margin-bottom: 15px;
     font-size: 0.9em;
-    color: var(--secondary-color);
+    color: #666;
 }
 
 .location-icon {
-    color: var(--secondary-color);
+    color: #4a4a4a;
+    margin-right: 5px;
 }
 
-.site-manager {
+.researcher-profile {
     display: flex;
     align-items: center;
-    gap: 8px;
     margin-bottom: 15px;
-    font-size: 0.9em;
-    color: var(--primary-color);
 }
 
-/* Bouton Choisir */
-.btn-choose {
-    background-color: var(--primary-color);
-    color: var(--card-color);
+.researcher-photo {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: #5cb85c; 
+    color: white;
     border: none;
-    padding: 10px 0;
-    border-radius: 10px;
+    border-radius: 15px;
+    padding: 8px 20px;
     cursor: pointer;
     font-weight: bold;
-    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 10px;
 }
 
-.btn-choose:hover {
-    background-color: #3f7b8c;
+/* --- TEAM LIST (BOTTOM LEFT) --- */
+
+.team-list-card {
+    position: relative;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
 }
 
-/* 2.4. Bloc Liste des Utilisateurs */
-.user-list-card {
-    padding: 20px 30px;
-}
-
-.user-list {
-    list-style: none;
-    padding: 0;
-    max-height: 250px; /* Hauteur maximale avant que la scrollbar n'apparaisse */
-    overflow-y: auto; /* Ajoute une scrollbar verticale si nécessaire */
-}
-
-.user-item {
+.team-member {
     display: flex;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px solid var(--hover-bg);
+    border-bottom: 1px solid #eee;
 }
 
-.user-item:last-child {
+.team-member:last-child {
     border-bottom: none;
 }
 
-.avatar-md {
-    width: 40px;
-    height: 40px;
-    margin-right: 15px;
-    /* Couleurs spécifiques pour les avatars (simulées) */
-    background-image: linear-gradient(45deg, #6c7a89 0%, #404b57 100%);
-}
-
-.user-2 {
-    background-image: linear-gradient(45deg, #a46473 0%, #874955 100%);
-}
-.user-3 {
-    background-image: linear-gradient(45deg, #5c9c9b 0%, #3e6a6a 100%);
-}
-
-.user-name {
-    flex-grow: 1;
-    font-weight: bold;
-    color: var(--primary-color);
-    margin: 0;
-}
-
-.user-details {
-    flex-grow: 1;
+.profile-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
     margin-right: 15px;
 }
 
-.specialty-icon {
-    color: var(--secondary-color);
-    font-size: 1em;
-    display: block;
-    margin-top: 2px;
-    font-style: italic;
-}
-
-/* Bouton Ajouter */
-.btn-add {
-    background: none;
-    border: 1px solid var(--secondary-color);
-    color: var(--secondary-color);
-    padding: 5px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.8em;
-    transition: all 0.2s;
-}
-
-.btn-add:hover {
-    background-color: var(--secondary-color);
-    color: var(--card-color);
-}
-
-
-/* 2.5. Bloc Téléverser et Créer Campagne */
-.upload-area {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-end; /* Aligner le bouton "Créer campagne" à droite */
-}
-
-.upload-card {
-    width: 100%;
-    height: 200px;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--bg-color-light); /* Couleur de fond légèrement plus claire que le container principal */
-    border: 2px dashed var(--secondary-color);
-    cursor: pointer;
-}
-
-.upload-icon {
-    font-size: 3em;
-    color: var(--secondary-color);
-    margin-bottom: 5px;
-}
-
-.upload-card p {
-    color: var(--primary-color);
+.name {
+    flex-grow: 1;
+    font-size: 1.1em;
     font-weight: bold;
 }
 
-/* Bouton Créer Campagne */
-.btn-create-campaign {
-    background-color: var(--primary-color);
-    color: var(--card-color);
+.icon-badge {
+    color: #5cb85c;
+    font-size: 1.5em;
+    margin-right: 20px;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0; 
+    color: #4a4a4a;
     border: none;
-    padding: 15px 30px;
     border-radius: 15px;
+    padding: 5px 15px;
+    cursor: pointer;
+}
+
+.separator {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: #ccc;
+    border-radius: 1px;
+}
+
+/* --- BOTTOM RIGHT AREA --- */
+
+.btn-campaign {
+    background-color: #5cb85c; 
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 15px 30px;
     cursor: pointer;
     font-weight: bold;
     font-size: 1.1em;
-    transition: background-color 0.3s;
+    box-shadow: 0 4px 8px rgba(92, 184, 92, 0.4);
+    width: auto; /* Le bouton prendra sa propre largeur */
 }
 
-.btn-create-campaign:hover {
-    background-color: #3f7b8c;
+.bottom-right-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espace entre la carte et le bouton */
 }
 
-/* Ajustements pour les petits écrans (Responsivité de base) */
-@media (max-width: 1000px) {
-    .dashboard-content {
-        grid-template-areas:
-            "calendar calendar"
-            "map map"
-            "site users"
-            "site-placeholder users";
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .main-nav {
-        gap: 20px;
-    }
+.bottom-right-container #map {
+    flex-grow: 1; /* La carte prendra l'espace vertical disponible */
+    width: 100%;
+    border-radius: 25px;
 }
 
-@media (max-width: 600px) {
-    .dashboard-container {
-        padding: 15px;
-    }
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .main-nav {
-        gap: 10px;
-    }
-    .dashboard-content {
-        grid-template-areas:
-            "calendar"
-            "map"
-            "site"
-            "users"
-            "site-placeholder";
-        grid-template-columns: 1fr;
-    }
+.bottom-right-container .btn-campaign {
+    align-self: flex-end; /* Aligne le bouton à droite */
 }
+        .team-list-card {
+            /* Définit une hauteur maximale pour la liste des chercheurs */
+            max-height: 350px; /* Vous pouvez ajuster cette valeur */
+            /* Ajoute une barre de défilement verticale si le contenu dépasse */
+            overflow-y: auto;
+        }
+        .calendar-card td {
+            cursor: pointer;
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 50%;
+        }
+        .calendar-card td:hover {
+            background-color: #f0f0f0;
+        }
+        .calendar-card td.inactive {
+            color: #ccc;
+            cursor: default;
+        }
+        .calendar-card td.inactive:hover {
+            background-color: transparent;
+        }
+        .calendar-card td.start-date, .calendar-card td.end-date {
+            background-color: #007bff;
+            color: white;
+        }
+        .calendar-card td.in-range {
+            background-color: #e0efff;
+            border-radius: 0;
+        }
+  

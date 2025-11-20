@@ -34,23 +34,62 @@ def campagne(id_campagne=2):
             "Metz": [49.1193, 6.1757], "Besançon": [47.2378, 6.0241], "Perpignan": [42.6887, 2.8948]
         }
 
+        # Dictionnaire pour mapper les habilitations à des icônes Font Awesome
+        icones_habilitations = {
+            'Manipulation génétique niveau 1': 'fa-dna',
+            'Manipulation génétique niveau 2': 'fa-dna',
+            'Biologie moléculaire': 'fa-atom',
+            'Microbiologie': 'fa-bacterium',
+            'Chimie organique': 'fa-flask',
+            'Bioinformatique': 'fa-laptop-code',
+            'Immunologie': 'fa-shield-virus',
+            'Virologie': 'fa-virus',
+            'Culture cellulaire': 'fa-vial',
+            'Spectroscopie': 'fa-wave-square',
+            'Chromatographie': 'fa-chart-bar',
+            'Microscopie électronique': 'fa-microscope',
+            'PCR et séquençage': 'fa-dna',
+            'Protéomique': 'fa-project-diagram',
+            'Génomique': 'fa-dna'
+        }
+
         # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
         campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
         chercheurs_mobilises = campagne_selectionnee.chercheurs
         
         # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
         tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
-        
-        # Préparer les données pour la carte
+
+        # Préparer les données pour la carte: construire un objet par campagne
         toutes_les_campagnes = Campagne.query.all()
-        campagnes_coords = [{"id": c.id_campagne, "lieu": c.lieu, "coords": lieux_coords.get(c.lieu)} for c in toutes_les_campagnes]
+        campagnes_coords = []
+        for c in toutes_les_campagnes:
+            # Priorité aux coordonnées stockées en base si présentes
+            if getattr(c, 'latitude', None) is not None and getattr(c, 'longitude', None) is not None:
+                latitude = float(c.latitude)
+                longitude = float(c.longitude)
+            else:
+                coords = lieux_coords.get(c.lieu)
+                latitude = coords[0] if coords else None
+                longitude = coords[1] if coords else None
+            campagnes_coords.append({
+                "id": c.id_campagne,
+                "lieu": c.lieu,
+                "latitude": latitude,
+                "longitude": longitude,
+                "date_debut": c.date_debut.isoformat() if c.date_debut else None,
+                "statut": c.status_,
+                "responsable_nom": c.chercheur_patron.nom if c.chercheur_patron else "",
+                "responsable_prenom": c.chercheur_patron.prenom if c.chercheur_patron else ""
+            })
 
         return render_template(
                 "campagne.html",
                 campagne_selectionnee=campagne_selectionnee,
                 chercheurs_mobilises=chercheurs_mobilises,
                 tous_les_chercheurs=tous_les_chercheurs,
-                campagnes_coords=campagnes_coords
+                campagnes_coords=campagnes_coords,
+                icones_habilitations=icones_habilitations
         )
 
 @app.route('/campagne/creer', methods=['POST'])
@@ -63,12 +102,17 @@ def creer_campagne():
     ids_chercheurs_mobilises = request.form.getlist('chercheurs')
 
     # 2. Créer la nouvelle campagne
+    # On lit latitude/longitude si fournis (optionnel)
+    lat = request.form.get('latitude')
+    lon = request.form.get('longitude')
     nouvelle_campagne = Campagne(
         lieu=lieu,
         date_debut=date_debut,
         duree_jour=int(duree_jours) if duree_jours else 0,
         idChercheurPatron=int(id_responsable),
-        status_="Planifiée" # Statut par défaut
+        status_="Planifiée", # Statut par défaut
+        latitude=float(lat) if lat else None,
+        longitude=float(lon) if lon else None
     )
     db.session.add(nouvelle_campagne)
     # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
@@ -83,6 +127,7 @@ def creer_campagne():
     flash(f"La campagne à {lieu} a été créée avec succès !", "success")
     return redirect(url_for('campagne', id_campagne=nouvelle_campagne.id_campagne))
 
-@app.route('/page-fouille/')
-def page_fouille():
-        return render_template("page-fouille.html")
+@app.route('/page-fouille/<int:id_campagne>')
+def page_fouille(id_campagne):
+        campagne = Campagne.query.get_or_404(id_campagne)
+        return render_template("page-fouille.html", campagne=campagne)
