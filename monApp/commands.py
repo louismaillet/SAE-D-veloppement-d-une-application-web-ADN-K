@@ -208,7 +208,7 @@ def loaddb(filename):
             idMat=entry.get('id_materiel'),
             nomMat=entry.get('nom'),
             prix=entry.get('prix'),
-            durabilite=entry.get('durabilite')
+            durabilite=entry.get('durabilite_jours')
         )
         db.session.merge(obj)
     db.session.commit()
@@ -239,3 +239,9 @@ def syncdb():
     '''Creates all missing tables. '''
     db.create_all()
     lg.warning('Database synchronized!')
+
+@app.cli.command()
+def delateAll():
+    '''Creates all missing tables. '''
+    db.drop_all()
+    lg.warning('Database deleted!')

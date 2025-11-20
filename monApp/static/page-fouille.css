@@ -406,3 +406,19 @@ button {
     background-color: var(--accent-blue);
     border-radius: 4px;
 }
+
+/* ====================
+   Add Researcher Section
+   ==================== */
+.add-researcher-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.add-researcher-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
