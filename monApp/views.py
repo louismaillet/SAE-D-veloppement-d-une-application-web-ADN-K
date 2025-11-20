@@ -155,12 +155,20 @@ def inscription():
 
 @app.route('/home_chercheur/')
 def home_chercheur():
-        return render_template("home_chercheur.html",chercheur=current_user)
+    return render_template("home_chercheur.html",chercheur=current_user)
 
 @app.route('/home_admin/')
 def home_admin():
-        return render_template("home_admin.html")
+    return render_template("home_admin.html")
 
 @app.route('/home_technique/')
 def home_technique():
-        return render_template("home_technique.html")
+    return render_template("home_technique.html")
+
+@app.route('/campagnes/')
+def campagnes():
+        return render_template("campagnes.html")
+
+@app.route('/adn/')
+def adn():
+    return render_template("adn.html")
