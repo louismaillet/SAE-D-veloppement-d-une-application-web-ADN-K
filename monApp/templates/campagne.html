@@ -40,12 +40,12 @@
                     <p class="site-title"><strong id="site-title">{{ campagne_selectionnee.lieu }}</strong></p>
                     <div class="location">
                         <i class="fas fa-map-marker-alt location-icon"></i>
-                        <p>Statut : <span id="site-status">{{ campagne_selectionnee.status_ }}</span></p>
+                        <p>Statut : <span id="site-status">{{ campagne_selectionnee.statut }}</span></p>
                     </div>
                     <div class="researcher-profile">
-                        {% if campagne_selectionnee.chercheur_patron %}
-                        <img id="researcher-photo" src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Responsable {{ campagne_selectionnee.chercheur_patron.prenom }}" class="researcher-photo">
-                        <p id="researcher-name">Responsable : {{ campagne_selectionnee.chercheur_patron.prenom }} {{ campagne_selectionnee.chercheur_patron.nom }}</p>
+                        {% if campagne_selectionnee.chercheur_responsable %}
+                        <img id="researcher-photo" src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Responsable {{ campagne_selectionnee.chercheur_responsable.prenom }}" class="researcher-photo">
+                        <p id="researcher-name">Responsable : {{ campagne_selectionnee.chercheur_responsable.prenom }} {{ campagne_selectionnee.chercheur_responsable.nom }}</p>
                         {% endif %}
                     </div>
                 </div>
@@ -53,7 +53,7 @@
         </div>
         
         <div class="card team-list-card">
-            {% for chercheur in tous_les_chercheurs %}
+            {% for chercheur in chercheurs_disponibles %}
                 <div class="team-member">
                     <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
                     <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
@@ -64,13 +64,21 @@
                         title="{{ habilitation if habilitation else 'Aucune habilitation spécifiée' }}"
                     >
                     </i>
-                    <button class="btn-secondary">Ajouter</button>
+                    <form class="form-add-researcher" action="{{ url_for('ajouter_chercheurs_campagne', id_campagne=campagne_selectionnee.id_campagne) }}" method="post" style="display: inline;">
+                        <input type="hidden" name="chercheur_id" value="{{ chercheur.idChercheur }}">
+                        <button type="submit" class="btn-secondary" data-chercheur-id="{{ chercheur.idChercheur }}">Ajouter</button>
+                    </form>
                 </div>
             {% endfor %}
         </div>
 
         <div class="bottom-right-container">
             <div id="map" class="card"></div>
+            <div class="card" id="plateformes-selectionnees-card">
+                <h4>Plateforme sélectionnée</h4>
+                <p id="plateforme-selectionnee-nom">Aucune</p>
+                <input type="hidden" name="plateforme_selectionnee_id" id="plateforme_selectionnee_id">
+            </div>
             <button class="btn-campaign">Créer campagne</button>
         </div>
     </div>
@@ -101,31 +109,47 @@
             subdomains: 'abcd'
         }).addTo(map);
 
-        const campagnes = {{ campagnes_coords|tojson }};
+        const plateformes = {{ plateformes_coords|tojson }};
+        let selectedPlateforme = null;
 
-        campagnes.forEach(campagne => {
-            if (campagne.latitude && campagne.longitude) {
-                const marker = L.marker([campagne.latitude, campagne.longitude])
+        plateformes.forEach(plateforme => {
+            if (plateforme.latitude && plateforme.longitude) {
+                const marker = L.marker([plateforme.latitude, plateforme.longitude])
                     .addTo(map)
                     .on('click', () => {
-                        updateSiteInfo(campagne);
+                        // L'événement click sur le marqueur ouvre la popup
                     });
                 marker.bindPopup(`
-                    <b><a href="/campagne/${campagne.id}">${campagne.lieu}</a></b><br>
-                    Statut: ${campagne.statut}<br>
-                    Responsable: ${campagne.responsable_prenom} ${campagne.responsable_nom}
-                `);
+                    <b>${plateforme.nom}</b><br>
+                    <button class="btn-choose-plateforme" data-id="${plateforme.id}" data-nom="${plateforme.nom}">Choisir</button>
+                `).on('popupopen', () => {
+                    document.querySelector('.btn-choose-plateforme').addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        const nom = this.dataset.nom;
+                        selectedPlateforme = { id, nom };
+                        updateSelectedPlateformeUI();
+                        marker.closePopup();
+                    });
+                });
             }
         });
 
         function updateSiteInfo(campagne) {
             document.getElementById('site-title').textContent = campagne.lieu;
             document.getElementById('site-status').textContent = campagne.statut;
-            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom || ''} ${campagne.responsable_nom || ''}`;
+            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom} ${campagne.responsable_nom}`;
             document.getElementById('site-image').alt = `Site de fouille ${campagne.lieu}`;
-            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom || ''}`;
+            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom}`;
 
             map.fitBounds(sologneBounds);
+        }
+
+        function updateSelectedPlateformeUI() {
+            const nomElement = document.getElementById('plateforme-selectionnee-nom');
+            const idInputElement = document.getElementById('plateforme_selectionnee_id');
+            
+            nomElement.textContent = selectedPlateforme ? selectedPlateforme.nom : 'Aucune';
+            idInputElement.value = selectedPlateforme ? selectedPlateforme.id : '';
         }
 
         const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
@@ -204,6 +228,33 @@
 
         renderCalendar(currentDate);
 
+        // Modernisation de l'ajout de chercheurs
+        document.querySelectorAll('.form-add-researcher').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Empêche le rechargement de la page
+
+                const url = this.action;
+                const formData = new FormData(this);
+                const teamMemberDiv = this.closest('.team-member');
+
+                fetch(url, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest' // Utile pour le backend si besoin
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Si l'ajout a réussi, on retire le chercheur de la liste des disponibles
+                        teamMemberDiv.remove();
+                    } else {
+                        console.error('Erreur lors de l\'ajout du chercheur.');
+                    }
+                })
+                .catch(error => console.error('Erreur réseau:', error));
+            });
+        });
     });
     </script>
 {% endblock %}
