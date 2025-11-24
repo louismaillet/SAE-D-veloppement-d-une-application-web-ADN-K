@@ -214,12 +214,30 @@ def budget_mensuel():
         annee = request.form.get('annee')
         montant_budget = request.form.get('montant_budget')
         
+        # Calculer le budget déjà utilisé ce mois (en excluant les campagnes "En attente")
+        budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == int(mois),
+            extract('year', Campagne.date_debut) == int(annee),
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget_utilise = float(budget_utilise) if budget_utilise else 0.0
 
         budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
+        
         if budget_existant:
+            # Vérifier que le nouveau montant n'est pas inférieur au budget utilisé
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
             budget_existant.montant_budget = float(montant_budget)
             flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
         else:
+            # Pour une création, vérifier aussi que le montant est suffisant
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
             nouveau_budget = BudgetMensuel(
                 mois=int(mois),
                 annee=int(annee),
