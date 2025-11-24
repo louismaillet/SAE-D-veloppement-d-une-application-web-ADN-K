@@ -29,7 +29,6 @@
                     </tr>
                 </thead>
                 <tbody id="calendar-body">
-                    <!-- Le corps du calendrier sera généré par JavaScript -->
                 </tbody>
             </table>
         </div>
@@ -58,7 +57,6 @@
                 <div class="team-member">
                     <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
                     <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
-                    {# Affiche l'icône de la première habilitation, ou une icône par défaut. #}
                     {% set habilitation = chercheur.posseder[0].habilitation.types if chercheur.posseder and chercheur.posseder[0].habilitation else None %}
                     {% set icone = icones_habilitations.get(habilitation, 'fa-user') %}
                     <i 
@@ -88,28 +86,23 @@
         let startDate = null;
         let endDate = null;
 
-        // Définir les limites géographiques approximatives de la Sologne
         const sologneBounds = L.latLngBounds(
-            [47.1, 1.2], // Coin Sud-Ouest
-            [47.9, 2.7]  // Coin Nord-Est
+            [47.1, 1.2], 
+            [47.9, 2.7]  
         );
 
-        // Initialisation de la carte Leaflet
         const map = L.map('map', {
-            maxBounds: sologneBounds,       // Restreint la vue à ces limites
-            maxBoundsViscosity: 1.0         // Empêche de "tirer" la carte hors des limites
-        }).fitBounds(sologneBounds); // Ajuste la vue pour montrer toute la Sologne
+            maxBounds: sologneBounds,
+            maxBoundsViscosity: 1.0
+        }).fitBounds(sologneBounds);
 
-        // Utilisation d'un fond de carte moderne et épuré de CartoDB
         L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
             subdomains: 'abcd'
         }).addTo(map);
 
-        // Récupération des données des campagnes depuis Flask
         const campagnes = {{ campagnes_coords|tojson }};
 
-        // Ajout des marqueurs pour chaque campagne
         campagnes.forEach(campagne => {
             if (campagne.latitude && campagne.longitude) {
                 const marker = L.marker([campagne.latitude, campagne.longitude])
@@ -126,17 +119,12 @@
         });
 
         function updateSiteInfo(campagne) {
-            // Mettre à jour les informations dans le bloc de droite
             document.getElementById('site-title').textContent = campagne.lieu;
             document.getElementById('site-status').textContent = campagne.statut;
             document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom} ${campagne.responsable_nom}`;
-            
-            // Mettre à jour les images (si vous avez des URLs spécifiques par campagne)
-            // Pour l'instant, on utilise les images par défaut
             document.getElementById('site-image').alt = `Site de fouille ${campagne.lieu}`;
             document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom}`;
 
-            // Recadre la carte sur la Sologne pour s'assurer qu'elle reste dans les limites
             map.fitBounds(sologneBounds);
         }
 
@@ -168,8 +156,7 @@
                     } else {
                         cell.textContent = dateCounter;
                         const cellDate = new Date(year, month, dateCounter);
-                        
-                        // Ajout des classes pour la sélection
+
                         if (startDate && cellDate.getTime() === startDate.getTime()) {
                             cell.classList.add('start-date');
                         }
@@ -192,11 +179,9 @@
 
         function selectDate(date) {
             if (!startDate || (startDate && endDate)) {
-                // Premier clic ou nouveau cycle de sélection
                 startDate = date;
                 endDate = null;
             } else {
-                // Deuxième clic
                 if (date < startDate) {
                     endDate = startDate;
                     startDate = date;
@@ -204,7 +189,6 @@
                     endDate = date;
                 }
             }
-            // Re-render pour afficher la sélection
             renderCalendar(currentDate);
         }
 
