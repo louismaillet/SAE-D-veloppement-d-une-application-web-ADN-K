@@ -126,11 +126,13 @@ def loaddb(filename):
             nom = entry.get('nom'),
             id_campagne=entry.get('id_campagne'),
             date_debut=parse_date(entry.get('date_debut')),
-            duree_jour=entry.get('duree_jour'),
+            duree_jour=entry.get('duree_jours', entry.get('duree_jour')),
             budget=entry.get('budget'),
             statut=entry.get('statut'),
             lieu=entry.get('lieu'),
             idChercheurPatron=entry.get('idChercheurPatron')
+            latitude=entry.get('latitude'), # Ajout de la latitude
+            longitude=entry.get('longitude') # Ajout de la longitude
         )
         db.session.merge(obj)
     db.session.commit()
@@ -157,7 +159,8 @@ def loaddb(filename):
     for entry in data.get('ECHANTILLON', []) or []:
         obj = Echantillon(
             idE=entry.get('id_echantillon'),
-            fichier_sequence=entry.get('fichier_sequence'),
+            nom=entry.get('nom'),
+            nom_fichier_sequence=entry.get('fichier_sequence'),
             id_campagne=entry.get('id_campagne')
         )
         db.session.merge(obj)

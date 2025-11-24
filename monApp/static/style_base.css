@@ -1,72 +1,79 @@
-/* Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* style_base.css */
 
+/* Style général du corps de la page pour que le contenu ne soit pas collé au header */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f5f5f5;
+    padding-top: 80px; /* Hauteur de la navbar + un peu de marge */
+    background-color: #f0f2f5;
+    font-family: Arial, sans-serif;
 }
 
-/* Navbar */
+/* Conteneur principal de la barre de navigation */
 .navbar {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, #b8d4d0 0%, #d4e5e3 100%);
-    position: fixed;
+    align-items: center;
+    background-color: white;
+    padding: 0 40px; /* Espacement horizontal */
+    height: 70px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: fixed; /* La barre reste en haut de l'écran */
     top: 0;
-    width: 100%;
-    z-index: 1000;
+    left: 0;
+    right: 0;
+    z-index: 1000; /* S'assure qu'elle est au-dessus des autres éléments */
+}
+
+/* Logo */
+.nav-logo-link {
+    display: flex;
+    align-items: center;
 }
 
 .nav-logo {
-    height: 50px;
+    height: 200px; /* Taille du logo */
 }
 
-nav {
-    flex: 1;
+/* Liens de navigation centraux */
+.nav-center {
     display: flex;
-    justify-content: center;
+    gap: 30px; /* Espace entre les liens */
 }
 
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 3rem;
-}
-
-.nav-links a {
-    color: #2c3e50;
+.nav-link {
     text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
+    color: #555;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
+.nav-link:hover {
+    background-color: #f0f2f5; /* Couleur de survol */
+    color: #333;
+}
+
+/* Style pour le lien de la page active */
+.nav-link.active {
+    background-color: #5cb85c; /* Vert principal de votre design */
+    color: white;
+}
+
+/* Section droite de la navigation */
 .nav-right {
     display: flex;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 20px; /* Espace entre les icônes et le lien */
 }
 
 .notification-icon {
-    width: 28px;
-    height: 28px;
+    height: 24px;
     cursor: pointer;
 }
 
 .avatar {
-    width: 45px;
-    height: 45px;
+    height: 40px;
     border-radius: 50%;
     cursor: pointer;
 }
-
-main {
-    margin-top: 90px;
-    max-width: 1200px;
-    margin: 90px auto 0;
-    padding: 0 2rem;
-}   

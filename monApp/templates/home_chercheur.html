@@ -1,11 +1,79 @@
-{% extends "base.html" %}
+{% extends "base_chercheur.html" %}
 
-{% block title %}<title>Home chercheur</title>{% endblock %}
+{% block title %}<title>Chercheur</title>{% endblock %}
 
 {% block styles %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='home_chercheur.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='home_chercheur.css') }}">
 {% endblock %}
 
 {% block main %}
-<h1>Bienvenue, {{ current_user.nom }} {{ current_user.prenom }}</h1>
+
+<div class="home-chercheur-container">
+    <div class="home-chercheur-content">
+
+        <!-- ACTION CARDS -->
+        <section class="action-cards">
+            <article class="card action-card">
+                <a href="{{ url_for('campagne') }}" class="card-link">
+                    <h3>PLANIFIER UNE NOUVELLE CAMPAGNE</h3>
+                    <p>Décider période, participants, plate-forme et lieu.</p>
+                    <span class="btn">Planifier</span>
+                </a>
+            </article>
+
+            <article class="card action-card">
+                <a href="{{ url_for('televersement') }}" class="card-link">
+                    <h3>TÉLÉVERSER SÉQUENCES OBTENUES</h3>
+                    <p>Charger les fichiers séquences d'ADN après une fouille.</p>
+                    <span class="btn">Téléverser</span>
+                </a>
+            </article>
+
+            <article class="card action-card">
+                <a href="#" class="card-link">
+                    <h3>COMPARER DES ÉCHANTILLONS D'ADN</h3>
+                    <p>Accéder aux outils algorithmiques pour l'analyse.</p>
+                    <span class="btn">Analyser</span>
+                </a>
+            </article>
+        </section>
+
+        <!-- MAIN LAYOUT: widgets -->
+        <section class="widgets">
+
+            <!-- Left column: Campagnes -->
+            <div class="left-column">
+                <div class="panel">
+                    <h4>Campagnes Planifiées</h4>
+                    <p class="alert-danger">⚠️ Plate-forme P-02 : maintenance requise après 3 jours d'utilisation.</p>
+                </div>
+
+                <div class="panel">
+                    <h4>Rapport : Derniers Résultats d'Analyse</h4>
+                    <p>Dernier comparatif disponible : Comparaison N°008</p>
+                    <a class="btn" href="#">Consulter</a>
+                </div>
+            </div>
+
+            <!-- Right column: Budget + Activité -->
+            <div class="right-column">
+                <div class="panel">
+                    <h4>Suivi Budgétaire (Mensuel)</h4>
+                    <div>
+                        <div class="progress-bar"><div class="fill" style="width:65%"></div></div>
+                        <small>65% du budget consommé — Coût total des campagnes planifiées ce mois-ci : 5 200€</small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h4>Activité ADN Récente</h4>
+                    <p>12 Nouveaux Échantillons téléversés depuis votre dernière connexion.</p>
+                    <a class="btn" href="#">Voir les échantillons</a>
+                </div>
+            </div>
+
+        </section>
+    </div>
+</div>
+
 {% endblock %}

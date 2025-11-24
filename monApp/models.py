@@ -102,6 +102,9 @@ class Campagne(db.Model):
     statut = db.Column(db.String(50))
     lieu = db.Column(db.String(50))
     idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
+    # Coordonnées géographiques du site de fouille (optionnelles)
+    latitude = db.Column(db.Float)
+    longitude = db.Column(db.Float)
 
     chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
@@ -119,8 +122,8 @@ class Mobiliser(db.Model):
     idChercheur = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'), primary_key=True)
     id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'), primary_key=True)
 
-    chercheur = db.relationship("Chercheur", back_populates="mobiliser")
-    campagne = db.relationship("Campagne", back_populates="mobiliser")
+    chercheur = db.relationship("Chercheur", back_populates="mobiliser", overlaps="campagnes,chercheurs")
+    campagne = db.relationship("Campagne", back_populates="mobiliser", overlaps="campagnes,chercheurs")
 
     def __repr__(self):
         return f"<Mobiliser chercheur={self.idChercheur} campagne={self.id_campagne}>"
@@ -143,7 +146,8 @@ class Echantillon(db.Model):
     __tablename__ = 'ECHANTILLON'
 
     idE = db.Column(db.Integer, primary_key=True)
-    fichier_sequence = db.Column(db.String(100))
+    nom = db.Column(db.String(100))
+    nom_fichier_sequence = db.Column(db.String(100))
     id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'))
 
     campagne = db.relationship("Campagne", back_populates="echantillons")
@@ -470,4 +474,3 @@ BEGIN
 END ;''')
 
 event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_update)
-
