@@ -192,20 +192,3 @@ def recherche_campagne():
 def detail_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
-
-@app.route('/modifier-budget/<int:id_campagne>', methods=['GET', 'POST'])
-@login_required
-def modifier_budget(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
-    
-    if request.method == 'POST':
-        nouveau_budget = request.form.get('nouveau_budget')
-        try:
-            campagne.budget = float(nouveau_budget)
-            db.session.commit()
-            flash(f"Le budget de la campagne '{campagne.nom}' a été mis à jour : {campagne.budget}€", "success")
-            return redirect(url_for('detail_campagne', id_campagne=id_campagne))
-        except ValueError:
-            flash("Erreur : le budget doit être un nombre valide", "error")
-    
-    return render_template('modifier_budget.html', campagne=campagne)
