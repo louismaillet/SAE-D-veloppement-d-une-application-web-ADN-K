@@ -1086,7 +1086,7 @@ CAMPAGNE:
     idChercheurPatron: 10
   - id_campagne: 30
     nom: 'Observation Catalane'
-    date_debut: '2025-06-25'
+    date_debut: '2026-06-25'
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
