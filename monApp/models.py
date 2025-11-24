@@ -142,7 +142,8 @@ class Echantillon(db.Model):
     __tablename__ = 'ECHANTILLON'
 
     idE = db.Column(db.Integer, primary_key=True)
-    fichier_sequence = db.Column(db.String(100))
+    nom = db.Column(db.String(100))
+    nom_fichier_sequence = db.Column(db.String(100))
     id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'))
 
     campagne = db.relationship("Campagne", back_populates="echantillons")
