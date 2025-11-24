@@ -62,26 +62,6 @@ def loaddb(filename):
         except Exception:
             return None
         
-    # mapping from YAML keys to model constructor kwargs for each section
-    mapping = {
-        'HABILITATION': (Habilitation, {'id_habilitation': 'idH', 'nom': 'types'}),
-        'CHERCHEUR': (Chercheur, {'id_chercheur': 'idChercheur', 'nom': 'nom', 'prenom': 'prenom', 'salaire_par_jour': 'salaire_par_jour', 'tarif_horaire': 'salaire_par_jour'}),
-        'PLATEFORME': (Plateforme, {'id_plateforme': 'idPlate', 'nom': 'nom', 'stock': 'nbPers', 'nbPers': 'nbPers', 'cout_par_jour': 'cout_par_jour', 'jour_avant_maintenance': 'jour_avant_maintenance'}),
-        'POSSEDER': (Posseder, {'id_chercheur': 'idChercheur', 'id_habilitation': 'idH'}),
-        'REQUERIR': (Requerir, {'id_habilitation': 'idH', 'id_plateforme': 'idPlate'}),
-        'CAMPAGNE': (Campagne, {'id_campagne': 'id_campagne', 'date_debut': 'date_debut', 'duree_jour': 'duree_jour', 'budget': 'budget', 'status': 'status_', 'status_': 'status_', 'lieu': 'lieu', 'id_chercheur_responsable': 'idChercheurPatron'}),
-        'MOBILISER': (Mobiliser, {'id_chercheur': 'idChercheur', 'id_campagne': 'id_campagne'}),
-        'APPARTENIR': (Appartenir, {'id_campagne': 'id_campagne', 'id_plateforme': 'idPlate'}),
-        'ECHANTILLON': (Echantillon, {'id_echantillon': 'idE', 'fichier_sequence': 'fichier_sequence', 'id_campagne': 'id_campagne'}),
-        'OBTENIR': (Obtenir, {'id_echantillon': 'idE', 'id_chercheur': 'idChercheur'}),
-        'MAINTENANCE': (Maintenance, {'id_maintenance': 'idMaintenance', 'dateRealise': 'dateRealise', 'commentaire': 'commentaire'}),
-        'NECESSITER': (Necessiter, {'id_maintenance': 'idMaintenance', 'id_plateforme': 'idPlate'}),
-        'MATERIEL': (Materiel, {'id_materiel': 'idMat', 'nom': 'nomMat', 'prix': 'prix', 'durabilite': 'durabilite'}),
-        'UTILISER': (Utiliser, {'id_materiel': 'idMat', 'id_campagne': 'id_campagne'}),
-        'BUDGET_MENSUEL': (BudgetMensuel, {'id_budget': 'id_budget', 'mois': 'mois', 'annee': 'annee', 'montant': 'montant_budget', 'montant_budget': 'montant_budget'}),
-    }
-
-    # insert table-by-table (explicit loops) using db.session.merge to upsert
     # HABILITATION
     for entry in data.get('HABILITATION', []) or []:
         obj = Habilitation(
@@ -92,12 +72,20 @@ def loaddb(filename):
     db.session.commit()
 
     # CHERCHEUR
+    from hashlib import sha256
     for entry in data.get('CHERCHEUR', []) or []:
+        mdp = entry.get('mdp')
+        m = sha256()
+        m.update(mdp.encode())
+        hashed = m.hexdigest()
         obj = Chercheur(
             idChercheur=entry.get('id_chercheur'),
             nom=entry.get('nom'),
             prenom=entry.get('prenom', ''),
-            salaire_par_jour=entry.get('salaire_par_jour', entry.get('tarif_horaire'))
+            salaire_par_jour=entry.get('salaire_par_jour', entry.get('tarif_horaire')),
+            identifiant=entry.get('identifiant'),
+            mot_de_passe=hashed,
+            role=entry.get('role')
         )
         db.session.merge(obj)
     db.session.commit()

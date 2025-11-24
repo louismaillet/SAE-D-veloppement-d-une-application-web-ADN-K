@@ -1,9 +1,10 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import event, DDL
 from datetime import datetime
-from .app import db
+from .app import db,login_manager
+from flask_login import UserMixin
 
-class Chercheur(db.Model):
+class Chercheur(db.Model, UserMixin):
     __tablename__ = 'CHERCHEUR'
 
     idChercheur = db.Column(db.Integer, primary_key=True)
@@ -11,14 +12,27 @@ class Chercheur(db.Model):
     prenom = db.Column(db.String(50), nullable=False)
     salaire_par_jour = db.Column(db.Numeric(10, 2))
 
+    identifiant = db.Column(db.String(15), unique=True)
+    mot_de_passe = db.Column(db.String(255))
+    role = db.Column(db.String(20), default='user')
+
     posseder = db.relationship("Posseder", back_populates="chercheur")
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
-    campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron", foreign_keys='Campagne.idChercheurPatron')
-    campagnes = db.relationship("Campagne", secondary="MOBILISER", back_populates="chercheurs", overlaps="mobiliser")
+    campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
+
+    def get_id(self):
+        return self.identifiant
+
+    def is_admin(self):
+        return self.role == 'admin'
 
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
+
+@login_manager.user_loader
+def load_user(identifiant):
+    return Chercheur.query.filter_by(identifiant=identifiant).first()
 
 
 class Plateforme(db.Model):
@@ -92,11 +106,10 @@ class Campagne(db.Model):
     longitude = db.Column(db.Float)
 
     chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
-    mobiliser = db.relationship("Mobiliser", back_populates="campagne", overlaps="chercheurs,campagnes")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
     utiliser = db.relationship("Utiliser", back_populates="campagne")
-    chercheurs = db.relationship("Chercheur", secondary="MOBILISER", back_populates="campagnes", overlaps="mobiliser")
+    mobiliser = db.relationship("Mobiliser", back_populates="campagne")
 
     def __repr__(self):
         return f"<Campagne {self.id_campagne} lieu={self.lieu}>"

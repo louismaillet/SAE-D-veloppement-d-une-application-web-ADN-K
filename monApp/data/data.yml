@@ -41,202 +41,364 @@ CHERCHEUR:
     nom: 'Dupont'
     prenom: 'Marie'
     tarif_horaire: 450.00
+    identifiant: 'user1'
+    mdp: 'pwd1'
+    role: 'chercheur'
   - id_chercheur: 2
     nom: 'Martin'
     prenom: 'Jean'
     tarif_horaire: 520.00
+    identifiant: 'user2'
+    mdp: 'pwd2'
+    role: 'chercheur'
   - id_chercheur: 3
     nom: 'Bernard'
     prenom: 'Sophie'
     tarif_horaire: 380.00
+    identifiant: 'user3'
+    mdp: 'pwd3'
+    role: 'chercheur'
   - id_chercheur: 4
     nom: 'Dubois'
     prenom: 'Pierre'
     tarif_horaire: 490.00
+    identifiant: 'user4'
+    mdp: 'pwd4'
+    role: 'chercheur'
   - id_chercheur: 5
     nom: 'Thomas'
     prenom: 'Julie'
     tarif_horaire: 410.00
+    identifiant: 'user5'
+    mdp: 'pwd5'
+    role: 'chercheur'
   - id_chercheur: 6
     nom: 'Robert'
     prenom: 'Marc'
     tarif_horaire: 550.00
+    identifiant: 'user6'
+    mdp: 'pwd6'
+    role: 'chercheur'
   - id_chercheur: 7
     nom: 'Petit'
     prenom: 'Anne'
     tarif_horaire: 420.00
+    identifiant: 'user7'
+    mdp: 'pwd7'
+    role: 'chercheur'
   - id_chercheur: 8
     nom: 'Richard'
     prenom: 'Paul'
     tarif_horaire: 480.00
+    identifiant: 'user8'
+    mdp: 'pwd8'
+    role: 'chercheur'
   - id_chercheur: 9
     nom: 'Durand'
     prenom: 'Claire'
     tarif_horaire: 390.00
+    identifiant: 'user9'
+    mdp: 'pwd9'
+    role: 'chercheur'
   - id_chercheur: 10
     nom: 'Leroy'
     prenom: 'François'
     tarif_horaire: 530.00
+    identifiant: 'user10'
+    mdp: 'pwd10'
+    role: 'chercheur'
   - id_chercheur: 11
     nom: 'Moreau'
     prenom: 'Isabelle'
     tarif_horaire: 460.00
+    identifiant: 'user11'
+    mdp: 'pwd11'
+    role: 'chercheur'
   - id_chercheur: 12
     nom: 'Simon'
     prenom: 'Michel'
     tarif_horaire: 500.00
+    identifiant: 'user12'
+    mdp: 'pwd12'
+    role: 'chercheur'
   - id_chercheur: 13
     nom: 'Laurent'
     prenom: 'Catherine'
     tarif_horaire: 370.00
+    identifiant: 'user13'
+    mdp: 'pwd13'
+    role: 'chercheur'
   - id_chercheur: 14
     nom: 'Lefebvre'
     prenom: 'Nicolas'
     tarif_horaire: 510.00
+    identifiant: 'user14'
+    mdp: 'pwd14'
+    role: 'chercheur'
   - id_chercheur: 15
     nom: 'Michel'
     prenom: 'Sandrine'
     tarif_horaire: 440.00
+    identifiant: 'user15'
+    mdp: 'pwd15'
+    role: 'chercheur'
   - id_chercheur: 16
     nom: 'Garcia'
     prenom: 'David'
     tarif_horaire: 470.00
+    identifiant: 'user16'
+    mdp: 'pwd16'
+    role: 'chercheur'
   - id_chercheur: 17
     nom: 'David'
     prenom: 'Nathalie'
     tarif_horaire: 400.00
+    identifiant: 'user17'
+    mdp: 'pwd17'
+    role: 'chercheur'
   - id_chercheur: 18
     nom: 'Bertrand'
     prenom: 'Olivier'
     tarif_horaire: 490.00
+    identifiant: 'user18'
+    mdp: 'pwd18'
+    role: 'chercheur'
   - id_chercheur: 19
     nom: 'Roux'
     prenom: 'Émilie'
     tarif_horaire: 430.00
+    identifiant: 'user19'
+    mdp: 'pwd19'
+    role: 'chercheur'
   - id_chercheur: 20
     nom: 'Vincent'
     prenom: 'Thomas'
     tarif_horaire: 520.00
+    identifiant: 'user20'
+    mdp: 'pwd20'
+    role: 'chercheur'
   - id_chercheur: 21
     nom: 'Fournier'
     prenom: 'Laure'
     tarif_horaire: 380.00
+    identifiant: 'user21'
+    mdp: 'pwd21'
+    role: 'chercheur'
   - id_chercheur: 22
     nom: 'Morel'
     prenom: 'Julien'
     tarif_horaire: 460.00
+    identifiant: 'user22'
+    mdp: 'pwd22'
+    role: 'chercheur'
   - id_chercheur: 23
     nom: 'Girard'
     prenom: 'Valérie'
     tarif_horaire: 410.00
+    identifiant: 'user23'
+    mdp: 'pwd23'
+    role: 'chercheur'
   - id_chercheur: 24
     nom: 'Andre'
     prenom: 'Philippe'
     tarif_horaire: 540.00
+    identifiant: 'user24'
+    mdp: 'pwd24'
+    role: 'chercheur'
   - id_chercheur: 25
     nom: 'Mercier'
     prenom: 'Caroline'
     tarif_horaire: 450.00
+    identifiant: 'user25'
+    mdp: 'pwd25'
+    role: 'chercheur'
   - id_chercheur: 26
     nom: 'Blanc'
     prenom: 'Stéphane'
     tarif_horaire: 480.00
+    identifiant: 'user26'
+    mdp: 'pwd26'
+    role: 'chercheur'
   - id_chercheur: 27
     nom: 'Guerin'
     prenom: 'Martine'
     tarif_horaire: 420.00
+    identifiant: 'user27'
+    mdp: 'pwd27'
+    role: 'chercheur'
   - id_chercheur: 28
     nom: 'Boyer'
     prenom: 'Laurent'
     tarif_horaire: 500.00
+    identifiant: 'user28'
+    mdp: 'pwd28'
+    role: 'chercheur'
   - id_chercheur: 29
     nom: 'Garnier'
     prenom: 'Sylvie'
     tarif_horaire: 390.00
+    identifiant: 'user29'
+    mdp: 'pwd29'
+    role: 'chercheur'
   - id_chercheur: 30
     nom: 'Chevalier'
     prenom: 'Patrick'
     tarif_horaire: 530.00
+    identifiant: 'user30'
+    mdp: 'pwd30'
+    role: 'chercheur'
   - id_chercheur: 31
     nom: 'Fabre'
     prenom: 'Monique'
     tarif_horaire: 440.00
+    identifiant: 'user31'
+    mdp: 'pwd31'
+    role: 'chercheur'
   - id_chercheur: 32
     nom: 'Rousseau'
     prenom: 'Christian'
     tarif_horaire: 470.00
+    identifiant: 'user32'
+    mdp: 'pwd32'
+    role: 'chercheur'
   - id_chercheur: 33
     nom: 'Henry'
     prenom: 'Brigitte'
     tarif_horaire: 400.00
+    identifiant: 'user33'
+    mdp: 'pwd33'
+    role: 'chercheur'
   - id_chercheur: 34
     nom: 'Duval'
     prenom: 'Alain'
     tarif_horaire: 510.00
+    identifiant: 'user34'
+    mdp: 'pwd34'
+    role: 'chercheur'
   - id_chercheur: 35
     nom: 'Lefevre'
     prenom: 'Christiane'
     tarif_horaire: 380.00
+    identifiant: 'user35'
+    mdp: 'pwd35'
+    role: 'chercheur'
   - id_chercheur: 36
     nom: 'Bonnet'
     prenom: 'Bruno'
     tarif_horaire: 490.00
+    identifiant: 'user36'
+    mdp: 'pwd36'
+    role: 'chercheur'
   - id_chercheur: 37
     nom: 'Fontaine'
     prenom: 'Francine'
     tarif_horaire: 420.00
+    identifiant: 'user37'
+    mdp: 'pwd37'
+    role: 'chercheur'
   - id_chercheur: 38
     nom: 'Roussel'
     prenom: 'Georges'
     tarif_horaire: 460.00
+    identifiant: 'user38'
+    mdp: 'pwd38'
+    role: 'chercheur'
   - id_chercheur: 39
     nom: 'Lemoine'
     prenom: 'Hélène'
     tarif_horaire: 430.00
+    identifiant: 'user39'
+    mdp: 'pwd39'
+    role: 'chercheur'
   - id_chercheur: 40
     nom: 'Robin'
     prenom: 'Henri'
     tarif_horaire: 520.00
+    identifiant: 'user40'
+    mdp: 'pwd40'
+    role: 'chercheur'
   - id_chercheur: 41
     nom: 'Barbier'
     prenom: 'Jacqueline'
     tarif_horaire: 390.00
+    identifiant: 'user41'
+    mdp: 'pwd41'
+    role: 'chercheur'
   - id_chercheur: 42
     nom: 'Arnaud'
     prenom: 'Jacques'
     tarif_horaire: 500.00
+    identifiant: 'user42'
+    mdp: 'pwd42'
+    role: 'chercheur'
   - id_chercheur: 43
     nom: 'Martinez'
     prenom: 'Jeanne'
     tarif_horaire: 410.00
+    identifiant: 'user43'
+    mdp: 'pwd43'
+    role: 'chercheur'
   - id_chercheur: 44
     nom: 'Gerard'
     prenom: 'Louis'
     tarif_horaire: 530.00
+    identifiant: 'user44'
+    mdp: 'pwd44'
+    role: 'chercheur'
   - id_chercheur: 45
     nom: 'Clement'
     prenom: 'Madeleine'
     tarif_horaire: 440.00
+    identifiant: 'user45'
+    mdp: 'pwd45'
+    role: 'chercheur'
   - id_chercheur: 46
     nom: 'Gauthier'
     prenom: 'Marcel'
     tarif_horaire: 480.00
+    identifiant: 'user46'
+    mdp: 'pwd46'
+    role: 'chercheur'
   - id_chercheur: 47
     nom: 'Perrin'
     prenom: 'Marguerite'
     tarif_horaire: 400.00
+    identifiant: 'user47'
+    mdp: 'pwd47'
+    role: 'chercheur'
   - id_chercheur: 48
     nom: 'Renard'
     prenom: 'Maurice'
     tarif_horaire: 510.00
+    identifiant: 'user48'
+    mdp: 'pwd48'
+    role: 'chercheur'
   - id_chercheur: 49
     nom: 'Roy'
     prenom: 'Michèle'
     tarif_horaire: 420.00
+    identifiant: 'user49'
+    mdp: 'pwd49'
+    role: 'chercheur'
   - id_chercheur: 50
     nom: 'Colin'
     prenom: 'Pierre'
     tarif_horaire: 490.00
+    identifiant: 'user50'
+    mdp: 'pwd50'
+    role: 'chercheur'
+  - id_chercheur: 51
+    nom: 'Akhemkham'
+    prenom: 'Mehdi'
+    identifiant: 'admin'
+    mdp: 'admin'
+    role: 'admin'
+  - id_chercheur: 52
+    nom: 'Maillet'
+    prenom: 'Louis'
+    identifiant: 'louis'
+    mdp: 'louis'
+    role: 'technique'
 
 # Insertion des données dans la table PLATEFORME (20 insertions)
 PLATEFORME:

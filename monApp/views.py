@@ -4,11 +4,28 @@ from flask import render_template, request, url_for, redirect, flash, session
 from .app import db
 from .models import Campagne, Chercheur, Mobiliser
 import logging as lg
+from .forms import InscriptionForm, ConnexionForm
+from flask_login import login_user, logout_user, login_required, current_user
+from functools import wraps
 
-@app.route('/')
-@app.route('/index/')
-def index():
-        return render_template("index.html")
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'admin':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def technique_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'technique':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
 @app.route('/deconnexion/')
 def deconnexion():
         return render_template("deconnexion.html")
@@ -55,7 +72,7 @@ def campagne(id_campagne=2):
 
         # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
         campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
-        chercheurs_mobilises = campagne_selectionnee.chercheurs
+        chercheurs_mobilises = campagne_selectionnee.mobiliser
         
         # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
         tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
@@ -131,3 +148,75 @@ def creer_campagne():
 def page_fouille(id_campagne):
         campagne = Campagne.query.get_or_404(id_campagne)
         return render_template("page-fouille.html", campagne=campagne)
+@app.route('/page-fouille/')
+def page_fouille():
+        return render_template("page-fouille.html")
+
+@app.route('/')
+@app.route('/connexion/', methods=['GET', 'POST'])
+def connexion():
+    lg.warning('connexion à la page de connexion')
+    form = ConnexionForm()
+    client = None
+    if not form.is_submitted():
+        form.next.data = request.args.get('next')
+    elif form.validate_on_submit():
+        client = form.get_authenticated_client()
+        if client:
+            login_user(client)
+            match client.role:
+                case 'admin':
+                    home_url = "home_admin"
+                case 'chercheur':
+                    home_url = "home_chercheur"
+                case 'technique':
+                    home_url = "home_technique"
+            next = url_for(home_url)
+            return redirect(next)
+    return render_template("connexion.html", form=form)
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    flash("Vous avez été déconnecté.", "success")
+    return redirect(url_for('connexion'))
+
+@app.route('/inscription/', methods=['GET', 'POST'])
+def inscription():
+    form = InscriptionForm()
+    if form.validate_on_submit():
+        if not db.session.query(Chercheur).filter_by(identifiant=form.identifiant.data).first() and form.mot_de_passe.data == form.confirmation_mot_de_passe.data:
+            from hashlib import sha256
+            m = sha256()
+            m.update(form.mot_de_passe.data.encode())
+            new_client = Chercheur(
+                prenom=form.prenom.data,
+                nom=form.nom.data,
+                identifiant=form.identifiant.data,
+                mot_de_passe=m.hexdigest()
+            )
+            db.session.add(new_client)
+            db.session.commit()
+        return redirect(url_for('connexion'))
+    return render_template("inscription.html", form=form)
+
+@app.route('/home_chercheur/')
+def home_chercheur():
+    return render_template("home_chercheur.html",chercheur=current_user)
+
+@app.route('/home_admin/')
+def home_admin():
+    return render_template("home_admin.html")
+
+@app.route('/home_technique/')
+def home_technique():
+    return render_template("home_technique.html")
+
+@app.route('/campagnes/')
+def campagnes():
+        return render_template("campagnes.html")
+
+@app.route('/adn/')
+def adn():
+    return render_template("adn.html")

@@ -72,18 +72,22 @@ body {
     max-width: 280px; 
 }
 
-.form-group {
+/* compatibility: anciennes classes */
+.form-group,
+.login-form-group {
     margin-bottom: 25px;
 }
 
-.form-group label {
+.form-group label,
+.login-form-group label {
     display: block;
     font-size: 14px;
     color: var(--color-text-dark);
     margin-bottom: 5px;
 }
 
-.form-group input {
+.form-group input,
+.login-form-input {
     width: 100%;
     padding: 10px;
     border: 1px solid var(--color-button);
@@ -117,7 +121,9 @@ body {
     font-weight: bold;
 }
 
-.connect-button {
+/* compatibility: nouveau nom de bouton et texte d'inscription */
+.connect-button,
+.login-form-button {
     width: 100%;
     padding: 12px;
     background-color: var(--color-button);
@@ -130,8 +136,21 @@ body {
     transition: background-color 0.2s;
 }
 
-.connect-button:hover {
+.connect-button:hover,
+.login-form-button:hover {
     background-color: #3e6d6b;
+}
+
+.signup-text {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-text-dark);
+}
+
+.signup-link {
+    color: var(--color-link);
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .visual-section {
