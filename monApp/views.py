@@ -3,6 +3,7 @@ from flask import render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
 from .models import Campagne, Chercheur, Mobiliser
+from sqlalchemy import or_
 import logging as lg
 from .forms import InscriptionForm, ConnexionForm
 from flask_login import login_user, logout_user, login_required, current_user
@@ -124,7 +125,7 @@ def creer_campagne():
         date_debut=date_debut,
         duree_jour=int(duree_jour) if duree_jour else 0,
         idChercheurPatron=int(id_responsable),
-        status_="Planifiée" # Statut par défaut
+        statut="Planifiée" # Statut par défaut
     )
     db.session.add(nouvelle_campagne)
     # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
@@ -206,6 +207,34 @@ def home_admin():
 
 @app.route('/home_technique/')
 def home_technique():
+        return render_template("home_technique.html")
+
+from sqlalchemy import or_
+
+@app.route('/recherche-campagne/')
+def recherche_campagne():
+    search_term = request.args.get('rech')
+    if search_term:
+        lst_campagnes = db.session.query(Campagne).filter(
+            or_(
+                Campagne.nom.like(f'%{search_term}%'),
+                Campagne.lieu.like(f'%{search_term}%')
+            )
+        ).all()
+    
+    else:
+        lst_campagnes = db.session.query(Campagne).all()
+    filtre = request.args.get('tri')
+    if filtre == 'recent':
+        lst_campagnes.sort(key=lambda x: x.date_debut, reverse=False)
+    elif filtre == 'ancien':
+        lst_campagnes.sort(key=lambda x: x.date_debut,reverse=True)
+    return render_template("recherche_campagne.html", lst_campagnes=lst_campagnes, filtre=filtre)
+
+@app.route('/detail-campagne/<int:id_campagne>')
+def detail_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    return render_template('detail_campagne.html', campagne=campagne)
     return render_template("home_technique.html")
 
 @app.route('/campagnes/')

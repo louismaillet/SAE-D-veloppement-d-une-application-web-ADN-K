@@ -95,10 +95,11 @@ class Campagne(db.Model):
     __tablename__ = 'CAMPAGNE'
 
     id_campagne = db.Column(db.Integer, primary_key=True)
+    nom = db.Column(db.String(100))
     date_debut = db.Column(db.Date)
     duree_jour = db.Column(db.Integer)
     budget = db.Column(db.Numeric(15, 2), default=0.0)
-    status_ = db.Column(db.String(50))
+    statut = db.Column(db.String(50))
     lieu = db.Column(db.String(50))
     idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
     # Coordonnées géographiques du site de fouille (optionnelles)
