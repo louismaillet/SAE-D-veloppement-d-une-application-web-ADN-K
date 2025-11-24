@@ -1413,93 +1413,123 @@ UTILISER:
 ECHANTILLON:
   - id_echantillon: 1
     nom_fichier: 'seq_001.fasta'
+    nom: 'Echantillon 001'
     id_campagne: 1
   - id_echantillon: 2
     nom_fichier: 'seq_002.fasta'
+    nom: 'Echantillon 002'
     id_campagne: 2
   - id_echantillon: 3
     nom_fichier: 'seq_003.fasta'
+    nom: 'Echantillon 003'
     id_campagne: 3
   - id_echantillon: 4
     nom_fichier: 'seq_004.fasta'
+    nom: 'Echantillon 004'
     id_campagne: 4
   - id_echantillon: 5
     nom_fichier: 'seq_005.fasta'
+    nom: 'Echantillon 005'
     id_campagne: 5
   - id_echantillon: 6
     nom_fichier: 'seq_006.fasta'
+    nom: 'Echantillon 006'
     id_campagne: 6
   - id_echantillon: 7
     nom_fichier: 'seq_007.fasta'
+    nom: 'Echantillon 007'
     id_campagne: 7
   - id_echantillon: 8
     nom_fichier: 'seq_008.fasta'
+    nom: 'Echantillon 008'
     id_campagne: 8
   - id_echantillon: 9
     nom_fichier: 'seq_009.fasta'
+    nom: 'Echantillon 009'
     id_campagne: 9
   - id_echantillon: 10
     nom_fichier: 'seq_010.fasta'
+    nom: 'Echantillon 010'
     id_campagne: 10
   - id_echantillon: 11
     nom_fichier: 'seq_011.fasta'
+    nom: 'Echantillon 011'
     id_campagne: 11
   - id_echantillon: 12
     nom_fichier: 'seq_012.fasta'
+    nom: 'Echantillon 012'
     id_campagne: 12
   - id_echantillon: 13
     nom_fichier: 'seq_013.fasta'
+    nom: 'Echantillon 013'
     id_campagne: 13
   - id_echantillon: 14
     nom_fichier: 'seq_014.fasta'
+    nom: 'Echantillon 014'
     id_campagne: 14
   - id_echantillon: 15
     nom_fichier: 'seq_015.fasta'
+    nom: 'Echantillon 015'
     id_campagne: 15
   - id_echantillon: 16
     nom_fichier: 'seq_016.fasta'
+    nom: 'Echantillon 016'
     id_campagne: 16
   - id_echantillon: 17
     nom_fichier: 'seq_017.fasta'
+    nom: 'Echantillon 017'
     id_campagne: 17
   - id_echantillon: 18
     nom_fichier: 'seq_018.fasta'
+    nom: 'Echantillon 018'
     id_campagne: 18
   - id_echantillon: 19
     nom_fichier: 'seq_019.fasta'
+    nom: 'Echantillon 019'
     id_campagne: 19
   - id_echantillon: 20
     nom_fichier: 'seq_020.fasta'
+    nom: 'Echantillon 020'
     id_campagne: 20
   - id_echantillon: 21
     nom_fichier: 'seq_021.fasta'
+    nom: 'Echantillon 021'
     id_campagne: 21
   - id_echantillon: 22
     nom_fichier: 'seq_022.fasta'
+    nom: 'Echantillon 022'
     id_campagne: 22
   - id_echantillon: 23
     nom_fichier: 'seq_023.fasta'
+    nom: 'Echantillon 023'
     id_campagne: 23
   - id_echantillon: 24
     nom_fichier: 'seq_024.fasta'
+    nom: 'Echantillon 024'
     id_campagne: 24
   - id_echantillon: 25
     nom_fichier: 'seq_025.fasta'
+    nom: 'Echantillon 025'
     id_campagne: 25
   - id_echantillon: 26
     nom_fichier: 'seq_026.fasta'
+    nom: 'Echantillon 026'
     id_campagne: 26
   - id_echantillon: 27
     nom_fichier: 'seq_027.fasta'
+    nom: 'Echantillon 027'
     id_campagne: 27
   - id_echantillon: 28
     nom_fichier: 'seq_028.fasta'
+    nom: 'Echantillon 028'
     id_campagne: 28
   - id_echantillon: 29
     nom_fichier: 'seq_029.fasta'
+    nom: 'Echantillon 029'
     id_campagne: 29
   - id_echantillon: 30
     nom_fichier: 'seq_030.fasta'
+    nom: 'Echantillon 030'
     id_campagne: 30
 
 # Insertion des données dans la table OBTENIR (50 insertions)

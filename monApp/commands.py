@@ -158,7 +158,8 @@ def loaddb(filename):
     for entry in data.get('ECHANTILLON', []) or []:
         obj = Echantillon(
             idE=entry.get('id_echantillon'),
-            fichier_sequence=entry.get('fichier_sequence'),
+            nom=entry.get('nom'),
+            nom_fichier_sequence=entry.get('fichier_sequence'),
             id_campagne=entry.get('id_campagne')
         )
         db.session.merge(obj)

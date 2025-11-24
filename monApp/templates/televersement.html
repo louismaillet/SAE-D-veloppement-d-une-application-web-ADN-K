@@ -1,0 +1,100 @@
+{% extends "base_chercheur.html" %}
+
+{% block title %}<title>Téléversement d'échantillons</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='televersement.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="televersement-container">
+  <div class="televersement-content">
+    
+    <header class="page-header">
+      <h1>📤 Téléverser un échantillon ADN</h1>
+      <p class="subtitle">Importez vos fichiers de séquences ADN (format .adn)</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="main-grid">
+      <!-- Formulaire de téléversement -->
+      <section class="upload-card">
+        <h2>Nouveau téléversement</h2>
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+          {{ form.hidden_tag() }}
+          
+          <div class="form-group">
+            {{ form.nom.label }}
+            {{ form.nom(class="form-control", placeholder="Ex: Echantillon Campagne Paris 2025") }}
+            {% if form.nom.errors %}
+              <div class="error-message">{{ form.nom.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            {{ form.id_campagne.label }}
+            {{ form.id_campagne(class="form-control") }}
+            {% if form.id_campagne.errors %}
+              <div class="error-message">{{ form.id_campagne.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-group file-input-group">
+            {{ form.fichier_adn.label }}
+            <div class="file-input-wrapper">
+              {{ form.fichier_adn(class="file-input", accept=".adn", id="fichier_adn") }}
+              <label for="fichier_adn" class="file-label">
+                <span class="file-icon">📁</span>
+                <span class="file-text">Choisir un fichier .adn</span>
+              </label>
+              <span class="file-name" id="fileName">Aucun fichier sélectionné</span>
+            </div>
+            {% if form.fichier_adn.errors %}
+              <div class="error-message">{{ form.fichier_adn.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn-submit">Téléverser l'échantillon</button>
+        </form>
+      </section>
+
+      <!-- Section d'aide -->
+      <section class="upload-card">
+        <h2>📋 Guide d'utilisation</h2>
+        <div class="help-content">
+          <p><strong>Format du fichier :</strong></p>
+          <ul>
+            <li>Extension : <code>.adn</code></li>
+            <li>Contenu : Séquences de caractères ADN (A, T, C, G)</li>
+            <li>Encodage : Texte brut (UTF-8)</li>
+          </ul>
+          <p><strong>Étapes :</strong></p>
+          <ol>
+            <li>Donnez un nom à votre échantillon</li>
+            <li>Sélectionnez la campagne associée</li>
+            <li>Choisissez votre fichier .adn</li>
+            <li>Cliquez sur "Téléverser"</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Afficher le nom du fichier sélectionné
+  document.getElementById('fichier_adn').addEventListener('change', function(e) {
+    const fileName = e.target.files[0]?.name || 'Aucun fichier sélectionné';
+    document.getElementById('fileName').textContent = fileName;
+  });
+</script>
+{% endblock %}

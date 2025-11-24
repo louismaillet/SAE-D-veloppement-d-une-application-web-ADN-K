@@ -215,3 +215,52 @@ def campagnes():
 @app.route('/adn/')
 def adn():
     return render_template("adn.html")
+
+@app.route('/televersement/', methods=['GET', 'POST'])
+@login_required
+def televersement():
+    from .forms import TeleversementForm
+    from .models import Echantillon, Obtenir
+    import os
+    from werkzeug.utils import secure_filename
+    
+    form = TeleversementForm()
+    
+    if form.validate_on_submit():
+        fichier = form.fichier_adn.data
+        filename = secure_filename(fichier.filename)
+        
+        # Vérifier l'extension .adn
+        if not filename.endswith('.adn'):
+            flash("Le fichier doit avoir l'extension .adn", "error")
+            return redirect(url_for('televersement'))
+        
+        # Créer le dossier uploads s'il n'existe pas
+        upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+        os.makedirs(upload_folder, exist_ok=True)
+        
+        # Sauvegarder le fichier
+        filepath = os.path.join(upload_folder, filename)
+        fichier.save(filepath)
+        
+        # Créer l'échantillon en base de données
+        nouvel_echantillon = Echantillon(
+            nom=form.nom.data,
+            nom_fichier_sequence=filename,
+            id_campagne=form.id_campagne.data
+        )
+        db.session.add(nouvel_echantillon)
+        db.session.commit()
+        
+        # Créer la relation OBTENIR avec le chercheur actuel
+        obtenir = Obtenir(
+            idE=nouvel_echantillon.idE,
+            idChercheur=current_user.idChercheur
+        )
+        db.session.add(obtenir)
+        db.session.commit()
+        
+        flash(f"L'échantillon '{form.nom.data}' a été téléversé avec succès !", "success")
+        return redirect(url_for('televersement'))
+    
+    return render_template("televersement.html", form=form)
