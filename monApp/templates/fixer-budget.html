@@ -1,0 +1,98 @@
+{% extends "base_admin.html" %}
+{% block title %}<title>Fixer Budget Campagne</title>{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --primary-color: #005a9e;
+        --primary-hover-color: #00437a;
+        --background-color: #f8f9fa;
+        --container-bg-color: #ffffff;
+        --text-color: #333;
+        --border-color: #dee2e6;
+        --border-radius: 8px;
+        --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: var(--container-bg-color);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        border: 1px solid var(--border-color);
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--primary-color);
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        box-sizing: border-box;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <h2>Fixer le budget d'une campagne</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class=flashes>
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('fixer_budget') }}">
+        <div class="form-group">
+            <label for="campagne">Choisir une campagne :</label>
+            <select name="campagne_id" id="campagne" class="form-control">
+                {% for campagne in campagnes %}
+                    <option value="{{ campagne.id_campagne }}">
+                        {{ campagne.id_campagne }} - {{ campagne.lieu }} (Budget actuel: 
+                        {% if campagne.budget is not none %}
+                            {{ "%.2f"|format(campagne.budget) }}
+                        {% else %}
+                            0.00
+                        {% endif %} €)
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="budget">Nouveau budget :</label>
+            <input type="number" step="0.01" name="budget" id="budget" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Mettre à jour le budget</button>
+    </form>
+</div>
+{% endblock %}

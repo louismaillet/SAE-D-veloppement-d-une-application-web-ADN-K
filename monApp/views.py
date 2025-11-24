@@ -215,3 +215,36 @@ def campagnes():
 @app.route('/adn/')
 def adn():
     return render_template("adn.html")
+
+@app.route('/admin/fixer-budget', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def fixer_budget():
+    if request.method == 'POST':
+        campagne_id = request.form.get('campagne_id')
+        new_budget_str = request.form.get('budget')
+        
+        if not campagne_id or not new_budget_str:
+            flash("Veuillez sélectionner une campagne et entrer un budget.", "error")
+            return redirect(url_for('fixer_budget'))
+
+        try:
+            new_budget = float(new_budget_str)
+        except ValueError:
+            flash("Le budget doit être un nombre valide.", "error")
+            return redirect(url_for('fixer_budget'))
+
+        campagne = Campagne.query.get(campagne_id)
+        if campagne:
+            campagne.budget = new_budget
+            db.session.commit()
+            flash(f"Le budget de la campagne '{campagne.lieu}' a été mis à jour.", "success")
+        else:
+            flash("Campagne non trouvée.", "error")
+        
+        return redirect(url_for('fixer_budget'))
+
+    # For GET request
+    campagnes = Campagne.query.order_by(Campagne.id_campagne).all()
+    return render_template('fixer-budget.html', campagnes=campagnes)
+
