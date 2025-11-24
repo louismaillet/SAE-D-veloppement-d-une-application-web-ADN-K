@@ -2,8 +2,8 @@ from .app import app
 from flask import render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
-from .models import Campagne, Chercheur, Mobiliser
-from sqlalchemy import or_
+from .models import Campagne, Chercheur, Mobiliser, BudgetMensuel
+from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import InscriptionForm, ConnexionForm
 from flask_login import login_user, logout_user, login_required, current_user
@@ -98,7 +98,7 @@ def campagne(id_campagne=2):
                 "latitude": latitude,
                 "longitude": longitude,
                 "date_debut": c.date_debut.isoformat() if c.date_debut else None,
-                "statut": c.status_,
+                "statut": c.statut,
                 "responsable_nom": c.chercheur_patron.nom if c.chercheur_patron else "",
                 "responsable_prenom": c.chercheur_patron.prenom if c.chercheur_patron else ""
             })
@@ -208,6 +208,75 @@ def home_admin():
     campagnes_en_planifie = Campagne.query.filter_by(statut="Planifiée").limit(5).all()
 
     return render_template("home_admin.html", campagnes_en_planifie=campagnes_en_planifie)
+
+@app.route('/budget_mensuel/', methods=['GET', 'POST'])
+@admin_required
+def budget_mensuel():
+    if request.method == 'POST':
+        mois = request.form.get('mois')
+        annee = request.form.get('annee')
+        montant_budget = request.form.get('montant_budget')
+        
+        # Calculer le budget déjà utilisé ce mois (en excluant les campagnes "En attente")
+        budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == int(mois),
+            extract('year', Campagne.date_debut) == int(annee),
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget_utilise = float(budget_utilise) if budget_utilise else 0.0
+
+        budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
+        
+        if budget_existant:
+            # Vérifier que le nouveau montant n'est pas inférieur au budget utilisé
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
+            budget_existant.montant_budget = float(montant_budget)
+            flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
+        else:
+            # Pour une création, vérifier aussi que le montant est suffisant
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
+            nouveau_budget = BudgetMensuel(
+                mois=int(mois),
+                annee=int(annee),
+                montant_budget=float(montant_budget)
+            )
+            db.session.add(nouveau_budget)
+            flash(f"Budget pour {mois}/{annee} créé avec succès !", "success")
+        
+        db.session.commit()
+        return redirect(url_for('budget_mensuel'))
+    
+
+    annee_selectionnee = request.args.get('annee_filtre', type=int)
+    query = BudgetMensuel.query
+    if annee_selectionnee:
+        query = query.filter_by(annee=annee_selectionnee)
+    budgets = query.order_by(BudgetMensuel.annee.desc(), BudgetMensuel.mois.desc()).all()
+    annees_disponibles = db.session.query(BudgetMensuel.annee).distinct().order_by(BudgetMensuel.annee.desc()).all()
+    annees_disponibles = [a[0] for a in annees_disponibles]
+    
+    # Pour chaque budget, calculer la somme des budgets des campagnes qui commencent ce mois
+    # (en excluant les campagnes avec statut "En attente")
+    for budget in budgets:
+        somme = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == budget.mois,
+            extract('year', Campagne.date_debut) == budget.annee,
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget.utilise = float(somme) if somme else 0.0
+    
+    current_year = datetime.now().year
+    return render_template("budget_mensuel.html", 
+                         budgets=budgets, 
+                         current_year=current_year,
+                         annees_disponibles=annees_disponibles,
+                         annee_selectionnee=annee_selectionnee)
 
 @app.route('/home_technique/')
 def home_technique():

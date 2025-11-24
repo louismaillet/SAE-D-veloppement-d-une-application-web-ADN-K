@@ -62,6 +62,17 @@ def loaddb(filename):
         except Exception:
             return None
         
+    # BUDGET_MENSUEL
+    for entry in data.get('BUDGET_MENSUEL', []) or []:
+        obj = BudgetMensuel(
+            id_budget=entry.get('id_budget'),
+            mois=entry.get('mois'),
+            annee=entry.get('annee'),
+            montant_budget=entry.get('montant', entry.get('montant_budget'))
+        )
+        db.session.merge(obj)
+    db.session.commit()
+        
     # HABILITATION
     for entry in data.get('HABILITATION', []) or []:
         obj = Habilitation(
@@ -96,7 +107,7 @@ def loaddb(filename):
             idPlate=entry.get('id_plateforme'),
             nom=entry.get('nom'),
             nbPers=entry.get('nbPers', entry.get('stock')),
-            cout_par_jour=entry.get('cout_par_jour'),
+            cout_par_jour=entry.get('cout_journalier'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance')
         )
         db.session.merge(obj)
@@ -200,7 +211,7 @@ def loaddb(filename):
             idMat=entry.get('id_materiel'),
             nomMat=entry.get('nom'),
             prix=entry.get('prix'),
-            durabilite=entry.get('durabilite')
+            durabilite=entry.get('durabilite_jours')
         )
         db.session.merge(obj)
     db.session.commit()
@@ -210,17 +221,6 @@ def loaddb(filename):
         obj = Utiliser(
             idMat=entry.get('id_materiel'),
             id_campagne=entry.get('id_campagne')
-        )
-        db.session.merge(obj)
-    db.session.commit()
-
-    # BUDGET_MENSUEL
-    for entry in data.get('BUDGET_MENSUEL', []) or []:
-        obj = BudgetMensuel(
-            id_budget=entry.get('id_budget'),
-            mois=entry.get('mois'),
-            annee=entry.get('annee'),
-            montant_budget=entry.get('montant', entry.get('montant_budget'))
         )
         db.session.merge(obj)
     db.session.commit()
