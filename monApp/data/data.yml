@@ -797,210 +797,270 @@ CAMPAGNE:
     duree_jours: 10
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Paris'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
     id_chercheur_responsable: 6
   - id_campagne: 2
     date_debut: '2025-01-25'
     duree_jours: 15
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Lyon'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
     id_chercheur_responsable: 10
   - id_campagne: 3
     date_debut: '2025-02-05'
     duree_jours: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Marseille'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
     id_chercheur_responsable: 12
   - id_campagne: 4
     date_debut: '2025-02-10'
     duree_jours: 8
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Toulouse'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
     id_chercheur_responsable: 14
   - id_campagne: 5
     date_debut: '2025-03-01'
     duree_jours: 20
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Nice'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
     id_chercheur_responsable: 6
   - id_campagne: 6
     date_debut: '2025-03-15'
     duree_jours: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Nantes'
+    lieu: 'Chambord'
+    latitude: 47.615
+    longitude: 1.5172
     id_chercheur_responsable: 18
   - id_campagne: 7
     date_debut: '2025-04-01'
     duree_jours: 18
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Strasbourg'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
     id_chercheur_responsable: 20
   - id_campagne: 8
     date_debut: '2025-04-10'
     duree_jours: 10
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Montpellier'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
     id_chercheur_responsable: 24
   - id_campagne: 9
     date_debut: '2025-05-05'
     duree_jours: 16
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Bordeaux'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
     id_chercheur_responsable: 6
   - id_campagne: 10
     date_debut: '2025-05-20'
     duree_jours: 12
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Lille'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
     id_chercheur_responsable: 10
   - id_campagne: 11
     date_debut: '2025-06-01'
     duree_jours: 9
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Rennes'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
     id_chercheur_responsable: 28
   - id_campagne: 12
     date_debut: '2025-06-15'
     duree_jours: 13
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Reims'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
     id_chercheur_responsable: 30
   - id_campagne: 13
     date_debut: '2025-07-01'
     duree_jours: 11
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Le Havre'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
     id_chercheur_responsable: 12
   - id_campagne: 14
     date_debut: '2025-07-10'
     duree_jours: 15
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Saint-Étienne'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
     id_chercheur_responsable: 14
   - id_campagne: 15
     date_debut: '2025-08-05'
     duree_jours: 17
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Toulon'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
     id_chercheur_responsable: 6
   - id_campagne: 16
     date_debut: '2025-08-20'
     duree_jours: 10
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Grenoble'
+    lieu: 'Chambord'
+    latitude: 47.615
+    longitude: 1.5172
     id_chercheur_responsable: 18
   - id_campagne: 17
     date_debut: '2025-09-01'
     duree_jours: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Dijon'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
     id_chercheur_responsable: 20
   - id_campagne: 18
     date_debut: '2025-09-15'
     duree_jours: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Angers'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
     id_chercheur_responsable: 24
   - id_campagne: 19
     date_debut: '2025-10-01'
     duree_jours: 16
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Nîmes'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
     id_chercheur_responsable: 6
   - id_campagne: 20
     date_debut: '2025-10-10'
     duree_jours: 8
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Villeurbanne'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
     id_chercheur_responsable: 10
   - id_campagne: 21
     date_debut: '2025-11-01'
     duree_jours: 13
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Le Mans'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
     id_chercheur_responsable: 28
   - id_campagne: 22
     date_debut: '2025-11-15'
     duree_jours: 11
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Aix-en-Provence'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
     id_chercheur_responsable: 30
   - id_campagne: 23
     date_debut: '2025-12-01'
     duree_jours: 15
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Clermont-Ferrand'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
     id_chercheur_responsable: 12
   - id_campagne: 24
     date_debut: '2025-12-10'
     duree_jours: 9
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Brest'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
     id_chercheur_responsable: 14
   - id_campagne: 25
     date_debut: '2025-01-25'
     duree_jours: 10
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Limoges'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
     id_chercheur_responsable: 18
   - id_campagne: 26
     date_debut: '2025-02-20'
     duree_jours: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Tours'
+    lieu: 'Chambord'
+    latitude: 47.615
+    longitude: 1.5172
     id_chercheur_responsable: 20
   - id_campagne: 27
     date_debut: '2025-03-20'
     duree_jours: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Amiens'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
     id_chercheur_responsable: 24
   - id_campagne: 28
     date_debut: '2025-04-25'
     duree_jours: 11
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Metz'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
     id_chercheur_responsable: 6
   - id_campagne: 29
     date_debut: '2025-05-25'
     duree_jours: 13
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Besançon'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
     id_chercheur_responsable: 10
   - id_campagne: 30
     date_debut: '2025-06-25'
     duree_jours: 10
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Perpignan'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
     id_chercheur_responsable: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)
