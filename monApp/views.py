@@ -5,7 +5,7 @@ from .app import db
 from .models import Campagne, Chercheur, Mobiliser, BudgetMensuel
 from sqlalchemy import or_, func, extract
 import logging as lg
-from .forms import InscriptionForm, ConnexionForm
+from .forms import ConnexionForm
 from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
 from datetime import datetime
@@ -181,22 +181,57 @@ def logout():
 
 @app.route('/inscription/', methods=['GET', 'POST'])
 def inscription():
-    form = InscriptionForm()
-    if form.validate_on_submit():
-        if not db.session.query(Chercheur).filter_by(identifiant=form.identifiant.data).first() and form.mot_de_passe.data == form.confirmation_mot_de_passe.data:
-            from hashlib import sha256
-            m = sha256()
-            m.update(form.mot_de_passe.data.encode())
+    if request.method == 'POST':
+        # --- LOGIQUE SIMPLIFIÉE ---
+        # 1. Récupérer les données directement depuis le formulaire
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        identifiant = request.form.get('identifiant')
+        mdp = request.form.get('mdp')
+        confirmation_mdp = request.form.get('confirmation_mdp')
+        tarif_horaire = request.form.get('tarif_horaire')
+
+        # 2. Validations manuelles simples
+        if not all([nom, prenom, identifiant, mdp, confirmation_mdp, tarif_horaire]):
+            flash("Tous les champs sont obligatoires.", "error")
+            return render_template("inscription.html")
+
+        if mdp != confirmation_mdp:
+            flash("Les mots de passe ne correspondent pas.", "error")
+            return render_template("inscription.html")
+
+        chercheur_existant = Chercheur.query.filter_by(identifiant=identifiant).first()
+        if chercheur_existant:
+            flash("Cet identifiant est déjà utilisé. Veuillez en choisir un autre.", "error")
+            return render_template("inscription.html")
+
+        # 3. Hachage du mot de passe et création
+        from hashlib import sha256
+        m = sha256()
+        m.update(mdp.encode())
+        mdp_hash = m.hexdigest()
+        from decimal import Decimal
+
+        try:
             new_client = Chercheur(
-                prenom=form.prenom.data,
-                nom=form.nom.data,
-                identifiant=form.identifiant.data,
-                mot_de_passe=m.hexdigest()
+                prenom=prenom,
+                nom=nom,
+                identifiant=identifiant,
+                mot_de_passe=mdp_hash,
+                salaire_par_jour=Decimal(tarif_horaire),
+                role='chercheur'
             )
             db.session.add(new_client)
             db.session.commit()
-        return redirect(url_for('connexion'))
-    return render_template("inscription.html", form=form)
+            flash("Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.", "success")
+            return redirect(url_for('connexion'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f"Une erreur est survenue lors de la création du compte : {e}", "error")
+            return render_template("inscription.html")
+
+    # Si la méthode est GET, on affiche simplement le formulaire
+    return render_template("inscription.html")
 
 @app.route('/home_chercheur/')
 def home_chercheur():

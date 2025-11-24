@@ -77,7 +77,7 @@ def loaddb(filename):
         mdp = entry.get('mdp')
         m = sha256()
         m.update(mdp.encode())
-        hashed = m.hexdigest()
+        hashed = m.hexdigest() if mdp else None
         obj = Chercheur(
             idChercheur=entry.get('id_chercheur'),
             nom=entry.get('nom'),
