@@ -86,7 +86,7 @@ def creer_campagne():
         date_debut=date_debut,
         duree_jour=int(duree_jours) if duree_jours else 0,
         idChercheurPatron=int(id_responsable),
-        status_="Planifiée" # Statut par défaut
+        statut="Planifiée" # Statut par défaut
     )
     db.session.add(nouvelle_campagne)
     # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
@@ -188,7 +188,24 @@ def recherche_campagne():
         lst_campagnes.sort(key=lambda x: x.date_debut,reverse=True)
     return render_template("recherche_campagne.html", lst_campagnes=lst_campagnes, filtre=filtre)
 
-@app.route('/detail_campagne/<int:id_campagne>')
+@app.route('/detail-campagne/<int:id_campagne>')
 def detail_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
+
+@app.route('/modifier-budget/<int:id_campagne>', methods=['GET', 'POST'])
+@login_required
+def modifier_budget(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    
+    if request.method == 'POST':
+        nouveau_budget = request.form.get('nouveau_budget')
+        try:
+            campagne.budget = float(nouveau_budget)
+            db.session.commit()
+            flash(f"Le budget de la campagne '{campagne.nom}' a été mis à jour : {campagne.budget}€", "success")
+            return redirect(url_for('detail_campagne', id_campagne=id_campagne))
+        except ValueError:
+            flash("Erreur : le budget doit être un nombre valide", "error")
+    
+    return render_template('modifier_budget.html', campagne=campagne)

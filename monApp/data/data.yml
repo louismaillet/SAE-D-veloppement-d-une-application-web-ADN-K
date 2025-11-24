@@ -795,243 +795,303 @@ CAMPAGNE:
   - id_campagne: 1
     nom: 'Exploration Urbaine'
     date_debut: '2025-01-15'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Paris'
-    id_chercheur_responsable: 6
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 6
   - id_campagne: 2
     nom: 'Analyse Climatique'
     date_debut: '2025-01-25'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Lyon'
-    id_chercheur_responsable: 10
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 10
   - id_campagne: 3
     nom: 'Suivi Côtier'
     date_debut: '2025-02-05'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Marseille'
-    id_chercheur_responsable: 12
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 4
     nom: 'Écosystème Fluvial'
     date_debut: '2025-02-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Toulouse'
-    id_chercheur_responsable: 14
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 5
     nom: 'Étude de la Faune'
     date_debut: '2025-03-01'
-    duree_jours: 20
+    duree_jour: 20
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Nice'
-    id_chercheur_responsable: 6
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 6
   - id_campagne: 6
     nom: 'Observation Astronomique'
     date_debut: '2025-03-15'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Nantes'
-    id_chercheur_responsable: 18
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 18
   - id_campagne: 7
     nom: 'Inventaire Forestier'
     date_debut: '2025-04-01'
-    duree_jours: 18
+    duree_jour: 18
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Strasbourg'
-    id_chercheur_responsable: 20
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 20
   - id_campagne: 8
     nom: 'Étude des Sols'
     date_debut: '2025-04-10'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Montpellier'
-    id_chercheur_responsable: 24
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 24
   - id_campagne: 9
     nom: 'Suivi Migratoire'
     date_debut: '2025-05-05'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Bordeaux'
-    id_chercheur_responsable: 6
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 6
   - id_campagne: 10
     nom: 'Étude Hydrologique'
     date_debut: '2025-05-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Lille'
-    id_chercheur_responsable: 10
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 10
   - id_campagne: 11
     nom: 'Observation des Oiseaux'
     date_debut: '2025-06-01'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Rennes'
-    id_chercheur_responsable: 28
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 28
   - id_campagne: 12
     nom: 'Analyse Géologique'
     date_debut: '2025-06-15'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Reims'
-    id_chercheur_responsable: 30
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 30
   - id_campagne: 13
     nom: 'Suivi des Marées'
     date_debut: '2025-07-01'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Le Havre'
-    id_chercheur_responsable: 12
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 14
     nom: 'Étude de la Biodiversité'
     date_debut: '2025-07-10'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Saint-Étienne'
-    id_chercheur_responsable: 14
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 15
     nom: 'Recherche Marine'
     date_debut: '2025-08-05'
-    duree_jours: 17
+    duree_jour: 17
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Toulon'
-    id_chercheur_responsable: 6
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 6
   - id_campagne: 16
     nom: 'Cartographie des Montagnes'
     date_debut: '2025-08-20'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Grenoble'
-    id_chercheur_responsable: 18
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 18
   - id_campagne: 17
     nom: 'Analyse Urbaine'
     date_debut: '2025-09-01'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Dijon'
-    id_chercheur_responsable: 20
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 20
   - id_campagne: 18
     nom: 'Étude des Rivières'
     date_debut: '2025-09-15'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Angers'
-    id_chercheur_responsable: 24
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 24
   - id_campagne: 19
     nom: 'Observation Faunique'
     date_debut: '2025-10-01'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Nîmes'
-    id_chercheur_responsable: 6
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 6
   - id_campagne: 20
     nom: 'Analyse du Climat'
     date_debut: '2025-10-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Villeurbanne'
-    id_chercheur_responsable: 10
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 10
   - id_campagne: 21
     nom: 'Suivi Écologique'
     date_debut: '2025-11-01'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Le Mans'
-    id_chercheur_responsable: 28
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 28
   - id_campagne: 22
     nom: 'Étude Botanique'
     date_debut: '2025-11-15'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Aix-en-Provence'
-    id_chercheur_responsable: 30
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 30
   - id_campagne: 23
     nom: 'Cartographie Urbaine'
     date_debut: '2025-12-01'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Clermont-Ferrand'
-    id_chercheur_responsable: 12
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 24
     nom: 'Suivi Forestier'
     date_debut: '2025-12-10'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Brest'
-    id_chercheur_responsable: 14
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 25
     nom: 'Étude Limousine'
     date_debut: '2025-01-25'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Limoges'
-    id_chercheur_responsable: 18
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 18
   - id_campagne: 26
     nom: 'Recherche Tourangelle'
     date_debut: '2025-02-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
     statut: 'En cours'
-    lieu: 'Tours'
-    id_chercheur_responsable: 20
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 20
   - id_campagne: 27
     nom: 'Observation Amiénoise'
     date_debut: '2025-03-20'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Amiens'
-    id_chercheur_responsable: 24
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 24
   - id_campagne: 28
     nom: 'Étude Messine'
     date_debut: '2025-04-25'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
     statut: 'Terminée'
-    lieu: 'Metz'
-    id_chercheur_responsable: 6
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 6
   - id_campagne: 29
     nom: 'Analyse Jurassienne'
     date_debut: '2025-05-25'
-    duree_jours: 13
-    budget: 10.0
+    duree_jour: 13
+    budget: 0.0
     statut: 'En cours'
-    lieu: 'Besançon'
-    id_chercheur_responsable: 10
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 10
   - id_campagne: 30
     nom: 'Observation Catalane'
     date_debut: '2025-06-25'
-    duree_jours: 10
-    budget: 10
+    duree_jour: 10
+    budget: 0.0
     statut: 'Planifiée'
-    lieu: 'Perpignan'
-    id_chercheur_responsable: 28
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)
 APPARTENIR:

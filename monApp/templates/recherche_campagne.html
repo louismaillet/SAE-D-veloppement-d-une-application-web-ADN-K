@@ -29,8 +29,8 @@
         <p>Date : {{ campagne.date_debut }}</p>
         <p>Patron : {{ campagne.chercheur_patron.prenom }} {{ campagne.chercheur_patron.nom }}</p>
         <p>Durée (jours) : {{ campagne.duree_jour }}</p>
-        <p>Budget : {{ campagne.budget }} €</p>
-        <p>Statut : {{ campagne.statut_ }}</p>
+        <p>Budget : {{ campagne.budget if campagne.budget is not none else '0.00' }} €</p>
+        <p>Statut : {{ campagne.statut }}</p>
     </div>
     {% endfor %}
 </div>

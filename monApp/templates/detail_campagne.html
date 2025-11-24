@@ -27,12 +27,12 @@
 
         <div class="info-item">
             <h3>Budget</h3>
-            <p>{{ campagne.budget }} €</p>
+            <p>Budget : {{ campagne.budget if campagne.budget is not none else '0.00' }} €</p>
         </div>
 
         <div class="info-item">
             <h3>Statut</h3>
-            <p>{{ campagne.statut_ }}</p>
+            <p>{{ campagne.statut }}</p>
         </div>
     </section>
 

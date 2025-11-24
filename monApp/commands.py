@@ -126,11 +126,11 @@ def loaddb(filename):
             nom = entry.get('nom'),
             id_campagne=entry.get('id_campagne'),
             date_debut=parse_date(entry.get('date_debut')),
-            duree_jour=entry.get('duree_jours'),
+            duree_jour=entry.get('duree_jour'),
             budget=entry.get('budget'),
-            status_=entry.get('statut'),
+            statut=entry.get('statut'),
             lieu=entry.get('lieu'),
-            idChercheurPatron=entry.get('id_chercheur_responsable')
+            idChercheurPatron=entry.get('idChercheurPatron')
         )
         db.session.merge(obj)
     db.session.commit()
