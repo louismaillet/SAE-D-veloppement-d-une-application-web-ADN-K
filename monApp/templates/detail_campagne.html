@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ campagne.nom }}{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='detail_campagne.css') }}">
+{% endblock %}
+{% block main %}
+
+<div class="detail-campagne">
+    <h1>{{ campagne.nom }}</h1>
+    
+    <section class="geographie">
+        <h2>Géographie</h2>
+        <p>{{ campagne.lieu }}</p>
+    </section>
+
+    <section class="infos-principales">
+        <div class="info-item">
+            <h3>Localisation</h3>
+            <p>{{ campagne.lieu }}</p>
+        </div>
+        
+        <div class="info-item">
+            <h3>Période principale</h3>
+            <p>Du {{ campagne.date_debut }} au {{ campagne.date_fin }}</p>
+            <p>Durée : {{ campagne.duree_jour }} jours</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Budget</h3>
+            <p>{{ campagne.budget }} €</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Statut</h3>
+            <p>{{ campagne.statut_ }}</p>
+        </div>
+    </section>
+
+    <section class="responsable">
+        <h2>Chercheur Patron</h2>
+        <p>{{ campagne.chercheur_patron.prenom }} {{ campagne.chercheur_patron.nom }}</p>
+    </section>
+
+    <section class="decouvertes">
+        <h2>Découvertes</h2>
+        <p>{{ campagne.description or "Aucune description disponible" }}</p>
+    </section>
+
+    <a href="{{ url_for('recherche_campagne') }}" class="btn-retour">Retour à la recherche</a>
+</div>
+
+{% endblock %}

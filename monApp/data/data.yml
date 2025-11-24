@@ -793,6 +793,7 @@ BUDGET_MENSUEL:
 # Insertion des données dans la table CAMPAGNE (30 insertions)
 CAMPAGNE:
   - id_campagne: 1
+    nom: 'Exploration Urbaine'
     date_debut: '2025-01-15'
     duree_jours: 10
     budget: 0.0
@@ -800,6 +801,7 @@ CAMPAGNE:
     lieu: 'Paris'
     id_chercheur_responsable: 6
   - id_campagne: 2
+    nom: 'Analyse Climatique'
     date_debut: '2025-01-25'
     duree_jours: 15
     budget: 0.0
@@ -807,6 +809,7 @@ CAMPAGNE:
     lieu: 'Lyon'
     id_chercheur_responsable: 10
   - id_campagne: 3
+    nom: 'Suivi Côtier'
     date_debut: '2025-02-05'
     duree_jours: 12
     budget: 0.0
@@ -814,6 +817,7 @@ CAMPAGNE:
     lieu: 'Marseille'
     id_chercheur_responsable: 12
   - id_campagne: 4
+    nom: 'Écosystème Fluvial'
     date_debut: '2025-02-10'
     duree_jours: 8
     budget: 0.0
@@ -821,6 +825,7 @@ CAMPAGNE:
     lieu: 'Toulouse'
     id_chercheur_responsable: 14
   - id_campagne: 5
+    nom: 'Étude de la Faune'
     date_debut: '2025-03-01'
     duree_jours: 20
     budget: 0.0
@@ -828,6 +833,7 @@ CAMPAGNE:
     lieu: 'Nice'
     id_chercheur_responsable: 6
   - id_campagne: 6
+    nom: 'Observation Astronomique'
     date_debut: '2025-03-15'
     duree_jours: 14
     budget: 0.0
@@ -835,6 +841,7 @@ CAMPAGNE:
     lieu: 'Nantes'
     id_chercheur_responsable: 18
   - id_campagne: 7
+    nom: 'Inventaire Forestier'
     date_debut: '2025-04-01'
     duree_jours: 18
     budget: 0.0
@@ -842,6 +849,7 @@ CAMPAGNE:
     lieu: 'Strasbourg'
     id_chercheur_responsable: 20
   - id_campagne: 8
+    nom: 'Étude des Sols'
     date_debut: '2025-04-10'
     duree_jours: 10
     budget: 0.0
@@ -849,6 +857,7 @@ CAMPAGNE:
     lieu: 'Montpellier'
     id_chercheur_responsable: 24
   - id_campagne: 9
+    nom: 'Suivi Migratoire'
     date_debut: '2025-05-05'
     duree_jours: 16
     budget: 0.0
@@ -856,6 +865,7 @@ CAMPAGNE:
     lieu: 'Bordeaux'
     id_chercheur_responsable: 6
   - id_campagne: 10
+    nom: 'Étude Hydrologique'
     date_debut: '2025-05-20'
     duree_jours: 12
     budget: 0.0
@@ -863,6 +873,7 @@ CAMPAGNE:
     lieu: 'Lille'
     id_chercheur_responsable: 10
   - id_campagne: 11
+    nom: 'Observation des Oiseaux'
     date_debut: '2025-06-01'
     duree_jours: 9
     budget: 0.0
@@ -870,6 +881,7 @@ CAMPAGNE:
     lieu: 'Rennes'
     id_chercheur_responsable: 28
   - id_campagne: 12
+    nom: 'Analyse Géologique'
     date_debut: '2025-06-15'
     duree_jours: 13
     budget: 0.0
@@ -877,6 +889,7 @@ CAMPAGNE:
     lieu: 'Reims'
     id_chercheur_responsable: 30
   - id_campagne: 13
+    nom: 'Suivi des Marées'
     date_debut: '2025-07-01'
     duree_jours: 11
     budget: 0.0
@@ -884,6 +897,7 @@ CAMPAGNE:
     lieu: 'Le Havre'
     id_chercheur_responsable: 12
   - id_campagne: 14
+    nom: 'Étude de la Biodiversité'
     date_debut: '2025-07-10'
     duree_jours: 15
     budget: 0.0
@@ -891,6 +905,7 @@ CAMPAGNE:
     lieu: 'Saint-Étienne'
     id_chercheur_responsable: 14
   - id_campagne: 15
+    nom: 'Recherche Marine'
     date_debut: '2025-08-05'
     duree_jours: 17
     budget: 0.0
@@ -898,6 +913,7 @@ CAMPAGNE:
     lieu: 'Toulon'
     id_chercheur_responsable: 6
   - id_campagne: 16
+    nom: 'Cartographie des Montagnes'
     date_debut: '2025-08-20'
     duree_jours: 10
     budget: 0.0
@@ -905,6 +921,7 @@ CAMPAGNE:
     lieu: 'Grenoble'
     id_chercheur_responsable: 18
   - id_campagne: 17
+    nom: 'Analyse Urbaine'
     date_debut: '2025-09-01'
     duree_jours: 14
     budget: 0.0
@@ -912,6 +929,7 @@ CAMPAGNE:
     lieu: 'Dijon'
     id_chercheur_responsable: 20
   - id_campagne: 18
+    nom: 'Étude des Rivières'
     date_debut: '2025-09-15'
     duree_jours: 12
     budget: 0.0
@@ -919,6 +937,7 @@ CAMPAGNE:
     lieu: 'Angers'
     id_chercheur_responsable: 24
   - id_campagne: 19
+    nom: 'Observation Faunique'
     date_debut: '2025-10-01'
     duree_jours: 16
     budget: 0.0
@@ -926,6 +945,7 @@ CAMPAGNE:
     lieu: 'Nîmes'
     id_chercheur_responsable: 6
   - id_campagne: 20
+    nom: 'Analyse du Climat'
     date_debut: '2025-10-10'
     duree_jours: 8
     budget: 0.0
@@ -933,6 +953,7 @@ CAMPAGNE:
     lieu: 'Villeurbanne'
     id_chercheur_responsable: 10
   - id_campagne: 21
+    nom: 'Suivi Écologique'
     date_debut: '2025-11-01'
     duree_jours: 13
     budget: 0.0
@@ -940,6 +961,7 @@ CAMPAGNE:
     lieu: 'Le Mans'
     id_chercheur_responsable: 28
   - id_campagne: 22
+    nom: 'Étude Botanique'
     date_debut: '2025-11-15'
     duree_jours: 11
     budget: 0.0
@@ -947,6 +969,7 @@ CAMPAGNE:
     lieu: 'Aix-en-Provence'
     id_chercheur_responsable: 30
   - id_campagne: 23
+    nom: 'Cartographie Urbaine'
     date_debut: '2025-12-01'
     duree_jours: 15
     budget: 0.0
@@ -954,6 +977,7 @@ CAMPAGNE:
     lieu: 'Clermont-Ferrand'
     id_chercheur_responsable: 12
   - id_campagne: 24
+    nom: 'Suivi Forestier'
     date_debut: '2025-12-10'
     duree_jours: 9
     budget: 0.0
@@ -961,6 +985,7 @@ CAMPAGNE:
     lieu: 'Brest'
     id_chercheur_responsable: 14
   - id_campagne: 25
+    nom: 'Étude Limousine'
     date_debut: '2025-01-25'
     duree_jours: 10
     budget: 0.0
@@ -968,6 +993,7 @@ CAMPAGNE:
     lieu: 'Limoges'
     id_chercheur_responsable: 18
   - id_campagne: 26
+    nom: 'Recherche Tourangelle'
     date_debut: '2025-02-20'
     duree_jours: 12
     budget: 0.0
@@ -975,6 +1001,7 @@ CAMPAGNE:
     lieu: 'Tours'
     id_chercheur_responsable: 20
   - id_campagne: 27
+    nom: 'Observation Amiénoise'
     date_debut: '2025-03-20'
     duree_jours: 14
     budget: 0.0
@@ -982,6 +1009,7 @@ CAMPAGNE:
     lieu: 'Amiens'
     id_chercheur_responsable: 24
   - id_campagne: 28
+    nom: 'Étude Messine'
     date_debut: '2025-04-25'
     duree_jours: 11
     budget: 0.0
@@ -989,16 +1017,18 @@ CAMPAGNE:
     lieu: 'Metz'
     id_chercheur_responsable: 6
   - id_campagne: 29
+    nom: 'Analyse Jurassienne'
     date_debut: '2025-05-25'
     duree_jours: 13
-    budget: 0.0
+    budget: 10.0
     statut: 'En cours'
     lieu: 'Besançon'
     id_chercheur_responsable: 10
   - id_campagne: 30
+    nom: 'Observation Catalane'
     date_debut: '2025-06-25'
     duree_jours: 10
-    budget: 0.0
+    budget: 10
     statut: 'Planifiée'
     lieu: 'Perpignan'
     id_chercheur_responsable: 28

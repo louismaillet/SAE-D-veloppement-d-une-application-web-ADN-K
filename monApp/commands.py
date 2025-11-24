@@ -123,11 +123,12 @@ def loaddb(filename):
     # CAMPAGNE
     for entry in data.get('CAMPAGNE', []) or []:
         obj = Campagne(
+            nom = entry.get('nom'),
             id_campagne=entry.get('id_campagne'),
             date_debut=parse_date(entry.get('date_debut')),
-            duree_jour=entry.get('duree_jour'),
+            duree_jour=entry.get('duree_jours'),
             budget=entry.get('budget'),
-            status_=entry.get('status', entry.get('status_')),
+            status_=entry.get('statut'),
             lieu=entry.get('lieu'),
             idChercheurPatron=entry.get('id_chercheur_responsable')
         )
