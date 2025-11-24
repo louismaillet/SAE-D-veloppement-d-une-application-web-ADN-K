@@ -121,9 +121,9 @@
         function updateSiteInfo(campagne) {
             document.getElementById('site-title').textContent = campagne.lieu;
             document.getElementById('site-status').textContent = campagne.statut;
-            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom} ${campagne.responsable_nom}`;
+            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom || ''} ${campagne.responsable_nom || ''}`;
             document.getElementById('site-image').alt = `Site de fouille ${campagne.lieu}`;
-            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom}`;
+            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom || ''}`;
 
             map.fitBounds(sologneBounds);
         }

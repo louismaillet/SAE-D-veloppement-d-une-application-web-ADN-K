@@ -3,7 +3,6 @@
 {% block title %}<title>Chercheur</title>{% endblock %}
 
 {% block styles %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='base_chercheur.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='home_chercheur.css') }}">
 {% endblock %}
 
@@ -46,18 +45,6 @@
             <div class="left-column">
                 <div class="panel">
                     <h4>Campagnes Planifiées</h4>
-                    <ul>
-                        {% if current_user.is_authenticated and current_user.campagnes_dirigees %}
-                            {% for c in current_user.campagnes_dirigees[:3] %}
-                                <li>
-                                    <strong>{{ c.lieu or ('Campagne ' ~ c.id_campagne) }}</strong><br>
-                                    {{ c.date_debut.strftime('%d/%m/%Y') if c.date_debut else '' }} — Durée: {{ c.duree_jour or '?' }} jours
-                                </li>
-                            {% endfor %}
-                        {% else %}
-                            <li class="small-muted">Aucune campagne planifiée.</li>
-                        {% endif %}
-                    </ul>
                     <p class="alert-danger">⚠️ Plate-forme P-02 : maintenance requise après 3 jours d'utilisation.</p>
                 </div>
 

@@ -125,11 +125,11 @@ def loaddb(filename):
         obj = Campagne(
             id_campagne=entry.get('id_campagne'),
             date_debut=parse_date(entry.get('date_debut')),
-            duree_jour=entry.get('duree_jour'),
+            duree_jour=entry.get('duree_jours', entry.get('duree_jour')),
             budget=entry.get('budget'),
             status_=entry.get('status', entry.get('status_')),
             lieu=entry.get('lieu'),
-            idChercheurPatron=entry.get('id_chercheur_responsable'),
+            idChercheurPatron=entry.get('idChercheurPatron', entry.get('id_chercheur_responsable')),
             latitude=entry.get('latitude'), # Ajout de la latitude
             longitude=entry.get('longitude') # Ajout de la longitude
         )

@@ -85,7 +85,7 @@ def campagne(id_campagne=2):
             if getattr(c, 'latitude', None) is not None and getattr(c, 'longitude', None) is not None:
                 latitude = float(c.latitude)
                 longitude = float(c.longitude)
-            else:
+            else: # Sinon, on tente de les trouver via le dictionnaire statique
                 coords = lieux_coords.get(c.lieu)
                 latitude = coords[0] if coords else None
                 longitude = coords[1] if coords else None
@@ -114,22 +114,17 @@ def creer_campagne():
     # 1. Récupérer les données du formulaire
     lieu = request.form.get('lieu')
     date_debut = request.form.get('date_debut')
-    duree_jours = request.form.get('duree_jours')
+    duree_jour = request.form.get('duree_jours') # Le formulaire envoie duree_jours
     id_responsable = request.form.get('responsable')
     ids_chercheurs_mobilises = request.form.getlist('chercheurs')
 
     # 2. Créer la nouvelle campagne
-    # On lit latitude/longitude si fournis (optionnel)
-    lat = request.form.get('latitude')
-    lon = request.form.get('longitude')
     nouvelle_campagne = Campagne(
         lieu=lieu,
         date_debut=date_debut,
-        duree_jour=int(duree_jours) if duree_jours else 0,
+        duree_jour=int(duree_jour) if duree_jour else 0,
         idChercheurPatron=int(id_responsable),
-        status_="Planifiée", # Statut par défaut
-        latitude=float(lat) if lat else None,
-        longitude=float(lon) if lon else None
+        status_="Planifiée" # Statut par défaut
     )
     db.session.add(nouvelle_campagne)
     # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
@@ -144,13 +139,13 @@ def creer_campagne():
     flash(f"La campagne à {lieu} a été créée avec succès !", "success")
     return redirect(url_for('campagne', id_campagne=nouvelle_campagne.id_campagne))
 
+@app.route('/page-fouille/')
 @app.route('/page-fouille/<int:id_campagne>')
-def page_fouille(id_campagne):
+def page_fouille(id_campagne=None):
+        if not id_campagne:
+            return render_template("page-fouille.html", campagne=None)
         campagne = Campagne.query.get_or_404(id_campagne)
         return render_template("page-fouille.html", campagne=campagne)
-@app.route('/page-fouille/')
-def page_fouille():
-        return render_template("page-fouille.html")
 
 @app.route('/')
 @app.route('/connexion/', methods=['GET', 'POST'])

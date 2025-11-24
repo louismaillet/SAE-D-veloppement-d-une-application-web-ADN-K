@@ -21,26 +21,16 @@
 
             <nav>
                 <ul class="nav-links">
-                    <li >
-                        <a href="{{ url_for('connexion') }}">Accueil</a>
-                    </li>
-                    <li >
-                        <a href="{{ url_for('parametres') }}">Paramètres</a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('logout') }}">Se déconnecter</a>
-                    </li>
-
-            <nav class="nav-center">
-                <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Accueil</a>
-                <a href="{{ url_for('campagne') }}" class="nav-link {% if request.endpoint == 'campagne' %}active{% endif %}">Campagnes</a>
-                <a href="{{ url_for('parametres') }}" class="nav-link {% if request.endpoint == 'parametres' %}active{% endif %}">Paramètres</a>
+                    <li><a href="{{ url_for('connexion') }}" class="nav-link {% if request.endpoint == 'connexion' %}active{% endif %}">Accueil</a></li>
+                    <li><a href="{{ url_for('campagne') }}" class="nav-link {% if request.endpoint == 'campagne' %}active{% endif %}">Campagnes</a></li>
+                    <li><a href="{{ url_for('parametres') }}" class="nav-link {% if request.endpoint == 'parametres' %}active{% endif %}">Paramètres</a></li>
+                </ul>
             </nav>
 
             <div class="nav-right">
                 <img src="{{ url_for('static', filename='images/notification.png') }}" alt="Notifications" class="notification-icon">
                 <img src="{{ url_for('static', filename='images/avatar_placeholder.png') }}" alt="Avatar" class="avatar">
-                <a href="{{ url_for('deconnexion') }}" class="nav-link">Se déconnecter</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Se déconnecter</a>
             </div>
         </header>
 
