@@ -1,0 +1,29 @@
+{% extends "base_admin.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='campagne_a_validee.css') }}">
+{% endblock %}
+
+
+{% block main %}
+    <div class="header">
+        <h1>Campagnes Planifiées</h1>
+    </div>
+    <div class="container">
+    {% for mois, campagnes in campagnes_par_mois.items() %}
+    <section class="mois-section">
+        <h2>{{ mois }}</h2>
+        <ul>
+            {% for campagne in campagnes %}
+            <li>
+                {{ campagne.nom }} — Responsable: {{ campagne.chercheur_patron.nom if campagne.chercheur_patron else 'N/A' }} — Début le {{ campagne.date_debut }}
+                <form action="{{ url_for('changer_statut_campagne', id_campagne=campagne.id_campagne) }}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-primary">Passer en cours</button>
+                    
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

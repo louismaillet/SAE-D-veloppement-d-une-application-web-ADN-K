@@ -8,6 +8,8 @@ import logging as lg
 from .forms import InscriptionForm, ConnexionForm
 from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
+from collections import defaultdict
+from datetime import datetime
 
 def admin_required(f):
     @wraps(f)
@@ -203,13 +205,13 @@ def home_chercheur():
 
 @app.route('/home_admin/')
 def home_admin():
-    return render_template("home_admin.html")
+    campagnes_en_planifie = Campagne.query.filter_by(statut="Planifiée").limit(5).all()
+
+    return render_template("home_admin.html", campagnes_en_planifie=campagnes_en_planifie)
 
 @app.route('/home_technique/')
 def home_technique():
         return render_template("home_technique.html")
-
-from sqlalchemy import or_
 
 @app.route('/recherche-campagne/')
 def recherche_campagne():
@@ -235,7 +237,6 @@ def recherche_campagne():
 def detail_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
-    return render_template("home_technique.html")
 
 @app.route('/campagnes/')
 def campagnes():
@@ -293,3 +294,42 @@ def televersement():
         return redirect(url_for('televersement'))
     
     return render_template("televersement.html", form=form)
+
+@app.route('/campagne-a-validee/')
+def campagne_validee():
+    month_translation = {
+        "January": "Janvier",
+        "February": "Février",
+        "March": "Mars",
+        "April": "Avril",
+        "May": "Mai",
+        "June": "Juin",
+        "July": "Juillet",
+        "August": "Août",
+        "September": "Septembre",
+        "October": "Octobre",
+        "November": "Novembre",
+        "December": "Décembre"
+    }
+
+    # Filtrer uniquement les campagnes planifiées
+    campagnes_planifiees = Campagne.query.filter_by(statut="Planifiée").all()
+
+    campagnes_par_mois = defaultdict(list)
+    for campagne in campagnes_planifiees:
+        if campagne.date_debut:
+            month = f"{month_translation[campagne.date_debut.strftime('%B')]} {campagne.date_debut.year}"
+            campagnes_par_mois[month].append(campagne)
+
+    return render_template("campagne_a_validee.html", campagnes_par_mois=campagnes_par_mois)
+
+@app.route('/campagne/<int:id_campagne>/changer-statut', methods=['POST'])
+def changer_statut_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    if campagne.statut == "Planifiée":
+        campagne.statut = "En cours"
+        db.session.commit()
+        flash(f"La campagne '{campagne.nom}' est maintenant en cours.", "success")
+    else:
+        flash(f"La campagne '{campagne.nom}' n'est pas planifiée et ne peut pas être modifiée.", "error")
+    return redirect(url_for('campagne_validee'))
