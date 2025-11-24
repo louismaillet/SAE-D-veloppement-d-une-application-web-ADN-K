@@ -96,7 +96,7 @@ def loaddb(filename):
             idPlate=entry.get('id_plateforme'),
             nom=entry.get('nom'),
             nbPers=entry.get('nbPers', entry.get('stock')),
-            cout_par_jour=entry.get('cout_par_jour'),
+            cout_par_jour=entry.get('cout_journalier'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance')
         )
         db.session.merge(obj)
@@ -130,7 +130,7 @@ def loaddb(filename):
             budget=entry.get('budget'),
             statut=entry.get('statut'),
             lieu=entry.get('lieu'),
-            idChercheurPatron=entry.get('idChercheurPatron')
+            idChercheurPatron=entry.get('idChercheurPatron'),
             latitude=entry.get('latitude'), # Ajout de la latitude
             longitude=entry.get('longitude') # Ajout de la longitude
         )
@@ -200,7 +200,7 @@ def loaddb(filename):
             idMat=entry.get('id_materiel'),
             nomMat=entry.get('nom'),
             prix=entry.get('prix'),
-            durabilite=entry.get('durabilite')
+            durabilite=entry.get('durabilite_jours')
         )
         db.session.merge(obj)
     db.session.commit()
