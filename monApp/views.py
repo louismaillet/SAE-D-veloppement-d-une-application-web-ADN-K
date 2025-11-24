@@ -241,10 +241,12 @@ def budget_mensuel():
     annees_disponibles = [a[0] for a in annees_disponibles]
     
     # Pour chaque budget, calculer la somme des budgets des campagnes qui commencent ce mois
+    # (en excluant les campagnes avec statut "En attente")
     for budget in budgets:
         somme = db.session.query(func.sum(Campagne.budget)).filter(
             extract('month', Campagne.date_debut) == budget.mois,
-            extract('year', Campagne.date_debut) == budget.annee
+            extract('year', Campagne.date_debut) == budget.annee,
+            Campagne.statut != 'En attente'
         ).scalar()
         budget.utilise = float(somme) if somme else 0.0
     
@@ -254,15 +256,6 @@ def budget_mensuel():
                          current_year=current_year,
                          annees_disponibles=annees_disponibles,
                          annee_selectionnee=annee_selectionnee)
-
-@app.route('/budget_mensuel/delete/<int:id_budget>')
-@admin_required
-def budget_mensuel_delete(id_budget):
-    budget = BudgetMensuel.query.get_or_404(id_budget)
-    db.session.delete(budget)
-    db.session.commit()
-    flash("Budget supprimé avec succès !", "success")
-    return redirect(url_for('budget_mensuel'))
 
 @app.route('/home_technique/')
 def home_technique():
