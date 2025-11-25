@@ -390,12 +390,14 @@ CHERCHEUR:
   - id_chercheur: 51
     nom: 'Akhemkham'
     prenom: 'Mehdi'
+    tarif_horaire: 490.00
     identifiant: 'admin'
     mdp: 'admin'
     role: 'admin'
   - id_chercheur: 52
     nom: 'Maillet'
     prenom: 'Louis'
+    tarif_horaire: 490.00
     identifiant: 'louis'
     mdp: 'louis'
     role: 'technique'
@@ -744,51 +746,51 @@ BUDGET_MENSUEL:
   - id_budget: 1
     mois: 1
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 2
     mois: 2
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 3
     mois: 3
     annee: 2025
-    montant: 160000.00
+    montant: 250000.00
   - id_budget: 4
     mois: 4
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
   - id_budget: 5
     mois: 5
     annee: 2025
-    montant: 170000.00
+    montant: 250000.00
   - id_budget: 6
     mois: 6
     annee: 2025
-    montant: 145000.00
+    montant: 250000.00
   - id_budget: 7
     mois: 7
     annee: 2025
-    montant: 135000.00
+    montant: 250000.00
   - id_budget: 8
     mois: 8
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 9
     mois: 9
     annee: 2025
-    montant: 165000.00
+    montant: 250000.00
   - id_budget: 10
     mois: 10
     annee: 2025
-    montant: 175000.00
+    montant: 250000.00
   - id_budget: 11
     mois: 11
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 12
     mois: 12
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
 
 # Insertion des données dans la table CAMPAGNE (30 insertions)
 CAMPAGNE:
@@ -797,7 +799,7 @@ CAMPAGNE:
     date_debut: '2025-01-15'
     duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
@@ -807,7 +809,7 @@ CAMPAGNE:
     date_debut: '2025-01-25'
     duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
@@ -817,7 +819,7 @@ CAMPAGNE:
     date_debut: '2025-02-05'
     duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
@@ -827,7 +829,7 @@ CAMPAGNE:
     date_debut: '2025-02-10'
     duree_jour: 8
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
@@ -837,7 +839,7 @@ CAMPAGNE:
     date_debut: '2025-03-01'
     duree_jour: 20
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
@@ -847,7 +849,7 @@ CAMPAGNE:
     date_debut: '2025-03-15'
     duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Chambord'
     latitude: 47.6150
     longitude: 1.5172
@@ -857,7 +859,7 @@ CAMPAGNE:
     date_debut: '2025-04-01'
     duree_jour: 18
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
@@ -867,7 +869,7 @@ CAMPAGNE:
     date_debut: '2025-04-10'
     duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
@@ -877,7 +879,7 @@ CAMPAGNE:
     date_debut: '2025-05-05'
     duree_jour: 16
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
@@ -887,7 +889,7 @@ CAMPAGNE:
     date_debut: '2025-05-20'
     duree_jour: 12
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
@@ -897,7 +899,7 @@ CAMPAGNE:
     date_debut: '2025-06-01'
     duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
@@ -907,7 +909,7 @@ CAMPAGNE:
     date_debut: '2025-06-15'
     duree_jour: 13
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
@@ -917,7 +919,7 @@ CAMPAGNE:
     date_debut: '2025-07-01'
     duree_jour: 11
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
@@ -927,7 +929,7 @@ CAMPAGNE:
     date_debut: '2025-07-10'
     duree_jour: 15
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
@@ -937,7 +939,7 @@ CAMPAGNE:
     date_debut: '2025-08-05'
     duree_jour: 17
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
@@ -947,7 +949,7 @@ CAMPAGNE:
     date_debut: '2025-08-20'
     duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Chambord'
     latitude: 47.6150
     longitude: 1.5172
@@ -957,7 +959,7 @@ CAMPAGNE:
     date_debut: '2025-09-01'
     duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
@@ -967,7 +969,7 @@ CAMPAGNE:
     date_debut: '2025-09-15'
     duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
@@ -977,7 +979,7 @@ CAMPAGNE:
     date_debut: '2025-10-01'
     duree_jour: 16
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
@@ -987,7 +989,7 @@ CAMPAGNE:
     date_debut: '2025-10-10'
     duree_jour: 8
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
@@ -997,7 +999,7 @@ CAMPAGNE:
     date_debut: '2025-11-01'
     duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
@@ -1007,7 +1009,7 @@ CAMPAGNE:
     date_debut: '2025-11-15'
     duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
@@ -1017,7 +1019,7 @@ CAMPAGNE:
     date_debut: '2025-12-01'
     duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
@@ -1027,7 +1029,7 @@ CAMPAGNE:
     date_debut: '2025-12-10'
     duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
@@ -1037,7 +1039,7 @@ CAMPAGNE:
     date_debut: '2025-01-25'
     duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
@@ -1047,7 +1049,7 @@ CAMPAGNE:
     date_debut: '2025-02-20'
     duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Chambord'
     latitude: 47.6150
     longitude: 1.5172
@@ -1057,7 +1059,7 @@ CAMPAGNE:
     date_debut: '2025-03-20'
     duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
@@ -1067,7 +1069,7 @@ CAMPAGNE:
     date_debut: '2025-04-25'
     duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
@@ -1077,17 +1079,17 @@ CAMPAGNE:
     date_debut: '2025-05-25'
     duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
     idChercheurPatron: 10
   - id_campagne: 30
     nom: 'Observation Catalane'
-    date_debut: '2025-06-25'
+    date_debut: '2026-06-25'
     duree_jour: 10
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
