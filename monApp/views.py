@@ -8,6 +8,7 @@ import logging as lg
 from .forms import ConnexionForm
 from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
+from collections import defaultdict
 from datetime import datetime
 
 def admin_required(f):
@@ -239,7 +240,9 @@ def home_chercheur():
 
 @app.route('/home_admin/')
 def home_admin():
-    return render_template("home_admin.html")
+    campagnes_en_planifie = Campagne.query.filter_by(statut="Planifiée").limit(5).all()
+
+    return render_template("home_admin.html", campagnes_en_planifie=campagnes_en_planifie)
 
 @app.route('/budget_mensuel/', methods=['GET', 'POST'])
 @admin_required
@@ -249,12 +252,30 @@ def budget_mensuel():
         annee = request.form.get('annee')
         montant_budget = request.form.get('montant_budget')
         
+        # Calculer le budget déjà utilisé ce mois (en excluant les campagnes "En attente")
+        budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == int(mois),
+            extract('year', Campagne.date_debut) == int(annee),
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget_utilise = float(budget_utilise) if budget_utilise else 0.0
 
         budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
+        
         if budget_existant:
+            # Vérifier que le nouveau montant n'est pas inférieur au budget utilisé
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
             budget_existant.montant_budget = float(montant_budget)
             flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
         else:
+            # Pour une création, vérifier aussi que le montant est suffisant
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
             nouveau_budget = BudgetMensuel(
                 mois=int(mois),
                 annee=int(annee),
@@ -276,10 +297,12 @@ def budget_mensuel():
     annees_disponibles = [a[0] for a in annees_disponibles]
     
     # Pour chaque budget, calculer la somme des budgets des campagnes qui commencent ce mois
+    # (en excluant les campagnes avec statut "En attente")
     for budget in budgets:
         somme = db.session.query(func.sum(Campagne.budget)).filter(
             extract('month', Campagne.date_debut) == budget.mois,
-            extract('year', Campagne.date_debut) == budget.annee
+            extract('year', Campagne.date_debut) == budget.annee,
+            Campagne.statut != 'En attente'
         ).scalar()
         budget.utilise = float(somme) if somme else 0.0
     
@@ -290,20 +313,9 @@ def budget_mensuel():
                          annees_disponibles=annees_disponibles,
                          annee_selectionnee=annee_selectionnee)
 
-@app.route('/budget_mensuel/delete/<int:id_budget>')
-@admin_required
-def budget_mensuel_delete(id_budget):
-    budget = BudgetMensuel.query.get_or_404(id_budget)
-    db.session.delete(budget)
-    db.session.commit()
-    flash("Budget supprimé avec succès !", "success")
-    return redirect(url_for('budget_mensuel'))
-
 @app.route('/home_technique/')
 def home_technique():
         return render_template("home_technique.html")
-
-from sqlalchemy import or_
 
 @app.route('/recherche-campagne/')
 def recherche_campagne():
@@ -329,7 +341,6 @@ def recherche_campagne():
 def detail_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
-    return render_template("home_technique.html")
 
 @app.route('/campagnes/')
 def campagnes():
@@ -387,3 +398,42 @@ def televersement():
         return redirect(url_for('televersement'))
     
     return render_template("televersement.html", form=form)
+
+@app.route('/campagne-a-validee/')
+def campagne_validee():
+    month_translation = {
+        "January": "Janvier",
+        "February": "Février",
+        "March": "Mars",
+        "April": "Avril",
+        "May": "Mai",
+        "June": "Juin",
+        "July": "Juillet",
+        "August": "Août",
+        "September": "Septembre",
+        "October": "Octobre",
+        "November": "Novembre",
+        "December": "Décembre"
+    }
+
+    # Filtrer uniquement les campagnes planifiées
+    campagnes_planifiees = Campagne.query.filter_by(statut="Planifiée").all()
+
+    campagnes_par_mois = defaultdict(list)
+    for campagne in campagnes_planifiees:
+        if campagne.date_debut:
+            month = f"{month_translation[campagne.date_debut.strftime('%B')]} {campagne.date_debut.year}"
+            campagnes_par_mois[month].append(campagne)
+
+    return render_template("campagne_a_validee.html", campagnes_par_mois=campagnes_par_mois)
+
+@app.route('/campagne/<int:id_campagne>/changer-statut', methods=['POST'])
+def changer_statut_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    if campagne.statut == "Planifiée":
+        campagne.statut = "En cours"
+        db.session.commit()
+        flash(f"La campagne '{campagne.nom}' est maintenant en cours.", "success")
+    else:
+        flash(f"La campagne '{campagne.nom}' n'est pas planifiée et ne peut pas être modifiée.", "error")
+    return redirect(url_for('campagne_validee'))

@@ -89,7 +89,6 @@
                 <th>Budget Alloué</th>
                 <th>Utilisation</th>
                 <th>Statut</th>
-                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -116,9 +115,6 @@
                     {% else %}
                       <span class="badge badge-success">✓ OK</span>
                     {% endif %}
-                  </td>
-                  <td>
-                    <a href="{{ url_for('budget_mensuel_delete', id_budget=budget.id_budget) }}" class="btn-delete" onclick="return confirm('Supprimer ce budget ?')">🗑️</a>
                   </td>
                 </tr>
               {% endfor %}

@@ -106,6 +106,10 @@ class Campagne(db.Model):
     latitude = db.Column(db.Float)
     longitude = db.Column(db.Float)
 
+    __table_args__ = (
+        db.CheckConstraint("statut IN ('En attente', 'Validee')", name='chk_statut_valide'),
+    )
+
     chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
@@ -345,12 +349,33 @@ trigger_insert_cout_campagne = DDL('''
 CREATE TRIGGER insertCampagneArgent BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
 BEGIN
     DECLARE budget_mois DECIMAL(15,2);
-    declare mes varchar(255);
-    SELECT montant_budget INTO budget_mois FROM BUDGET_MENSUEL WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
-    if new.budget>budget_mois then
-        set mes = concat ('Ajout impossbile, vous dépassez le budget mensuel global de ',new.budget-budget_mois,'€');
-        signal SQLSTATE '45000' set MESSAGE_TEXT = mes;
-    end if;
+    DECLARE budget_utilise DECIMAL(15,2);
+    DECLARE budget_total DECIMAL(15,2);
+    DECLARE mes VARCHAR(255);
+    
+    SELECT montant_budget INTO budget_mois FROM BUDGET_MENSUEL 
+    WHERE mois=MONTH(NEW.date_debut) AND annee=YEAR(NEW.date_debut);
+    
+    SELECT COALESCE(SUM(budget), 0) INTO budget_utilise 
+    FROM CAMPAGNE 
+    WHERE MONTH(date_debut) = MONTH(NEW.date_debut) 
+    AND YEAR(date_debut) = YEAR(NEW.date_debut)
+    AND id_campagne != NEW.id_campagne
+    AND statut != 'En attente';
+    
+    IF NEW.statut != 'En attente' THEN
+        SET budget_total = budget_utilise + NEW.budget;
+    ELSE
+        SET budget_total = budget_utilise;
+    END IF;
+    
+    IF budget_total > budget_mois THEN
+        SET mes = CONCAT('Ajout impossible, vous dépassez le budget mensuel global de ', 
+                        budget_total - budget_mois, '€ (budget utilisé: ', budget_utilise, 
+                        '€ + cette campagne: ', NEW.budget, '€ = ', budget_total, 
+                        '€ > budget alloué: ', budget_mois, '€)');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = mes;
+    END IF;
 END ;''')
 
 event.listen(Campagne.__table__, 'after_create', trigger_insert_cout_campagne)

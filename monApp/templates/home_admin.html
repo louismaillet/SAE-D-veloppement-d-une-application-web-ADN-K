@@ -13,16 +13,15 @@
 
         <section class="action-cards">
             <article class="card">
-                <a class="card-link" href="#">
+                <a class="card-link" href="{{ url_for('campagne_validee') }}">
                     <h3>CAMPAGNES À VALIDER ✅</h3>
                     <p>Accède à la liste des campagnes planifiées par les chercheurs en attente d'approbation finale.</p>
-                    <small class="small-muted">Objectif : Permettre la validation finale des projets de campagne.</small>
                     <div><span class="btn" style="margin-top:0.75rem;">Voir</span></div>
                 </a>
             </article>
 
             <article class="card">
-                <a class="card-link" href="#">
+                <a class="card-link" href="{{ url_for('budget_mensuel') }}">
                     <h3>FIXER LE BUDGET MENSUEL 💰</h3>
                     <p>Lance le formulaire pour définir la limite budgétaire pour le mois prochain.</p>
                     <small class="small-muted">Objectif : Assurer la contrainte budgétaire.</small>
@@ -52,11 +51,11 @@
         <section class="panels">
             <div class="left-column">
                 <div class="panel">
-                    <h4>Campagnes en attente</h4>
+                    <h4>Campagnes Planifiées</h4>
                     <ul>
-                        <li>Campagne P-04 — Responsable: Dupont M. — Coût estimé: 2 400€</li>
-                        <li>Campagne Sologne Est — Responsable: Martin J. — Coût estimé: 1 900€</li>
-                        <li>Campagne Région Nord — Responsable: Bernard S. — Coût estimé: 3 500€</li>
+                        {% for campagne in campagnes_en_planifie %}
+                        <li>{{ campagne.nom }} — Responsable: {{ campagne.chercheur_patron.nom }} — Début le {{ campagne.date_debut }}</li>
+                        {% endfor %}
                     </ul>
                 </div>
 
@@ -66,22 +65,6 @@
                         <li>Budget mensuel mis à jour pour Décembre</li>
                         <li>Maintenance P-02 proposée — en attente</li>
                     </ul>
-                </div>
-            </div>
-
-            <div class="right-column">
-                <div class="panel">
-                    <h4>Actions rapides</h4>
-                    <ul>
-                        <li><a href="#">Valider toutes les campagnes sélectionnées</a></li>
-                        <li><a href="#">Ouvrir formulaire budget</a></li>
-                        <li><a href="#">Voir demandes de maintenance</a></li>
-                    </ul>
-                </div>
-
-                <div class="panel">
-                    <h4>Statut système</h4>
-                    <p class="small-muted">Alerte : 2 campagnes en conflit de dates. 1 maintenance urgente.</p>
                 </div>
             </div>
         </section>
