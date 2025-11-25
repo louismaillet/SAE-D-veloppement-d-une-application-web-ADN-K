@@ -130,7 +130,7 @@ def loaddb(filename):
             budget=entry.get('budget'),
             statut=entry.get('statut'),
             lieu=entry.get('lieu'),
-            idChercheurPatron=entry.get('idChercheurPatron')
+            idChercheurPatron=entry.get('idChercheurPatron'),
             latitude=entry.get('latitude'), # Ajout de la latitude
             longitude=entry.get('longitude') # Ajout de la longitude
         )
