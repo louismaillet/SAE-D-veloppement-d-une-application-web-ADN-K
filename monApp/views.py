@@ -2,7 +2,7 @@ from .app import app
 from flask import render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
-from .models import Campagne, Chercheur, Mobiliser, BudgetMensuel
+from .models import Campagne, Chercheur, Mobiliser, BudgetMensuel, Echantillon
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -10,6 +10,12 @@ from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
 from collections import defaultdict
 from datetime import datetime
+import sys
+import os
+
+# Ajouter le dossier adn au path pour importer le module adn
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
+from adn import Adn, fichier_to_lst
 
 def admin_required(f):
     @wraps(f)
@@ -437,3 +443,100 @@ def changer_statut_campagne(id_campagne):
     else:
         flash(f"La campagne '{campagne.nom}' n'est pas planifiée et ne peut pas être modifiée.", "error")
     return redirect(url_for('campagne_validee'))
+
+@app.route('/comparaison_adn/', methods=['GET', 'POST'])
+@login_required
+def comparaison_adn():
+    # Récupérer tous les échantillons disponibles
+    echantillons = Echantillon.query.all()
+    
+    resultat = None
+    echantillon1 = None
+    echantillon2 = None
+    
+    if request.method == 'POST':
+        id_ech1 = request.form.get('echantillon1')
+        id_ech2 = request.form.get('echantillon2')
+        
+        if not id_ech1 or not id_ech2:
+            flash("Veuillez sélectionner deux échantillons.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        if id_ech1 == id_ech2:
+            flash("Veuillez sélectionner deux échantillons différents.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        echantillon1 = Echantillon.query.get_or_404(int(id_ech1))
+        echantillon2 = Echantillon.query.get_or_404(int(id_ech2))
+        
+        try:
+            # Charger les séquences ADN depuis les fichiers
+            upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+            fichier1 = os.path.join(upload_folder, echantillon1.nom_fichier_sequence)
+            fichier2 = os.path.join(upload_folder, echantillon2.nom_fichier_sequence)
+            
+            # Vérifier que les fichiers existent
+            if not os.path.exists(fichier1):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon1.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            if not os.path.exists(fichier2):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon2.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            # Charger les séquences
+            sequence1 = fichier_to_lst(fichier1)
+            sequence2 = fichier_to_lst(fichier2)
+            
+            # LIMITE : Pour des séquences très longues (> 10000), on utilise un échantillon
+            # car Levenshtein est O(n*m) et trop lent pour des millions de nucléotides
+            MAX_LENGTH = 10000
+            taille_complete1 = len(sequence1)
+            taille_complete2 = len(sequence2)
+            
+            if len(sequence1) > MAX_LENGTH or len(sequence2) > MAX_LENGTH:
+                # Utiliser la distance naïve (plus rapide, O(n)) sur les séquences complètes
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                
+                distance_lev = Adn.distance_naif(adn1, adn2)
+                methode_calcul = "naïve (alignement direct)"
+            else:
+                # Utiliser Levenshtein complet pour les petites séquences
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                
+                distance_lev = Adn.distance_levenshtein(adn1, adn2)
+                methode_calcul = "Levenshtein (édition)"
+            
+            # Calculer la similarité (en pourcentage)
+            max_len = max(taille_complete1, taille_complete2)
+            similarite = ((max_len - distance_lev) / max_len * 100) if max_len > 0 else 0
+            
+            # Préparer les résultats
+            resultat = {
+                'distance_levenshtein': distance_lev,
+                'similarite': similarite,
+                'taille1': taille_complete1,
+                'taille2': taille_complete2,
+                'diff_taille': abs(taille_complete1 - taille_complete2),
+                'sequence1_preview': ''.join(sequence1[:100]),
+                'sequence2_preview': ''.join(sequence2[:100]),
+                'methode': methode_calcul
+            }
+            
+        except Exception as e:
+            flash(f"Erreur lors de la comparaison : {str(e)}", "danger")
+            return redirect(url_for('comparaison_adn'))
+    
+    return render_template("comparaison_adn.html", 
+                         echantillons=echantillons,
+                         resultat=resultat,
+                         echantillon1=echantillon1,
+                         echantillon2=echantillon2)

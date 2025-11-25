@@ -1,0 +1,144 @@
+{% extends "base_chercheur.html" %}
+
+{% block title %}<title>Comparaison ADN</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='comparaison_adn.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="comparaison-container">
+  <header class="comparaison-header">
+    <h1>🧬 Comparaison de Séquences ADN</h1>
+    <p class="subtitle">Analysez les différences entre échantillons ADN avec distance de Levenshtein</p>
+  </header>
+
+  <div class="comparaison-content">
+    <!-- Sélection des échantillons -->
+    <section class="selection-section">
+      <h2>📋 Sélectionner les Échantillons</h2>
+      <form method="POST" action="{{ url_for('comparaison_adn') }}" class="selection-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="echantillon1" class="form-label">Échantillon 1</label>
+            <select id="echantillon1" name="echantillon1" class="form-control" required>
+              <option value="">-- Sélectionner --</option>
+              {% for ech in echantillons %}
+                <option value="{{ ech.idE }}" {% if echantillon1 and echantillon1.idE == ech.idE %}selected{% endif %}>
+                  {{ ech.nom }} (Campagne: {{ ech.campagne.lieu if ech.campagne else 'N/A' }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="echantillon2" class="form-label">Échantillon 2</label>
+            <select id="echantillon2" name="echantillon2" class="form-control" required>
+              <option value="">-- Sélectionner --</option>
+              {% for ech in echantillons %}
+                <option value="{{ ech.idE }}" {% if echantillon2 and echantillon2.idE == ech.idE %}selected{% endif %}>
+                  {{ ech.nom }} (Campagne: {{ ech.campagne.lieu if ech.campagne else 'N/A' }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">🔍 Comparer</button>
+        </div>
+      </form>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </section>
+
+    <!-- Résultats de la comparaison -->
+    {% if resultat %}
+    <section class="resultat-section">
+      <h2>📊 Résultats de la Comparaison</h2>
+      
+      <div class="resultat-grid">
+        <!-- Échantillon 1 -->
+        <div class="echantillon-card">
+          <h3>{{ echantillon1.nom }}</h3>
+          <div class="echantillon-info">
+            <p><strong>ID:</strong> {{ echantillon1.idE }}</p>
+            <p><strong>Fichier:</strong> {{ echantillon1.nom_fichier_sequence }}</p>
+            <p><strong>Campagne:</strong> {{ echantillon1.campagne.lieu if echantillon1.campagne else 'N/A' }}</p>
+            <p><strong>Taille séquence:</strong> {{ resultat.taille1 }} nucléotides</p>
+          </div>
+          <div class="sequence-preview">
+            <h4>Séquence (premiers 100 nucléotides):</h4>
+            <code class="sequence">{{ resultat.sequence1_preview }}</code>
+          </div>
+        </div>
+
+        <!-- Échantillon 2 -->
+        <div class="echantillon-card">
+          <h3>{{ echantillon2.nom }}</h3>
+          <div class="echantillon-info">
+            <p><strong>ID:</strong> {{ echantillon2.idE }}</p>
+            <p><strong>Fichier:</strong> {{ echantillon2.nom_fichier_sequence }}</p>
+            <p><strong>Campagne:</strong> {{ echantillon2.campagne.lieu if echantillon2.campagne else 'N/A' }}</p>
+            <p><strong>Taille séquence:</strong> {{ resultat.taille2 }} nucléotides</p>
+          </div>
+          <div class="sequence-preview">
+            <h4>Séquence (premiers 100 nucléotides):</h4>
+            <code class="sequence">{{ resultat.sequence2_preview }}</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métriques de distance -->
+      <div class="metrics-card">
+        <h3>📏 Métriques de Distance</h3>
+        <p class="methode-info"><em>Méthode de calcul: {{ resultat.methode }}</em></p>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">Distance</div>
+            <div class="metric-value distance-lev">{{ resultat.distance_levenshtein }}</div>
+            <div class="metric-desc">Nombre de différences détectées entre les deux séquences</div>
+          </div>
+          
+          <div class="metric">
+            <div class="metric-label">Similarité</div>
+            <div class="metric-value similarity">{{ '%0.1f'|format(resultat.similarite) }}%</div>
+            <div class="metric-desc">Pourcentage de similarité entre les deux séquences</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Différence de taille</div>
+            <div class="metric-value">{{ resultat.diff_taille }} nucléotides</div>
+            <div class="metric-desc">Différence absolue de longueur</div>
+          </div>
+        </div>
+
+        <!-- Barre de similarité visuelle -->
+        <div class="similarity-bar-container">
+          <div class="similarity-bar">
+            <div class="similarity-fill" style="width: {{ resultat.similarite }}%"></div>
+          </div>
+          <p class="similarity-text">Niveau de similarité: 
+            {% if resultat.similarite >= 90 %}
+              <span class="badge badge-success">Très similaire</span>
+            {% elif resultat.similarite >= 70 %}
+              <span class="badge badge-warning">Modérément similaire</span>
+            {% else %}
+              <span class="badge badge-danger">Peu similaire</span>
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
