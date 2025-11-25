@@ -47,28 +47,6 @@
                 </a>
             </article>
         </section>
-
-        <section class="panels">
-            <div class="left-column">
-                <div class="panel">
-                    <h4>Campagnes Planifiées</h4>
-                    <ul>
-                        {% for campagne in campagnes_en_planifie %}
-                        <li>{{ campagne.nom }} — Responsable: {{ campagne.chercheur_patron.nom }} — Début le {{ campagne.date_debut }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-                <div class="panel">
-                    <h4>Dernières validations</h4>
-                    <ul>
-                        <li>Budget mensuel mis à jour pour Décembre</li>
-                        <li>Maintenance P-02 proposée — en attente</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
     </div>
 </div>
 
