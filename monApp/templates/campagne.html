@@ -276,10 +276,21 @@
                 })
                 .then(response => {
                     if (response.ok) {
-                        // Si l'ajout a réussi, on retire le chercheur de la liste des disponibles
-                        // On pourrait aussi le déplacer vers la liste des chercheurs affectés
+                        // 1. Cloner l'élément du chercheur pour l'ajouter à la liste des affectés
+                        const clone = teamMemberDiv.cloneNode(true);
+
+                        // 2. Nettoyer le clone : retirer l'icône d'habilitation et le formulaire/bouton
+                        clone.querySelector('.icon-badge')?.remove();
+                        clone.querySelector('.form-add-researcher')?.remove();
+
+                        // 3. Ajouter le chercheur cloné à la liste des affectés
+                        document.getElementById('chercheurs-affectes-list').appendChild(clone);
+
+                        // 4. Retirer le chercheur de la liste des disponibles
                         teamMemberDiv.remove();
                     } else {
+                        // En cas d'erreur, on peut afficher un message à l'utilisateur
+                        alert('Une erreur est survenue lors de l\'ajout du chercheur. Veuillez réessayer.');
                         console.error('Erreur lors de l\'ajout du chercheur.');
                     }
                 })
