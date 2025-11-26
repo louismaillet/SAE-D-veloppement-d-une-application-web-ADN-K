@@ -7,7 +7,67 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
    crossorigin=""/>
-    
+    <style>
+        /* Styles pour la modale de confirmation moderne */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .modal-actions {
+            margin-top: 20px;
+        }
+
+        /* Styles pour la liste des plateformes */
+        #plateformes-list-card {
+            margin-top: 1rem;
+            padding: 0; /* Le padding sera sur les li */
+        }
+        #plateformes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 160px; /* Limite la hauteur et ajoute un scroll si besoin */
+            overflow-y: auto;
+        }
+        #plateformes-list li {
+            padding: 12px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-left 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        #plateformes-list li:last-child {
+            border-bottom: none;
+        }
+        #plateformes-list li:hover {
+            background-color: #f9f9f9;
+        }
+        #plateformes-list li.selected {
+            background-color: #e8f0fe;
+            border-left: 4px solid #4a80e8;
+            font-weight: 600;
+        }
+    </style>
 {% endblock %}
 
 {% block main %}
@@ -36,21 +96,20 @@
         </div>
 
         <!-- INFO SITE -->
-        <div class="site-info-wrapper card">
-            <div class="site-info-card">
-                <img id="site-image" src="{{ url_for('static', filename='images/grotte-renard-feu.jpg') }}" alt="Site de fouille {{ campagne_selectionnee.lieu }}" class="site-image">
-                <div class="site-details">
-                    <p class="site-title"><strong id="site-title">{{ campagne_selectionnee.lieu }}</strong></p>
-                    <div class="location">
-                        <i class="fas fa-map-marker-alt location-icon"></i>
-                        <p>Statut : <span id="site-status">{{ campagne_selectionnee.statut }}</span></p>
-                    </div>
-                    <div class="researcher-profile">
-                        {% if campagne_selectionnee.chercheur_responsable %}
-                        <img id="researcher-photo" src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Responsable {{ campagne_selectionnee.chercheur_responsable.prenom }}" class="researcher-photo">
-                        <p id="researcher-name">Responsable : {{ campagne_selectionnee.chercheur_responsable.prenom }} {{ campagne_selectionnee.chercheur_responsable.nom }}</p>
-                        {% endif %}
-                    </div>
+        <div class="card control-panel-card">
+            <h4>Panneau de Contrôle</h4>
+            <div class="control-panel-item">
+                <i class="fas fa-user-tie icon"></i>
+                <div>
+                    <strong>Responsable :</strong>
+                    <p>{{ current_user.prenom }} {{ current_user.nom }}</p>
+                </div>
+            </div>
+            <div class="control-panel-item">
+                <i class="fas fa-calendar-alt icon"></i>
+                <div>
+                    <strong>Période sélectionnée :</strong>
+                    <p id="selected-period">Aucune</p>
                 </div>
             </div>
         </div>
@@ -91,16 +150,15 @@
 
         <!-- CARTE -->
         <div class="map-wrapper">
-            <div id="map" class="card"></div>
-        </div>
-
-        <!-- ACTIONS -->
-        <div class="action-wrapper">
-             <div class="card" id="plateformes-selectionnees-card">
-                 <h4>Plateforme sélectionnée</h4>
-                 <p id="plateforme-selectionnee-nom">Aucune</p>
-             </div>
-             <button class="btn-campaign" id="btn-creer-campagne" data-id-campagne="{{ campagne_selectionnee.id_campagne }}">Créer la campagne</button>
+            <div id="map" class="card" style="height: 300px;"></div>
+            <div class="card" id="plateformes-list-card">
+                <h4>Plateformes Disponibles</h4>
+                <ul id="plateformes-list">
+                    {% for p in plateformes_coords %}
+                        <li data-plateforme-id="{{ p.id }}">{{ p.nom }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
         </div>
     </div>
 
@@ -122,7 +180,8 @@
 
         const map = L.map('map', {
             maxBounds: sologneBounds,
-            maxBoundsViscosity: 1.0
+            maxBoundsViscosity: 1.0,
+            minZoom: 9 // Ajout d'un niveau de zoom minimum
         }).fitBounds(sologneBounds);
 
         L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
@@ -137,8 +196,9 @@
         plateformes.forEach(plateforme => {
             if (plateforme.latitude && plateforme.longitude) {
                 const marker = L.marker([plateforme.latitude, plateforme.longitude])
+                    .bindPopup(`<b>${plateforme.nom}</b>`)
                     .addTo(map)
-                    .bindPopup(`<b>${plateforme.nom}</b>`);
+                markers[plateforme.id] = marker;
 
                 marker.on('click', () => {
                     if (selectedPlateforme && selectedPlateforme.id === plateforme.id) {
@@ -162,24 +222,36 @@
                         }));
                     }
                     updateSelectedPlateformeUI();
+                    updatePlateformeListUI();
                 });
             }
         });
 
-        function updateSiteInfo(campagne) {
-            document.getElementById('site-title').textContent = campagne.lieu;
-            document.getElementById('site-status').textContent = campagne.statut;
-            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom} ${campagne.responsable_nom}`;
-            document.getElementById('site-image').alt = `Site de fouille ${campagne.lieu}`;
-            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom}`;
-
-            map.fitBounds(sologneBounds);
-        }
+        const plateformeListItems = document.querySelectorAll('#plateformes-list li');
+        plateformeListItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const plateformeId = parseInt(this.dataset.plateformeId, 10);
+                const marker = markers[plateformeId];
+                if (marker) {
+                    marker.fire('click');
+                    map.setView(marker.getLatLng(), 13); // Centre la carte sur le marqueur
+                }
+            });
+        });
 
         function updateSelectedPlateformeUI() {
-            const nomElement = document.getElementById('plateforme-selectionnee-nom');
-            
-            nomElement.textContent = selectedPlateforme ? selectedPlateforme.nom : 'Aucune';
+            // Cette fonction n'est plus nécessaire car l'état est géré par la liste
+        }
+
+        function updatePlateformeListUI() {
+            plateformeListItems.forEach(item => {
+                const plateformeId = parseInt(item.dataset.plateformeId, 10);
+                if (selectedPlateforme && selectedPlateforme.id === plateformeId) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
         }
 
         const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
@@ -244,6 +316,17 @@
                 }
             }
             renderCalendar(currentDate);
+            updateSelectedPeriodUI();
+        }
+
+        function updateSelectedPeriodUI() {
+            const periodElement = document.getElementById('selected-period');
+            if (startDate && endDate) {
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                periodElement.textContent = `Du ${startDate.toLocaleDateString('fr-FR', options)} au ${endDate.toLocaleDateString('fr-FR', options)}`;
+            } else {
+                periodElement.textContent = 'Aucune';
+            }
         }
 
         prevMonthButton.addEventListener('click', () => {
@@ -319,26 +402,51 @@
                 plateforme_id: plateformeId
             };
 
-            if (confirm("Êtes-vous sûr de vouloir créer cette campagne avec les informations sélectionnées ?")) {
+            // Utilisation de la modale de confirmation moderne
+            showCustomConfirm("Êtes-vous sûr de vouloir créer cette campagne avec les informations sélectionnées ?", function() {
+                // Code à exécuter si l'utilisateur confirme
                 fetch("{{ url_for('creer_campagne') }}", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(campaignData)
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        alert('Campagne créée avec succès !');
-                        window.location.href = data.redirect_url;
-                    } else {
-                        alert('Erreur lors de la création de la campagne : ' + data.error);
-                    }
-                })
-                .catch(error => console.error('Erreur:', error));
-            }
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(campaignData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Campagne créée avec succès !');
+                            window.location.href = data.redirect_url;
+                        } else {
+                            alert('Erreur lors de la création de la campagne : ' + data.error);
+                        }
+                    })
+                    .catch(error => console.error('Erreur:', error));
+            });
         });
+
+        // Logique de la modale de confirmation
+        const modal = document.getElementById('custom-confirm-modal');
+        const confirmOkButton = document.getElementById('custom-confirm-ok');
+        const confirmCancelButton = document.getElementById('custom-confirm-cancel');
+        const confirmMsg = document.getElementById('custom-confirm-msg');
+
+        function showCustomConfirm(message, callback) {
+            confirmMsg.textContent = message;
+            modal.style.opacity = '1';
+            modal.style.visibility = 'visible';
+
+            confirmOkButton.onclick = function() {
+                modal.style.opacity = '0';
+                modal.style.visibility = 'hidden';
+                callback();
+            };
+
+            confirmCancelButton.onclick = function() {
+                modal.style.opacity = '0';
+                modal.style.visibility = 'hidden';
+            };
+        }
     });
     </script>
 {% endblock %}
