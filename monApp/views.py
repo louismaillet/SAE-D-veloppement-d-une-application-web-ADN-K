@@ -143,6 +143,7 @@ def creer_campagne():
         campagne.date_debut = start_date
         campagne.duree_jours = (end_date - start_date).days + 1
         campagne.statut = 'Planifiée'
+        campagne.idChercheurPatron = current_user.idChercheur
 
         appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
