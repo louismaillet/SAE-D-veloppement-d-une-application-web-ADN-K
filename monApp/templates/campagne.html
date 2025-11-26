@@ -8,6 +8,25 @@
    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
    crossorigin=""/>
     <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas:
+                "calendar calendar map map"
+                "controls controls map map"
+                "affected affected available available"
+                "actions actions available available";
+            gap: 20px;
+            padding: 20px;
+        }
+        .calendar-card { grid-area: calendar; }
+        .control-panel-card { grid-area: controls; }
+        .map-wrapper { grid-area: map; display: flex; flex-direction: column; gap: 1rem; }
+        .team-list-card.affected { grid-area: affected; }
+        .team-list-card.available { grid-area: available; }
+        .actions-card { grid-area: actions; }
+
         /* Styles pour la modale de confirmation moderne */
         .modal-overlay {
             position: fixed;
@@ -35,6 +54,11 @@
         }
         .modal-actions {
             margin-top: 20px;
+        }
+        .modal-actions .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
         }
 
         /* Styles pour la liste des plateformes */
@@ -100,10 +124,10 @@
 
 {% block main %}
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
-   integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
-   crossorigin=""></script>
+integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+crossorigin=""></script>
     <div class="dashboard-container">
-        <!-- CALENDRIER -->
+        <!-- CALENDRIER --> 
         <div class="card calendar-card">
             <div class="calendar-header">
                 <h2 id="month-year"></h2>
@@ -143,7 +167,7 @@
         </div>
         
         <!-- CHERCHEURS AFFECTÉS -->
-        <div class="card team-list-card">
+        <div class="card team-list-card affected">
             <h4>Chercheurs Affectés</h4>
             <div id="chercheurs-affectes-list">
                 {% for chercheur in campagne_selectionnee.chercheurs_mobilises|sort(attribute='nom') %}
@@ -156,7 +180,7 @@
         </div>
 
         <!-- LISTE CHERCHEURS -->
-        <div class="card team-list-card">
+        <div class="card team-list-card available">
             <div class="researcher-list-container">
                 <h4>Chercheurs Disponibles</h4>
                 <input type="text" id="search-chercheur" placeholder="Rechercher un chercheur...">
@@ -184,7 +208,7 @@
 
         <!-- CARTE -->
         <div class="map-wrapper">
-            <div id="map" class="card" style="height: 300px;"></div>
+            <div id="map" class="card" style="height: 300px; flex-grow: 1;"></div>
             <div class="card" id="plateformes-list-card">
                 <h4>Plateformes Disponibles</h4>
                 <ul id="plateformes-list">
@@ -194,7 +218,29 @@
                 </ul>
             </div>
         </div>
+
+        <!-- ACTIONS -->
+        <div class="card actions-card">
+            <h4>Actions</h4>
+            <p>Une fois la période, la plateforme et les chercheurs sélectionnés, vous pouvez créer la campagne.</p>
+            <button id="btn-creer-campagne" class="btn-primary" data-id-campagne="{{ campagne_selectionnee.id_campagne }}">
+                <i class="fas fa-plus-circle"></i> Créer la Campagne
+            </button>
+        </div>
     </div>
+
+    <!-- MODALE DE CONFIRMATION -->
+    <div id="custom-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="custom-confirm-title">Confirmation requise</h4>
+            <p id="custom-confirm-msg">Êtes-vous sûr ?</p>
+            <div class="modal-actions">
+                <button id="custom-confirm-ok" class="btn btn-accept">Confirmer</button>
+                <button id="custom-confirm-cancel" class="btn btn-reject">Annuler</button>
+            </div>
+        </div>
+    </div>
+
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
