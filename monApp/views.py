@@ -453,7 +453,10 @@ def gestion_habilitations():
 
 @app.route('/campagne-a-validee/')
 def campagne_validee():
-    from collections import defaultdict
+    mois_trad = {
+    1: "Janvier", 2: "Février", 3: "Mars", 4: "Avril", 5: "Mai", 6: "Juin",
+    7: "Juillet", 8: "Août", 9: "Septembre", 10: "Octobre", 11: "Novembre", 12: "Décembre"
+}
 
     campagnes = Campagne.query.filter_by(statut="En attente").all()
 
@@ -462,7 +465,13 @@ def campagne_validee():
 
     for campagne in campagnes:
         if campagne.date_debut:
-            mois_annee = campagne.date_debut.strftime("%B %Y")
+            mois_int = campagne.date_debut.month
+            annee = campagne.date_debut.year
+
+            # Trad
+            mois_en_francais = mois_trad.get(mois_int, "Mois Inconnu")
+            mois_annee = f"{mois_en_francais} {annee}"  
+
             campagnes_par_mois[mois_annee].append(campagne)
 
             mois = campagne.date_debut.month
