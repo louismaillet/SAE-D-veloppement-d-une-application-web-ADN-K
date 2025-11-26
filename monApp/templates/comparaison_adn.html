@@ -14,7 +14,6 @@
   </header>
 
   <div class="comparaison-content">
-    <!-- Sélection des échantillons -->
     <section class="selection-section">
       <h2>📋 Sélectionner les Échantillons</h2>
       <form method="POST" action="{{ url_for('comparaison_adn') }}" class="selection-form">
@@ -60,13 +59,11 @@
       {% endwith %}
     </section>
 
-    <!-- Résultats de la comparaison -->
     {% if resultat %}
     <section class="resultat-section">
       <h2>📊 Résultats de la Comparaison</h2>
       
       <div class="resultat-grid">
-        <!-- Échantillon 1 -->
         <div class="echantillon-card">
           <h3>{{ echantillon1.nom }}</h3>
           <div class="echantillon-info">
@@ -81,7 +78,6 @@
           </div>
         </div>
 
-        <!-- Échantillon 2 -->
         <div class="echantillon-card">
           <h3>{{ echantillon2.nom }}</h3>
           <div class="echantillon-info">
@@ -97,7 +93,6 @@
         </div>
       </div>
 
-      <!-- Métriques de distance -->
       <div class="metrics-card">
         <h3>📏 Métriques de Distance</h3>
         <p class="methode-info"><em>Méthode de calcul: {{ resultat.methode }}</em></p>
@@ -121,7 +116,6 @@
           </div>
         </div>
 
-        <!-- Barre de similarité visuelle -->
         <div class="similarity-bar-container">
           <div class="similarity-bar">
             <div class="similarity-fill" style="width: {{ resultat.similarite }}%"></div>

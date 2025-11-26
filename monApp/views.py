@@ -258,7 +258,6 @@ def budget_mensuel():
         annee = request.form.get('annee')
         montant_budget = request.form.get('montant_budget')
         
-        # Calculer le budget déjà utilisé ce mois (en excluant les campagnes "En attente")
         budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
             extract('month', Campagne.date_debut) == int(mois),
             extract('year', Campagne.date_debut) == int(annee),
@@ -269,7 +268,6 @@ def budget_mensuel():
         budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
         
         if budget_existant:
-            # Vérifier que le nouveau montant n'est pas inférieur au budget utilisé
             if float(montant_budget) < budget_utilise:
                 flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
                 return redirect(url_for('budget_mensuel'))
@@ -277,7 +275,6 @@ def budget_mensuel():
             budget_existant.montant_budget = float(montant_budget)
             flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
         else:
-            # Pour une création, vérifier aussi que le montant est suffisant
             if float(montant_budget) < budget_utilise:
                 flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
                 return redirect(url_for('budget_mensuel'))
@@ -369,21 +366,17 @@ def televersement():
     if form.validate_on_submit():
         fichier = form.fichier_adn.data
         filename = secure_filename(fichier.filename)
-        
-        # Vérifier l'extension .adn
+    
         if not filename.endswith('.adn'):
             flash("Le fichier doit avoir l'extension .adn", "error")
             return redirect(url_for('televersement'))
         
-        # Créer le dossier uploads s'il n'existe pas
         upload_folder = os.path.join(app.root_path, 'static', 'uploads')
         os.makedirs(upload_folder, exist_ok=True)
-        
-        # Sauvegarder le fichier
+
         filepath = os.path.join(upload_folder, filename)
         fichier.save(filepath)
         
-        # Créer l'échantillon en base de données
         nouvel_echantillon = Echantillon(
             nom=form.nom.data,
             nom_fichier_sequence=filename,
@@ -391,8 +384,6 @@ def televersement():
         )
         db.session.add(nouvel_echantillon)
         db.session.commit()
-        
-        # Créer la relation OBTENIR avec le chercheur actuel
         obtenir = Obtenir(
             idE=nouvel_echantillon.idE,
             idChercheur=current_user.idChercheur
@@ -447,7 +438,6 @@ def changer_statut_campagne(id_campagne):
 @app.route('/comparaison_adn/', methods=['GET', 'POST'])
 @login_required
 def comparaison_adn():
-    # Récupérer tous les échantillons disponibles
     echantillons = Echantillon.query.all()
     
     resultat = None
@@ -470,12 +460,10 @@ def comparaison_adn():
         echantillon2 = Echantillon.query.get_or_404(int(id_ech2))
         
         try:
-            # Charger les séquences ADN depuis les fichiers
             upload_folder = os.path.join(app.root_path, 'static', 'uploads')
             fichier1 = os.path.join(upload_folder, echantillon1.nom_fichier_sequence)
             fichier2 = os.path.join(upload_folder, echantillon2.nom_fichier_sequence)
             
-            # Vérifier que les fichiers existent
             if not os.path.exists(fichier1):
                 flash(f"Fichier ADN introuvable pour l'échantillon {echantillon1.nom}", "danger")
                 return redirect(url_for('comparaison_adn'))
@@ -484,42 +472,29 @@ def comparaison_adn():
                 flash(f"Fichier ADN introuvable pour l'échantillon {echantillon2.nom}", "danger")
                 return redirect(url_for('comparaison_adn'))
             
-            # Charger les séquences
             sequence1 = fichier_to_lst(fichier1)
             sequence2 = fichier_to_lst(fichier2)
-            
-            # LIMITE : Pour des séquences très longues (> 10000), on utilise un échantillon
-            # car Levenshtein est O(n*m) et trop lent pour des millions de nucléotides
             MAX_LENGTH = 10000
             taille_complete1 = len(sequence1)
             taille_complete2 = len(sequence2)
             
             if len(sequence1) > MAX_LENGTH or len(sequence2) > MAX_LENGTH:
-                # Utiliser la distance naïve (plus rapide, O(n)) sur les séquences complètes
                 adn1 = Adn(len(sequence1))
                 adn1.sequence = sequence1
-                
                 adn2 = Adn(len(sequence2))
                 adn2.sequence = sequence2
-                
                 distance_lev = Adn.distance_naif(adn1, adn2)
                 methode_calcul = "naïve (alignement direct)"
             else:
-                # Utiliser Levenshtein complet pour les petites séquences
                 adn1 = Adn(len(sequence1))
                 adn1.sequence = sequence1
-                
                 adn2 = Adn(len(sequence2))
                 adn2.sequence = sequence2
-                
                 distance_lev = Adn.distance_levenshtein(adn1, adn2)
                 methode_calcul = "Levenshtein (édition)"
             
-            # Calculer la similarité (en pourcentage)
             max_len = max(taille_complete1, taille_complete2)
             similarite = ((max_len - distance_lev) / max_len * 100) if max_len > 0 else 0
-            
-            # Préparer les résultats
             resultat = {
                 'distance_levenshtein': distance_lev,
                 'similarite': similarite,

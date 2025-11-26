@@ -26,7 +26,6 @@
     {% endwith %}
 
     <div class="main-grid">
-      <!-- Formulaire de téléversement -->
       <section class="upload-card">
         <h2>Nouveau téléversement</h2>
         <form method="POST" enctype="multipart/form-data" class="upload-form">
@@ -67,7 +66,6 @@
         </form>
       </section>
 
-      <!-- Section d'aide -->
       <section class="upload-card">
         <h2>📋 Guide d'utilisation</h2>
         <div class="help-content">
@@ -91,7 +89,6 @@
 </div>
 
 <script>
-  // Afficher le nom du fichier sélectionné
   document.getElementById('fichier_adn').addEventListener('change', function(e) {
     const fileName = e.target.files[0]?.name || 'Aucun fichier sélectionné';
     document.getElementById('fileName').textContent = fileName;
