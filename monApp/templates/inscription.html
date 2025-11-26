@@ -1,35 +1,73 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <title>Inscription</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <style>
-    /* style minimal */
-    body{font-family:Arial, sans-serif;margin:2rem}
-    form{max-width:420px;margin:auto}
-    label{display:block;margin-top:0.75rem}
-    input{width:100%;padding:0.5rem;margin-top:0.25rem;box-sizing:border-box}
-    button{margin-top:1rem;padding:0.6rem 1rem}
-  </style>
-</head>
-<body>
-  <h1>Inscription</h1>
-  <form method="post" action="{{ url_for('inscription') }}">
-    <!-- Si vous utilisez Flask-WTF, insérez ici {{ form.hidden_tag() }} -->
-    <label for="nom">Nom</label>
-    <input id="nom" name="nom" type="text" required maxlength="100" autocomplete="family-name">
+{% extends "base_technique.html" %}
 
-    <label for="prenom">Prénom</label>
-    <input id="prenom" name="prenom" type="text" required maxlength="100" autocomplete="given-name">
-
-    <label for="mdp">Mot de passe</label>
-    <input id="mdp" name="mdp" type="password" required minlength="6" autocomplete="new-password">
-
-    <label for="mdp_confirm">Confirmer le mot de passe</label>
-    <input id="mdp_confirm" name="mdp_confirm" type="password" required minlength="6" autocomplete="new-password">
-
-    <button type="submit">S'inscrire</button>
-  </form>
-</body>
-</html>
+{% block title %}<title>Créer un compte Chercheur</title>{% endblock %}
+ 
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> <!-- Style de base pour login-container -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='inscription.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+ 
+{% block main %}
+<div class="login-container">
+    <div class="form-section">
+        <h2>Créer un compte Chercheur</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" role="alert">
+                        {% if category == 'success' %}<i class="fas fa-check-circle"></i>{% endif %}
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+ 
+        <form method="POST" action="{{ url_for('inscription') }}">
+            <div class="login-form-group">
+                <label for="nom">Nom</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="nom" name="nom" class="login-form-input" placeholder="Nom de famille" required>
+                </div>
+            </div>
+            <div class="login-form-group">
+                <label for="prenom">Prénom</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="prenom" name="prenom" class="login-form-input" placeholder="Prénom" required>
+                </div>
+            </div>
+            <div class="login-form-group">
+                <label for="identifiant">Identifiant</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-at"></i>
+                    <input type="text" id="identifiant" name="identifiant" class="login-form-input" placeholder="Identifiant de connexion" required>
+                </div>
+            </div>
+            <div class="login-form-group">
+                <label for="mdp">Mot de passe</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="mdp" name="mdp" class="login-form-input" placeholder="Mot de passe sécurisé" required>
+                </div>
+            </div>
+            <div class="login-form-group">
+                <label for="confirmation_mdp">Confirmer le mot de passe</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmation_mdp" name="confirmation_mdp" class="login-form-input" placeholder="Confirmez le mot de passe" required>
+                </div>
+            </div>
+            <div class="login-form-group">
+                <label for="tarif_horaire">Tarif Horaire (€)</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-euro-sign"></i>
+                    <input type="number" id="tarif_horaire" name="tarif_horaire" class="login-form-input" step="0.01" placeholder="Ex: 50.00" required>
+                </div>
+            </div>
+            <button type="submit" class="login-form-button">Créer le compte</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

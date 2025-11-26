@@ -390,12 +390,14 @@ CHERCHEUR:
   - id_chercheur: 51
     nom: 'Akhemkham'
     prenom: 'Mehdi'
+    tarif_horaire: 490.00
     identifiant: 'admin'
     mdp: 'admin'
     role: 'admin'
   - id_chercheur: 52
     nom: 'Maillet'
     prenom: 'Louis'
+    tarif_horaire: 490.00
     identifiant: 'louis'
     mdp: 'louis'
     role: 'technique'
@@ -744,324 +746,354 @@ BUDGET_MENSUEL:
   - id_budget: 1
     mois: 1
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 2
     mois: 2
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 3
     mois: 3
     annee: 2025
-    montant: 160000.00
+    montant: 250000.00
   - id_budget: 4
     mois: 4
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
   - id_budget: 5
     mois: 5
     annee: 2025
-    montant: 170000.00
+    montant: 250000.00
   - id_budget: 6
     mois: 6
     annee: 2025
-    montant: 145000.00
+    montant: 250000.00
   - id_budget: 7
     mois: 7
     annee: 2025
-    montant: 135000.00
+    montant: 250000.00
   - id_budget: 8
     mois: 8
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 9
     mois: 9
     annee: 2025
-    montant: 165000.00
+    montant: 250000.00
   - id_budget: 10
     mois: 10
     annee: 2025
-    montant: 175000.00
+    montant: 250000.00
   - id_budget: 11
     mois: 11
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 12
     mois: 12
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
 
 # Insertion des données dans la table CAMPAGNE (30 insertions)
 CAMPAGNE:
   - id_campagne: 1
+    nom: 'Exploration Urbaine'
     date_debut: '2025-01-15'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 2
+    nom: 'Analyse Climatique'
     date_debut: '2025-01-25'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
-    id_chercheur_responsable: 10
+    idChercheurPatron: 10
   - id_campagne: 3
+    nom: 'Suivi Côtier'
     date_debut: '2025-02-05'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
-    id_chercheur_responsable: 12
+    idChercheurPatron: 12
   - id_campagne: 4
+    nom: 'Écosystème Fluvial'
     date_debut: '2025-02-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
-    id_chercheur_responsable: 14
+    idChercheurPatron: 14
   - id_campagne: 5
+    nom: 'Étude de la Faune'
     date_debut: '2025-03-01'
-    duree_jours: 20
+    duree_jour: 20
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 6
+    nom: 'Observation Astronomique'
     date_debut: '2025-03-15'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Chambord'
-    latitude: 47.615
+    latitude: 47.6150
     longitude: 1.5172
-    id_chercheur_responsable: 18
+    idChercheurPatron: 18
   - id_campagne: 7
+    nom: 'Inventaire Forestier'
     date_debut: '2025-04-01'
-    duree_jours: 18
+    duree_jour: 18
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
-    id_chercheur_responsable: 20
+    idChercheurPatron: 20
   - id_campagne: 8
+    nom: 'Étude des Sols'
     date_debut: '2025-04-10'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
-    id_chercheur_responsable: 24
+    idChercheurPatron: 24
   - id_campagne: 9
+    nom: 'Suivi Migratoire'
     date_debut: '2025-05-05'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 10
+    nom: 'Étude Hydrologique'
     date_debut: '2025-05-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
-    id_chercheur_responsable: 10
+    idChercheurPatron: 10
   - id_campagne: 11
+    nom: 'Observation des Oiseaux'
     date_debut: '2025-06-01'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
-    id_chercheur_responsable: 28
+    idChercheurPatron: 28
   - id_campagne: 12
+    nom: 'Analyse Géologique'
     date_debut: '2025-06-15'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
-    id_chercheur_responsable: 30
+    idChercheurPatron: 30
   - id_campagne: 13
+    nom: 'Suivi des Marées'
     date_debut: '2025-07-01'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
-    id_chercheur_responsable: 12
+    idChercheurPatron: 12
   - id_campagne: 14
+    nom: 'Étude de la Biodiversité'
     date_debut: '2025-07-10'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
-    id_chercheur_responsable: 14
+    idChercheurPatron: 14
   - id_campagne: 15
+    nom: 'Recherche Marine'
     date_debut: '2025-08-05'
-    duree_jours: 17
+    duree_jour: 17
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 16
+    nom: 'Cartographie des Montagnes'
     date_debut: '2025-08-20'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Chambord'
-    latitude: 47.615
+    latitude: 47.6150
     longitude: 1.5172
-    id_chercheur_responsable: 18
+    idChercheurPatron: 18
   - id_campagne: 17
+    nom: 'Analyse Urbaine'
     date_debut: '2025-09-01'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
-    id_chercheur_responsable: 20
+    idChercheurPatron: 20
   - id_campagne: 18
+    nom: 'Étude des Rivières'
     date_debut: '2025-09-15'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
-    id_chercheur_responsable: 24
+    idChercheurPatron: 24
   - id_campagne: 19
+    nom: 'Observation Faunique'
     date_debut: '2025-10-01'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 20
+    nom: 'Analyse du Climat'
     date_debut: '2025-10-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'En attente'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
-    id_chercheur_responsable: 10
+    idChercheurPatron: 10
   - id_campagne: 21
+    nom: 'Suivi Écologique'
     date_debut: '2025-11-01'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
+    statut: 'En attente'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
-    id_chercheur_responsable: 28
+    idChercheurPatron: 28
   - id_campagne: 22
+    nom: 'Étude Botanique'
     date_debut: '2025-11-15'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'En attente'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
-    id_chercheur_responsable: 30
+    idChercheurPatron: 30
   - id_campagne: 23
+    nom: 'Cartographie Urbaine'
     date_debut: '2025-12-01'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'En attente'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
-    id_chercheur_responsable: 12
+    idChercheurPatron: 12
   - id_campagne: 24
+    nom: 'Suivi Forestier'
     date_debut: '2025-12-10'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Aubigny-sur-Nère'
     latitude: 47.4908
     longitude: 2.4414
-    id_chercheur_responsable: 14
+    idChercheurPatron: 14
   - id_campagne: 25
+    nom: 'Étude Limousine'
     date_debut: '2025-01-25'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'La Ferté-Saint-Aubin'
     latitude: 47.7194
     longitude: 1.9414
-    id_chercheur_responsable: 18
+    idChercheurPatron: 18
   - id_campagne: 26
+    nom: 'Recherche Tourangelle'
     date_debut: '2025-02-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
+    statut: 'En attente'
     lieu: 'Chambord'
-    latitude: 47.615
+    latitude: 47.6150
     longitude: 1.5172
-    id_chercheur_responsable: 20
+    idChercheurPatron: 20
   - id_campagne: 27
+    nom: 'Observation Amiénoise'
     date_debut: '2025-03-20'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Cheverny'
     latitude: 47.5003
     longitude: 1.4581
-    id_chercheur_responsable: 24
+    idChercheurPatron: 24
   - id_campagne: 28
+    nom: 'Étude Messine'
     date_debut: '2025-04-25'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
+    statut: 'Validee'
     lieu: 'Bracieux'
     latitude: 47.5508
     longitude: 1.5386
-    id_chercheur_responsable: 6
+    idChercheurPatron: 6
   - id_campagne: 29
+    nom: 'Analyse Jurassienne'
     date_debut: '2025-05-25'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
+    statut: 'Validee'
     lieu: 'Neung-sur-Beuvron'
     latitude: 47.5314
     longitude: 1.7892
-    id_chercheur_responsable: 10
+    idChercheurPatron: 10
   - id_campagne: 30
-    date_debut: '2025-06-25'
-    duree_jours: 10
+    nom: 'Observation Catalane'
+    date_debut: '2026-06-25'
+    duree_jour: 10
     budget: 0.0
-    statut: 'Planifiée'
+    statut: 'Validee'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
-    id_chercheur_responsable: 28
+    idChercheurPatron: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)
 APPARTENIR:
@@ -1413,93 +1445,123 @@ UTILISER:
 ECHANTILLON:
   - id_echantillon: 1
     nom_fichier: 'seq_001.fasta'
+    nom: 'Echantillon 001'
     id_campagne: 1
   - id_echantillon: 2
     nom_fichier: 'seq_002.fasta'
+    nom: 'Echantillon 002'
     id_campagne: 2
   - id_echantillon: 3
     nom_fichier: 'seq_003.fasta'
+    nom: 'Echantillon 003'
     id_campagne: 3
   - id_echantillon: 4
     nom_fichier: 'seq_004.fasta'
+    nom: 'Echantillon 004'
     id_campagne: 4
   - id_echantillon: 5
     nom_fichier: 'seq_005.fasta'
+    nom: 'Echantillon 005'
     id_campagne: 5
   - id_echantillon: 6
     nom_fichier: 'seq_006.fasta'
+    nom: 'Echantillon 006'
     id_campagne: 6
   - id_echantillon: 7
     nom_fichier: 'seq_007.fasta'
+    nom: 'Echantillon 007'
     id_campagne: 7
   - id_echantillon: 8
     nom_fichier: 'seq_008.fasta'
+    nom: 'Echantillon 008'
     id_campagne: 8
   - id_echantillon: 9
     nom_fichier: 'seq_009.fasta'
+    nom: 'Echantillon 009'
     id_campagne: 9
   - id_echantillon: 10
     nom_fichier: 'seq_010.fasta'
+    nom: 'Echantillon 010'
     id_campagne: 10
   - id_echantillon: 11
     nom_fichier: 'seq_011.fasta'
+    nom: 'Echantillon 011'
     id_campagne: 11
   - id_echantillon: 12
     nom_fichier: 'seq_012.fasta'
+    nom: 'Echantillon 012'
     id_campagne: 12
   - id_echantillon: 13
     nom_fichier: 'seq_013.fasta'
+    nom: 'Echantillon 013'
     id_campagne: 13
   - id_echantillon: 14
     nom_fichier: 'seq_014.fasta'
+    nom: 'Echantillon 014'
     id_campagne: 14
   - id_echantillon: 15
     nom_fichier: 'seq_015.fasta'
+    nom: 'Echantillon 015'
     id_campagne: 15
   - id_echantillon: 16
     nom_fichier: 'seq_016.fasta'
+    nom: 'Echantillon 016'
     id_campagne: 16
   - id_echantillon: 17
     nom_fichier: 'seq_017.fasta'
+    nom: 'Echantillon 017'
     id_campagne: 17
   - id_echantillon: 18
     nom_fichier: 'seq_018.fasta'
+    nom: 'Echantillon 018'
     id_campagne: 18
   - id_echantillon: 19
     nom_fichier: 'seq_019.fasta'
+    nom: 'Echantillon 019'
     id_campagne: 19
   - id_echantillon: 20
     nom_fichier: 'seq_020.fasta'
+    nom: 'Echantillon 020'
     id_campagne: 20
   - id_echantillon: 21
     nom_fichier: 'seq_021.fasta'
+    nom: 'Echantillon 021'
     id_campagne: 21
   - id_echantillon: 22
     nom_fichier: 'seq_022.fasta'
+    nom: 'Echantillon 022'
     id_campagne: 22
   - id_echantillon: 23
     nom_fichier: 'seq_023.fasta'
+    nom: 'Echantillon 023'
     id_campagne: 23
   - id_echantillon: 24
     nom_fichier: 'seq_024.fasta'
+    nom: 'Echantillon 024'
     id_campagne: 24
   - id_echantillon: 25
     nom_fichier: 'seq_025.fasta'
+    nom: 'Echantillon 025'
     id_campagne: 25
   - id_echantillon: 26
     nom_fichier: 'seq_026.fasta'
+    nom: 'Echantillon 026'
     id_campagne: 26
   - id_echantillon: 27
     nom_fichier: 'seq_027.fasta'
+    nom: 'Echantillon 027'
     id_campagne: 27
   - id_echantillon: 28
     nom_fichier: 'seq_028.fasta'
+    nom: 'Echantillon 028'
     id_campagne: 28
   - id_echantillon: 29
     nom_fichier: 'seq_029.fasta'
+    nom: 'Echantillon 029'
     id_campagne: 29
   - id_echantillon: 30
     nom_fichier: 'seq_030.fasta'
+    nom: 'Echantillon 030'
     id_campagne: 30
 
 # Insertion des données dans la table OBTENIR (50 insertions)

@@ -12,7 +12,7 @@
 
         <section class="action-cards">
             <article class="card">
-                <a class="card-link" href="#">
+                <a class="card-link" href="{{ url_for('campagnes') }}">
                     <h3>PLANIFIER MAINTENANCE 🛠️</h3>
                     <p>Lance le formulaire pour prévoir une opération de maintenance sur une plate-forme.</p>
                     <small class="small-muted">Objectif : Gérer l'intervalle de maintenance.</small>
@@ -30,51 +30,23 @@
             </article>
 
             <article class="card">
-                <a class="card-link" href="#">
+                <a class="card-link" href="{{ url_for('gestion_habilitations') }}">
                     <h3>GÉRER HABILITATIONS 👥</h3>
                     <p>Visualiser et mettre à jour les habilitations de sécurité du personnel.</p>
                     <small class="small-muted">Objectif : S'assurer du respect des règles d'utilisation.</small>
                     <div><span class="btn">Gérer</span></div>
                 </a>
             </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('inscription') }}">
+                    <h3>CRÉER COMPTE CHERCHEUR 🧑‍🔬</h3>
+                    <p>Crée un nouveau compte pour un chercheur.</p>
+                    <small class="small-muted">Objectif : Permettre aux nouveaux chercheurs d'accéder à la plateforme.</small>
+                    <div><span class="btn">Créer</span></div>
+                </a>
+            </article>
         </section>
-
-        <section class="panels">
-            <div class="left-column">
-                <div class="panel">
-                    <h4>Opérations de maintenance à venir</h4>
-                    <ul>
-                        <li>Plate-forme P-02 — Maintenance planifiée le 25/11/2025</li>
-                        <li>Plate-forme P-05 — Inspection recommandée</li>
-                    </ul>
-                </div>
-
-                <div class="panel">
-                    <h4>Demandes de changement</h4>
-                    <ul>
-                        <li>Ajout de matériel: Séquenceur X — coût estimé 4 200€</li>
-                        <li>Nouvelle habilitation requise pour Martin J.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="right-column">
-                <div class="panel">
-                    <h4>Actions rapides</h4>
-                    <ul>
-                        <li><a href="#">Créer maintenance</a></li>
-                        <li><a href="#">Ajouter matériel</a></li>
-                        <li><a href="#">Gérer habilitations</a></li>
-                    </ul>
-                </div>
-
-                <div class="panel">
-                    <h4>Statut technique</h4>
-                    <p class="small-muted">Système OK — 1 maintenance critique signalée.</p>
-                </div>
-            </div>
-        </section>
-
     </div>
 </div>
 

@@ -62,6 +62,17 @@ def loaddb(filename):
         except Exception:
             return None
         
+    # BUDGET_MENSUEL
+    for entry in data.get('BUDGET_MENSUEL', []) or []:
+        obj = BudgetMensuel(
+            id_budget=entry.get('id_budget'),
+            mois=entry.get('mois'),
+            annee=entry.get('annee'),
+            montant_budget=entry.get('montant', entry.get('montant_budget'))
+        )
+        db.session.merge(obj)
+    db.session.commit()
+        
     # HABILITATION
     for entry in data.get('HABILITATION', []) or []:
         obj = Habilitation(
@@ -77,7 +88,7 @@ def loaddb(filename):
         mdp = entry.get('mdp')
         m = sha256()
         m.update(mdp.encode())
-        hashed = m.hexdigest()
+        hashed = m.hexdigest() if mdp else None
         obj = Chercheur(
             idChercheur=entry.get('id_chercheur'),
             nom=entry.get('nom'),
@@ -96,7 +107,7 @@ def loaddb(filename):
             idPlate=entry.get('id_plateforme'),
             nom=entry.get('nom'),
             nbPers=entry.get('nbPers', entry.get('stock')),
-            cout_par_jour=entry.get('cout_par_jour'),
+            cout_par_jour=entry.get('cout_journalier'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance')
         )
         db.session.merge(obj)
@@ -123,13 +134,14 @@ def loaddb(filename):
     # CAMPAGNE
     for entry in data.get('CAMPAGNE', []) or []:
         obj = Campagne(
+            nom = entry.get('nom'),
             id_campagne=entry.get('id_campagne'),
             date_debut=parse_date(entry.get('date_debut')),
             duree_jour=entry.get('duree_jours', entry.get('duree_jour')),
             budget=entry.get('budget'),
-            status_=entry.get('status', entry.get('status_')),
+            statut=entry.get('statut'),
             lieu=entry.get('lieu'),
-            idChercheurPatron=entry.get('idChercheurPatron', entry.get('id_chercheur_responsable')),
+            idChercheurPatron=entry.get('idChercheurPatron'),
             latitude=entry.get('latitude'), # Ajout de la latitude
             longitude=entry.get('longitude') # Ajout de la longitude
         )
@@ -158,7 +170,8 @@ def loaddb(filename):
     for entry in data.get('ECHANTILLON', []) or []:
         obj = Echantillon(
             idE=entry.get('id_echantillon'),
-            fichier_sequence=entry.get('fichier_sequence'),
+            nom=entry.get('nom'),
+            nom_fichier_sequence=entry.get('fichier_sequence'),
             id_campagne=entry.get('id_campagne')
         )
         db.session.merge(obj)
@@ -198,7 +211,7 @@ def loaddb(filename):
             idMat=entry.get('id_materiel'),
             nomMat=entry.get('nom'),
             prix=entry.get('prix'),
-            durabilite=entry.get('durabilite')
+            durabilite=entry.get('durabilite_jours')
         )
         db.session.merge(obj)
     db.session.commit()
@@ -208,17 +221,6 @@ def loaddb(filename):
         obj = Utiliser(
             idMat=entry.get('id_materiel'),
             id_campagne=entry.get('id_campagne')
-        )
-        db.session.merge(obj)
-    db.session.commit()
-
-    # BUDGET_MENSUEL
-    for entry in data.get('BUDGET_MENSUEL', []) or []:
-        obj = BudgetMensuel(
-            id_budget=entry.get('id_budget'),
-            mois=entry.get('mois'),
-            annee=entry.get('annee'),
-            montant_budget=entry.get('montant', entry.get('montant_budget'))
         )
         db.session.merge(obj)
     db.session.commit()
