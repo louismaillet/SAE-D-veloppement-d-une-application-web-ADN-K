@@ -3,23 +3,29 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='campagne_a_validee.css') }}">
 {% endblock %}
 
-
 {% block main %}
     <div class="header">
-        <h1>Campagnes Planifiées</h1>
+        <h1>Campagnes en attente</h1>
     </div>
     <div class="container">
     {% for mois, campagnes in campagnes_par_mois.items() %}
-    <section class="mois-section">
+    <section class="statut-section">
         <h2>{{ mois }}</h2>
         <ul>
             {% for campagne in campagnes %}
             <li>
-                {{ campagne.nom }} — Responsable: {{ campagne.chercheur_patron.nom if campagne.chercheur_patron else 'N/A' }} — Début le {{ campagne.date_debut }}
-                <form action="{{ url_for('changer_statut_campagne', id_campagne=campagne.id_campagne) }}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-primary">Passer en cours</button>
-                    
-                </form>
+                <p>{{ campagne.nom }} — Responsable: {{ campagne.chercheur_patron.nom if campagne.chercheur_patron else 'N/A' }} — Début le {{ campagne.date_debut }} — Budget : {{ campagne.budget }} €</p>
+                {% if mois in budgets_mensuels and budgets_mensuels[mois] > 0 and (budget_utilise_par_mois[mois] + campagne.budget|float) >= budgets_mensuels[mois] %}
+                    <span class="warning-text">⚠️ Attention : Le budget mensuel est maintenant au maximum ({{ budgets_mensuels[mois] }} €) et il y a déjà {{ budget_utilise_par_mois[mois] }} € utilisé.</span>
+                    <form action="{{ url_for('changer_statut_campagne', id_campagne=campagne.id_campagne) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-primary" disabled>Pas assez de budget</button>
+                    </form>
+                {% else %}
+                    <span class="info-text">✅ Budget utilisé ce mois : {{ budget_utilise_par_mois[mois] }} € sur {{ budgets_mensuels[mois] }} €.</span>
+                    <form action="{{ url_for('changer_statut_campagne', id_campagne=campagne.id_campagne) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-primary">Validée</button>
+                    </form>
+                {% endif %}
             </li>
             {% endfor %}
         </ul>
