@@ -105,46 +105,38 @@ def campagne(id_campagne=2):
         )
 
 @app.route('/campagne/creer', methods=['POST'])
+@login_required
 def creer_campagne():
     from datetime import datetime
-    # 1. Récupérer les données du formulaire
-    lieu = request.form.get('lieu')
-    date_debut = request.form.get('date_debut')
-    duree_jour = request.form.get('duree_jours') # Le formulaire envoie duree_jours
-    id_responsable = request.form.get('responsable')
-    ids_chercheurs_mobilises_str = request.form.get('chercheurs_mobilises_ids', '')
-    id_plateforme_selectionnee = request.form.get('plateforme_selectionnee_id')
+    data = request.get_json()
+    campagne_id = data.get('campagne_id')
+    start_date_str = data.get('start_date')
+    end_date_str = data.get('end_date')
+    plateforme_id = data.get('plateforme_id')
 
-    # 2. Créer la nouvelle campagne
-    nouvelle_campagne = Campagne(
-        lieu=lieu,
-        date_debut=datetime.strptime(date_debut, '%Y-%m-%d').date() if date_debut else None,
-        duree_jour=int(duree_jour) if duree_jour else 0,
-        idChercheurPatron=int(id_responsable),
-        status_="Planifiée" # Statut par défaut
-    )
-    db.session.add(nouvelle_campagne)
-    # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
-    db.session.commit()
+    if not all([campagne_id, start_date_str, end_date_str, plateforme_id]):
+        return {"success": False, "error": "Données manquantes"}, 400
 
-    # Transformer la chaîne d'IDs en une liste d'entiers
-    ids_chercheurs_mobilises = [int(id) for id in ids_chercheurs_mobilises_str.split(',') if id]
+    try:
+        campagne = Campagne.query.get(campagne_id)
+        if not campagne:
+            return {"success": False, "error": "Campagne non trouvée"}, 404
 
-    # 3. Mobiliser les chercheurs sélectionnés (y compris le responsable)
-    # On utilise un `set` pour s'assurer que le responsable n'est pas ajouté deux fois
-    for chercheur_id in set(ids_chercheurs_mobilises + [int(id_responsable)]):
-        mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
-        db.session.add(mobilisation)
-    
-    # 4. Associer la plateforme sélectionnée
-    if id_plateforme_selectionnee:
-        appartenance = Appartenir(id_campagne=nouvelle_campagne.id_campagne, idPlate=int(id_plateforme_selectionnee))
+        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+
+        campagne.date_debut = start_date
+        campagne.duree_jours = (end_date - start_date).days + 1
+        campagne.statut = 'Planifiée'
+
+        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
 
-
-    db.session.commit()
-    flash(f"La campagne à {lieu} a été créée avec succès !", "success")
-    return redirect(url_for('campagne', id_campagne=nouvelle_campagne.id_campagne))
+        db.session.commit()
+        return {"success": True, "redirect_url": url_for('home_chercheur')}
+    except Exception as e:
+        db.session.rollback()
+        return {"success": False, "error": str(e)}, 500
 
 @app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
 @login_required

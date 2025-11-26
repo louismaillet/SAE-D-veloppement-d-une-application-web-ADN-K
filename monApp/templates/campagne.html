@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
    crossorigin=""/>
+    
 {% endblock %}
 
 {% block main %}
@@ -14,6 +15,7 @@
    integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
    crossorigin=""></script>
     <div class="dashboard-container">
+        <!-- CALENDRIER -->
         <div class="card calendar-card">
             <div class="calendar-header">
                 <h2 id="month-year"></h2>
@@ -33,6 +35,7 @@
             </table>
         </div>
 
+        <!-- INFO SITE -->
         <div class="site-info-wrapper card">
             <div class="site-info-card">
                 <img id="site-image" src="{{ url_for('static', filename='images/grotte-renard-feu.jpg') }}" alt="Site de fouille {{ campagne_selectionnee.lieu }}" class="site-image">
@@ -52,6 +55,20 @@
             </div>
         </div>
         
+        <!-- CHERCHEURS AFFECTÉS -->
+        <div class="card team-list-card">
+            <h4>Chercheurs Affectés</h4>
+            <div id="chercheurs-affectes-list">
+                {% for chercheur in campagne_selectionnee.chercheurs_mobilises %}
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
+                    <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- LISTE CHERCHEURS -->
         <div class="card team-list-card">
             {% for chercheur in chercheurs_disponibles %}
                 <div class="team-member">
@@ -65,21 +82,25 @@
                     >
                     </i>
                     <form class="form-add-researcher" action="{{ url_for('ajouter_chercheurs_campagne', id_campagne=campagne_selectionnee.id_campagne) }}" method="post" style="display: inline;">
-                        <input type="hidden" name="chercheur_id" value="{{ chercheur.idChercheur }}">
+                        <input type="hidden" name="chercheur_id" value="{{ chercheur.id_chercheur }}">
                         <button type="submit" class="btn-secondary" data-chercheur-id="{{ chercheur.idChercheur }}">Ajouter</button>
                     </form>
                 </div>
             {% endfor %}
         </div>
 
-        <div class="bottom-right-container">
+        <!-- CARTE -->
+        <div class="map-wrapper">
             <div id="map" class="card"></div>
-            <div class="card" id="plateformes-selectionnees-card">
-                <h4>Plateforme sélectionnée</h4>
-                <p id="plateforme-selectionnee-nom">Aucune</p>
-                <input type="hidden" name="plateforme_selectionnee_id" id="plateforme_selectionnee_id">
-            </div>
-            <button class="btn-campaign">Créer campagne</button>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="action-wrapper">
+             <div class="card" id="plateformes-selectionnees-card">
+                 <h4>Plateforme sélectionnée</h4>
+                 <p id="plateforme-selectionnee-nom">Aucune</p>
+             </div>
+             <button class="btn-campaign" id="btn-creer-campagne" data-id-campagne="{{ campagne_selectionnee.id_campagne }}">Créer la campagne</button>
         </div>
     </div>
 
@@ -110,26 +131,37 @@
         }).addTo(map);
 
         const plateformes = {{ plateformes_coords|tojson }};
+        const markers = {};
         let selectedPlateforme = null;
 
         plateformes.forEach(plateforme => {
             if (plateforme.latitude && plateforme.longitude) {
                 const marker = L.marker([plateforme.latitude, plateforme.longitude])
                     .addTo(map)
-                    .on('click', () => {
-                        // L'événement click sur le marqueur ouvre la popup
-                    });
-                marker.bindPopup(`
-                    <b>${plateforme.nom}</b><br>
-                    <button class="btn-choose-plateforme" data-id="${plateforme.id}" data-nom="${plateforme.nom}">Choisir</button>
-                `).on('popupopen', () => {
-                    document.querySelector('.btn-choose-plateforme').addEventListener('click', function() {
-                        const id = this.dataset.id;
-                        const nom = this.dataset.nom;
-                        selectedPlateforme = { id, nom };
-                        updateSelectedPlateformeUI();
-                        marker.closePopup();
-                    });
+                    .bindPopup(`<b>${plateforme.nom}</b>`);
+
+                marker.on('click', () => {
+                    if (selectedPlateforme && selectedPlateforme.id === plateforme.id) {
+                        // Déselectionner
+                        selectedPlateforme = null;
+                        marker.setIcon(new L.Icon.Default()); // Icône par défaut
+                    } else {
+                        // Désélectionner l'ancien marqueur s'il y en a un
+                        if (selectedPlateforme && markers[selectedPlateforme.id]) {
+                            markers[selectedPlateforme.id].setIcon(new L.Icon.Default());
+                        }
+                        // Sélectionner le nouveau
+                        selectedPlateforme = { id: plateforme.id, nom: plateforme.nom };
+                        marker.setIcon(new L.Icon.Default({
+                            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                            iconSize: [25, 41],
+                            iconAnchor: [12, 41],
+                            popupAnchor: [1, -34],
+                            shadowSize: [41, 41]
+                        }));
+                    }
+                    updateSelectedPlateformeUI();
                 });
             }
         });
@@ -146,10 +178,8 @@
 
         function updateSelectedPlateformeUI() {
             const nomElement = document.getElementById('plateforme-selectionnee-nom');
-            const idInputElement = document.getElementById('plateforme_selectionnee_id');
             
             nomElement.textContent = selectedPlateforme ? selectedPlateforme.nom : 'Aucune';
-            idInputElement.value = selectedPlateforme ? selectedPlateforme.id : '';
         }
 
         const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
@@ -247,6 +277,7 @@
                 .then(response => {
                     if (response.ok) {
                         // Si l'ajout a réussi, on retire le chercheur de la liste des disponibles
+                        // On pourrait aussi le déplacer vers la liste des chercheurs affectés
                         teamMemberDiv.remove();
                     } else {
                         console.error('Erreur lors de l\'ajout du chercheur.');
@@ -254,6 +285,48 @@
                 })
                 .catch(error => console.error('Erreur réseau:', error));
             });
+        });
+
+        document.getElementById('btn-creer-campagne').addEventListener('click', function() {
+            const campagneId = this.dataset.idCampagne;
+            const plateformeId = selectedPlateforme ? selectedPlateforme.id : null;
+
+            if (!startDate || !endDate) {
+                alert('Veuillez sélectionner une période sur le calendrier.');
+                return;
+            }
+
+            if (!plateformeId) {
+                alert('Veuillez choisir une plateforme sur la carte.');
+                return;
+            }
+
+            const campaignData = {
+                campagne_id: campagneId,
+                start_date: startDate.toISOString(),
+                end_date: endDate.toISOString(),
+                plateforme_id: plateformeId
+            };
+
+            if (confirm("Êtes-vous sûr de vouloir créer cette campagne avec les informations sélectionnées ?")) {
+                fetch("{{ url_for('creer_campagne') }}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(campaignData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Campagne créée avec succès !');
+                        window.location.href = data.redirect_url;
+                    } else {
+                        alert('Erreur lors de la création de la campagne : ' + data.error);
+                    }
+                })
+                .catch(error => console.error('Erreur:', error));
+            }
         });
     });
     </script>
