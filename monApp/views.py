@@ -2,7 +2,7 @@ from .app import app
 from flask import render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
-from .models import Campagne, Chercheur, Mobiliser, BudgetMensuel, Echantillon
+from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -396,6 +396,55 @@ def televersement():
     
     return render_template("televersement.html", form=form)
 
+
+@app.route('/gestion-habilitations/', methods=['GET', 'POST'])
+@technique_required
+def gestion_habilitations():
+    q = request.args.get('q', '').strip()
+    selected_id = request.args.get('id')
+    lst_chercheurs = []
+    if q:
+        lst_chercheurs = Chercheur.query.filter(
+            or_(
+                Chercheur.nom.ilike(f"%{q}%"),
+                Chercheur.prenom.ilike(f"%{q}%"),
+                Chercheur.identifiant.ilike(f"%{q}%")
+            )
+        ).order_by(Chercheur.nom).all()
+    chercheur = None
+    toutes_habilitations = Habilitation.query.order_by(Habilitation.types).all()
+    habilitations_possedees_ids = []
+    if request.method == 'POST':
+        chercheur_id = request.form.get('chercheur_id')
+        if not chercheur_id:
+            flash("Aucun chercheur sélectionné.", 'error')
+            return redirect(url_for('gestion_habilitations'))
+        chercheur = Chercheur.query.get(int(chercheur_id))
+        if not chercheur:
+            flash("Chercheur introuvable.", 'error')
+            return redirect(url_for('gestion_habilitations'))
+        selected_h = request.form.getlist('habilitations')
+        db.session.query(Posseder).filter_by(idChercheur=chercheur.idChercheur).delete()
+        for hid in selected_h:
+            try:
+                h_id = int(hid)
+            except ValueError:
+                continue
+            newp = Posseder(idChercheur=chercheur.idChercheur, idH=h_id)
+            db.session.add(newp)
+        db.session.commit()
+        flash(f"Habilitations mises à jour pour {chercheur.prenom} {chercheur.nom}.", 'success')
+        return redirect(url_for('gestion_habilitations', id=chercheur.idChercheur))
+    if selected_id:
+        chercheur = Chercheur.query.get(int(selected_id))
+        if chercheur:
+            habilitations_possedees_ids = [p.idH for p in chercheur.posseder]
+    return render_template('gestion_habilitations.html',
+                           lst_chercheurs=lst_chercheurs,
+                           chercheur=chercheur,
+                           toutes_habilitations=toutes_habilitations,
+                           habilitations_possedees_ids=habilitations_possedees_ids,
+                           q=q)
 @app.route('/campagne-a-validee/')
 def campagne_validee():
     month_translation = {

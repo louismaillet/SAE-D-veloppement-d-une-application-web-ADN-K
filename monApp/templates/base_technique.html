@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% block title %}{% endblock %}
         <link rel="stylesheet" href="{{ url_for('static', filename='style_base.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='gestion_habilitations.css') }}">
         {% block styles %}{% endblock %}
     </head>
 
@@ -29,7 +30,7 @@
                         <a href="{{ url_for('campagnes') }}">Gérer campagnes</a>
                     </li>
                     <li >
-                        <a href="{{ url_for('adn') }}">Gérer habilitations</a>
+                        <a href="{{ url_for('gestion_habilitations') }}">Gérer habilitations</a>
                     </li>
                     <li>
                         <a href="{{ url_for('logout') }}">Se déconnecter</a>
