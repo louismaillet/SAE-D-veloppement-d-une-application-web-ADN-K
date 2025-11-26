@@ -2,7 +2,7 @@ from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
-from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel
+from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel,Plateforme, Appartenir
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -86,67 +86,108 @@ def campagne(id_campagne=2):
         # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
         tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
 
-        # Préparer les données pour la carte: construire un objet par campagne
-        toutes_les_campagnes = Campagne.query.all()
-        campagnes_coords = []
-        for c in toutes_les_campagnes:
-            # Priorité aux coordonnées stockées en base si présentes
-            if getattr(c, 'latitude', None) is not None and getattr(c, 'longitude', None) is not None:
-                latitude = float(c.latitude)
-                longitude = float(c.longitude)
-            else: # Sinon, on tente de les trouver via le dictionnaire statique
-                coords = lieux_coords.get(c.lieu)
-                latitude = coords[0] if coords else None
-                longitude = coords[1] if coords else None
-            campagnes_coords.append({
-                "id": c.id_campagne,
-                "lieu": c.lieu,
-                "latitude": latitude,
-                "longitude": longitude,
-                "date_debut": c.date_debut.isoformat() if c.date_debut else None,
-                "statut": c.statut,
-                "responsable_nom": c.chercheur_patron.nom if c.chercheur_patron else "",
-                "responsable_prenom": c.chercheur_patron.prenom if c.chercheur_patron else ""
+        # Chercheurs déjà mobilisés pour cette campagne
+        chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
+        chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
+
+        # Préparer les données des plateformes pour la carte
+        toutes_les_plateformes = Plateforme.query.all()
+        plateformes_coords = []
+        for p in toutes_les_plateformes:
+            # Pour la démo, on assigne des coordonnées aléatoires dans la région de la Sologne
+            # Dans une vraie application, ces coordonnées viendraient de la base de données
+            plateformes_coords.append({
+                "id": p.idPlate,
+                "nom": p.nom,
+                "latitude": 47.1 + (p.idPlate % 8) * 0.1 + (hash(p.nom) % 100) / 1000.0,
+                "longitude": 1.2 + (p.idPlate % 15) * 0.1 + (hash(p.nom) % 100) / 1000.0,
             })
+
+        # Récupérer toutes les campagnes existantes pour vérifier les dates de réservation
+        toutes_les_campagnes = Campagne.query.options(db.joinedload(Campagne.appartenir)).all()
+        campagnes_existantes = []
+        for c in toutes_les_campagnes:
+            # On ne prend que les campagnes qui ont une date de début et des plateformes
+            if c.date_debut and c.appartenir:
+                campagnes_existantes.append({
+                    'id_campagne': c.id_campagne,
+                    'date_debut': c.date_debut.isoformat(),
+                    'duree_jours': c.duree_jour,
+                    'plateformes': [{'id_plateforme': a.idPlate} for a in c.appartenir]
+                })
+
 
         return render_template(
                 "campagne.html",
                 campagne_selectionnee=campagne_selectionnee,
                 chercheurs_mobilises=chercheurs_mobilises,
                 tous_les_chercheurs=tous_les_chercheurs,
-                campagnes_coords=campagnes_coords,
-                icones_habilitations=icones_habilitations
+                chercheurs_disponibles=chercheurs_disponibles,
+                plateformes_coords=plateformes_coords,
+                icones_habilitations=icones_habilitations,
+                campagnes_existantes=campagnes_existantes
         )
 
 @app.route('/campagne/creer', methods=['POST'])
+@login_required
 def creer_campagne():
-    # 1. Récupérer les données du formulaire
-    lieu = request.form.get('lieu')
-    date_debut = request.form.get('date_debut')
-    duree_jour = request.form.get('duree_jours') # Le formulaire envoie duree_jours
-    id_responsable = request.form.get('responsable')
-    ids_chercheurs_mobilises = request.form.getlist('chercheurs')
+    from datetime import datetime
+    data = request.get_json()
+    campagne_id = data.get('campagne_id')
+    start_date_str = data.get('start_date')
+    end_date_str = data.get('end_date')
+    plateforme_id = data.get('plateforme_id')
 
-    # 2. Créer la nouvelle campagne
-    nouvelle_campagne = Campagne(
-        lieu=lieu,
-        date_debut=date_debut,
-        duree_jour=int(duree_jour) if duree_jour else 0,
-        idChercheurPatron=int(id_responsable),
-        statut="Planifiée" # Statut par défaut
-    )
-    db.session.add(nouvelle_campagne)
-    # On doit commit ici pour que nouvelle_campagne.id_campagne soit généré
-    db.session.commit()
+    if not all([campagne_id, start_date_str, end_date_str, plateforme_id]):
+        return {"success": False, "error": "Données manquantes"}, 400
 
-    # 3. Mobiliser les chercheurs sélectionnés (y compris le responsable)
-    for chercheur_id in set(ids_chercheurs_mobilises + [id_responsable]):
-        mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
-        db.session.add(mobilisation)
-    
-    db.session.commit()
-    flash(f"La campagne à {lieu} a été créée avec succès !", "success")
-    return redirect(url_for('campagne', id_campagne=nouvelle_campagne.id_campagne))
+    try:
+        campagne = Campagne.query.get(campagne_id)
+        if not campagne:
+            return {"success": False, "error": "Campagne non trouvée"}, 404
+
+        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+
+        campagne.date_debut = start_date
+        campagne.duree_jours = (end_date - start_date).days + 1
+        campagne.statut = 'Planifiée'
+        campagne.idChercheurPatron = current_user.idChercheur
+
+        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
+        db.session.add(appartenance)
+
+        db.session.commit()
+        return {"success": True, "redirect_url": url_for('home_chercheur')}
+    except Exception as e:
+        db.session.rollback()
+        return {"success": False, "error": str(e)}, 500
+
+@app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
+@login_required
+def ajouter_chercheurs_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    # Gère l'ajout depuis une liste (getlist) ou un seul ajout (get)
+    ids_chercheurs_a_ajouter_list = request.form.getlist('chercheurs_a_ajouter')
+    id_chercheur_unique = request.form.get('chercheur_id')
+
+    if not ids_chercheurs_a_ajouter_list and not id_chercheur_unique:
+        flash("Veuillez sélectionner au moins un chercheur à ajouter.", "warning")
+        return redirect(url_for('campagne', id_campagne=id_campagne))
+
+    try:
+        chercheurs_ids = ids_chercheurs_a_ajouter_list + ([id_chercheur_unique] if id_chercheur_unique else [])
+        for chercheur_id in chercheurs_ids:
+            if chercheur_id: # S'assurer que l'ID n'est pas vide
+                mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
+                db.session.add(mobilisation)
+        db.session.commit()
+        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.lieu}.", "success")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
+
+    return redirect(url_for('campagne', id_campagne=id_campagne))
 
 @app.route('/page-fouille/')
 @app.route('/page-fouille/<int:id_campagne>')

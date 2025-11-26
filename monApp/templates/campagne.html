@@ -7,13 +7,15 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
    crossorigin=""/>
+    
 {% endblock %}
 
 {% block main %}
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
-   integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
-   crossorigin=""></script>
+integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+crossorigin=""></script>
     <div class="dashboard-container">
+        <!-- CALENDRIER --> 
         <div class="card calendar-card">
             <div class="calendar-header">
                 <h2 id="month-year"></h2>
@@ -33,51 +35,103 @@
             </table>
         </div>
 
-        <div class="site-info-wrapper card">
-            <div class="site-info-card">
-                <img id="site-image" src="{{ url_for('static', filename='images/grotte-renard-feu.jpg') }}" alt="Site de fouille {{ campagne_selectionnee.lieu }}" class="site-image">
-                <div class="site-details">
-                    <p class="site-title"><strong id="site-title">{{ campagne_selectionnee.lieu }}</strong></p>
-                    <div class="location">
-                        <i class="fas fa-map-marker-alt location-icon"></i>
-                        <p>Statut : <span id="site-status">{{ campagne_selectionnee.status_ }}</span></p>
-                    </div>
-                    <div class="researcher-profile">
-                        {% if campagne_selectionnee.chercheur_patron %}
-                        <img id="researcher-photo" src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Responsable {{ campagne_selectionnee.chercheur_patron.prenom }}" class="researcher-photo">
-                        <p id="researcher-name">Responsable : {{ campagne_selectionnee.chercheur_patron.prenom }} {{ campagne_selectionnee.chercheur_patron.nom }}</p>
-                        {% endif %}
-                    </div>
+        <!-- INFO SITE -->
+        <div class="card control-panel-card">
+            <h4>Panneau de Contrôle</h4>
+            <div class="control-panel-item">
+                <i class="fas fa-user-tie icon"></i>
+                <div>
+                    <strong>Responsable :</strong>
+                    <p>{{ current_user.prenom }} {{ current_user.nom }}</p>
+                </div>
+            </div>
+            <div class="control-panel-item">
+                <i class="fas fa-calendar-alt icon"></i>
+                <div>
+                    <strong>Période sélectionnée :</strong>
+                    <p id="selected-period">Aucune</p>
                 </div>
             </div>
         </div>
         
-        <div class="card team-list-card">
-            {% for chercheur in tous_les_chercheurs %}
+        <!-- CHERCHEURS AFFECTÉS -->
+        <div class="card team-list-card affected">
+            <h4>Chercheurs Affectés</h4>
+            <div id="chercheurs-affectes-list">
+                {% for chercheur in campagne_selectionnee.chercheurs_mobilises|sort(attribute='nom') %}
                 <div class="team-member">
                     <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
                     <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
-                    {% set habilitation = chercheur.posseder[0].habilitation.types if chercheur.posseder and chercheur.posseder[0].habilitation else None %}
-                    {% set icone = icones_habilitations.get(habilitation, 'fa-user') %}
-                    <i 
-                        class="fas {{ icone }} icon-badge" 
-                        title="{{ habilitation if habilitation else 'Aucune habilitation spécifiée' }}"
-                    >
-                    </i>
-                    <button class="btn-secondary">Ajouter</button>
                 </div>
-            {% endfor %}
+                {% endfor %}
+            </div>
         </div>
 
-        <div class="bottom-right-container">
-            <div id="map" class="card"></div>
-            <button class="btn-campaign">Créer campagne</button>
+        <!-- LISTE CHERCHEURS -->
+        <div class="card team-list-card available">
+            <div class="researcher-list-container">
+                <h4>Chercheurs Disponibles</h4>
+                <input type="text" id="search-chercheur" placeholder="Rechercher un chercheur...">
+                <div class="researcher-scroll-list">
+                    {% for chercheur in chercheurs_disponibles %}
+                        <div class="team-member">
+                            <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
+                            <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
+                            {% set habilitation = chercheur.posseder[0].habilitation.types if chercheur.posseder and chercheur.posseder[0].habilitation else None %}
+                            {% set icone = icones_habilitations.get(habilitation, 'fa-user') %}
+                            <i 
+                                class="fas {{ icone }} icon-badge" 
+                                title="{{ habilitation if habilitation else 'Aucune habilitation spécifiée' }}"
+                            >
+                            </i>
+                            <form class="form-add-researcher" action="{{ url_for('ajouter_chercheurs_campagne', id_campagne=campagne_selectionnee.id_campagne) }}" method="post" style="display: inline;">
+                                <input type="hidden" name="chercheur_id" value="{{ chercheur.id_chercheur }}">
+                                <button type="submit" class="btn-secondary" data-chercheur-id="{{ chercheur.idChercheur }}">Ajouter</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- CARTE -->
+        <div class="map-wrapper">
+            <div id="map" class="card" style="height: 300px; flex-grow: 1;"></div>
+            <div class="card" id="plateformes-list-card">
+                <h4>Plateformes Disponibles</h4>
+                <ul id="plateformes-list">
+                    {% for p in plateformes_coords %}
+                        <li data-plateforme-id="{{ p.id }}">{{ p.nom }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <button id="btn-creer-campagne" class="btn-primary" data-id-campagne="{{ campagne_selectionnee.id_campagne }}">
+            <i class="fas fa-plus-circle"></i> Créer la Campagne
+        </button>
+    </div>
+
+    <!-- MODALE DE CONFIRMATION -->
+    <div id="custom-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="custom-confirm-title">Confirmation requise</h4>
+            <p id="custom-confirm-msg">Êtes-vous sûr ?</p>
+            <div class="modal-actions">
+                <button id="custom-confirm-ok" class="btn btn-accept">Confirmer</button>
+                <button id="custom-confirm-cancel" class="btn btn-reject">Annuler</button>
+            </div>
         </div>
     </div>
+
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const monthYearElement = document.getElementById('month-year');
+        const campagnesExistantes = {{ campagnes_existantes|tojson|safe }};
+        let bookedDates = [];
+
         const calendarBody = document.getElementById('calendar-body');
         const prevMonthButton = document.getElementById('prev-month');
         const nextMonthButton = document.getElementById('next-month');
@@ -93,7 +147,8 @@
 
         const map = L.map('map', {
             maxBounds: sologneBounds,
-            maxBoundsViscosity: 1.0
+            maxBoundsViscosity: 1.0,
+            minZoom: 9 // Ajout d'un niveau de zoom minimum
         }).fitBounds(sologneBounds);
 
         L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
@@ -101,32 +156,95 @@
             subdomains: 'abcd'
         }).addTo(map);
 
-        const campagnes = {{ campagnes_coords|tojson }};
+        const plateformes = {{ plateformes_coords|tojson }};
+        const markers = {};
+        let selectedPlateforme = null;
 
-        campagnes.forEach(campagne => {
-            if (campagne.latitude && campagne.longitude) {
-                const marker = L.marker([campagne.latitude, campagne.longitude])
-                    .addTo(map)
-                    .on('click', () => {
-                        updateSiteInfo(campagne);
-                    });
-                marker.bindPopup(`
-                    <b><a href="/campagne/${campagne.id}">${campagne.lieu}</a></b><br>
-                    Statut: ${campagne.statut}<br>
-                    Responsable: ${campagne.responsable_prenom} ${campagne.responsable_nom}
-                `);
+        const defaultMarkerStyle = {
+            radius: 8,
+            fillColor: "#4a80e8",
+            color: "#fff",
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.9
+        };
+
+        const selectedMarkerStyle = {
+            radius: 12,
+            fillColor: "#28a745",
+            color: "#fff",
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 1
+        };
+
+        plateformes.forEach(plateforme => {
+            if (plateforme.latitude && plateforme.longitude) {
+                const marker = L.circleMarker([plateforme.latitude, plateforme.longitude], defaultMarkerStyle)
+                    .bindPopup(`<b>${plateforme.nom}</b>`)
+                    .addTo(map);
+                markers[plateforme.id] = marker;
+
+                marker.on('click', () => {
+                    if (selectedPlateforme && selectedPlateforme.id === plateforme.id) {
+                        // Déselectionner
+                        marker.setStyle(defaultMarkerStyle);
+                        selectedPlateforme = null;
+                    } else {
+                        // Désélectionner l'ancien marqueur s'il y en a un
+                        if (selectedPlateforme && markers[selectedPlateforme.id]) {
+                            markers[selectedPlateforme.id].setStyle(defaultMarkerStyle);
+                        }
+                        // Sélectionner le nouveau
+                        selectedPlateforme = { id: plateforme.id, nom: plateforme.nom };
+                        marker.setStyle(selectedMarkerStyle);
+                    }
+                    updatePlateformeListUI();
+                    updateBookedDatesForSelectedPlateforme();
+                });
             }
         });
 
-        function updateSiteInfo(campagne) {
-            document.getElementById('site-title').textContent = campagne.lieu;
-            document.getElementById('site-status').textContent = campagne.statut;
-            document.getElementById('researcher-name').textContent = `Responsable : ${campagne.responsable_prenom || ''} ${campagne.responsable_nom || ''}`;
-            document.getElementById('site-image').alt = `Site de fouille ${campagne.lieu}`;
-            document.getElementById('researcher-photo').alt = `Responsable ${campagne.responsable_prenom || ''}`;
+        const plateformeListItems = document.querySelectorAll('#plateformes-list li');
+        plateformeListItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const plateformeId = parseInt(this.dataset.plateformeId, 10);
+                const marker = markers[plateformeId];
+                if (marker) {
+                    marker.fire('click');
+                    map.setView(marker.getLatLng(), 13); // Centre la carte sur le marqueur
+                }
+            });
+        });
 
-            map.fitBounds(sologneBounds);
+        function updatePlateformeListUI() {
+            plateformeListItems.forEach(item => {
+                const plateformeId = parseInt(item.dataset.plateformeId, 10);
+                if (selectedPlateforme && selectedPlateforme.id === plateformeId) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
         }
+
+        function updateBookedDatesForSelectedPlateforme() {
+            bookedDates = [];
+            if (selectedPlateforme) {
+                campagnesExistantes.forEach(campagne => {
+                    const usePlateforme = campagne.plateformes.some(p => p.id_plateforme === selectedPlateforme.id);
+                    if (usePlateforme) {
+                        const start = new Date(campagne.date_debut);
+                        const end = new Date(start.getTime());
+                        end.setDate(start.getDate() + campagne.duree_jours -1);
+                        bookedDates.push({ start: start, end: end });
+                    }
+                });
+            }
+            // On redessine le calendrier avec les dates de réservation mises à jour
+            renderCalendar(currentDate);
+        }
+
 
         const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
 
@@ -157,6 +275,15 @@
                         cell.textContent = dateCounter;
                         const cellDate = new Date(year, month, dateCounter);
 
+                        const isBooked = bookedDates.some(range => {
+                            const current = new Date(Date.UTC(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate()));
+                            const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                            return current >= rangeStart && current <= range.end;
+                        });
+
+                        if (isBooked) {
+                            cell.classList.add('booked');
+                        }
                         if (startDate && cellDate.getTime() === startDate.getTime()) {
                             cell.classList.add('start-date');
                         }
@@ -167,7 +294,9 @@
                             cell.classList.add('in-range');
                         }
 
-                        cell.addEventListener('click', () => selectDate(cellDate));
+                        if (!isBooked) {
+                            cell.addEventListener('click', () => selectDate(cellDate));
+                        }
                         dateCounter++;
                     }
                     row.appendChild(cell);
@@ -178,6 +307,13 @@
         }
 
         function selectDate(date) {
+            const isBooked = bookedDates.some(range => {
+                const current = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                return current >= rangeStart && current <= range.end;
+            });
+            if (isBooked) return; // Ne rien faire si la date est réservée
+
             if (!startDate || (startDate && endDate)) {
                 startDate = date;
                 endDate = null;
@@ -188,8 +324,35 @@
                 } else {
                     endDate = date;
                 }
+
+                // Vérifier si la plage sélectionnée contient une date réservée
+                if (startDate && endDate) {
+                    for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+                        const isDateInRangeBooked = bookedDates.some(range => {
+                            const current = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+                            const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                            return current >= rangeStart && current <= range.end;
+                        });
+                        if (isDateInRangeBooked) {
+                            startDate = null;
+                            endDate = null;
+                            break;
+                        }
+                    }
+                }
             }
             renderCalendar(currentDate);
+            updateSelectedPeriodUI();
+        }
+
+        function updateSelectedPeriodUI() {
+            const periodElement = document.getElementById('selected-period');
+            if (startDate && endDate) {
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                periodElement.textContent = `Du ${startDate.toLocaleDateString('fr-FR', options)} au ${endDate.toLocaleDateString('fr-FR', options)}`;
+            } else {
+                periodElement.textContent = 'Aucune';
+            }
         }
 
         prevMonthButton.addEventListener('click', () => {
@@ -204,6 +367,127 @@
 
         renderCalendar(currentDate);
 
+        // Modernisation de l'ajout de chercheurs
+        document.querySelectorAll('.form-add-researcher').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Empêche le rechargement de la page
+
+                const url = this.action;
+                const formData = new FormData(this);
+                const teamMemberDiv = this.closest('.team-member');
+
+                fetch(url, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest' // Utile pour le backend si besoin
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // 1. Cloner l'élément du chercheur pour l'ajouter à la liste des affectés
+                        const clone = teamMemberDiv.cloneNode(true);
+
+                        // 2. Nettoyer le clone : retirer l'icône d'habilitation et le formulaire/bouton
+                        clone.querySelector('.icon-badge')?.remove();
+                        clone.querySelector('.form-add-researcher')?.remove();
+
+                        // 3. Ajouter le chercheur cloné à la liste des affectés
+                        document.getElementById('chercheurs-affectes-list').appendChild(clone);
+
+                        // 4. Retirer le chercheur de la liste des disponibles
+                        teamMemberDiv.remove();
+                    } else {
+                        // En cas d'erreur, on peut afficher un message à l'utilisateur
+                        alert('Une erreur est survenue lors de l\'ajout du chercheur. Veuillez réessayer.');
+                        console.error('Erreur lors de l\'ajout du chercheur.');
+                    }
+                })
+                .catch(error => console.error('Erreur réseau:', error));
+            });
+        });
+
+        document.getElementById('btn-creer-campagne').addEventListener('click', function() {
+            const campagneId = this.dataset.idCampagne;
+            const plateformeId = selectedPlateforme ? selectedPlateforme.id : null;
+
+            if (!startDate || !endDate) {
+                alert('Veuillez sélectionner une période sur le calendrier.');
+                return;
+            }
+
+            if (!plateformeId) {
+                alert('Veuillez choisir une plateforme sur la carte.');
+                return;
+            }
+
+            const campaignData = {
+                campagne_id: campagneId,
+                start_date: startDate.toISOString(),
+                end_date: endDate.toISOString(),
+                plateforme_id: plateformeId
+            };
+
+            // Utilisation de la modale de confirmation moderne
+            showCustomConfirm("Êtes-vous sûr de vouloir créer cette campagne avec les informations sélectionnées ?", function() {
+                // Code à exécuter si l'utilisateur confirme
+                fetch("{{ url_for('creer_campagne') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(campaignData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Campagne créée avec succès !');
+                            window.location.href = data.redirect_url;
+                        } else {
+                            alert('Erreur lors de la création de la campagne : ' + data.error);
+                        }
+                    })
+                    .catch(error => console.error('Erreur:', error));
+            });
+        });
+
+        // Logique de la modale de confirmation
+        const modal = document.getElementById('custom-confirm-modal');
+        const confirmOkButton = document.getElementById('custom-confirm-ok');
+        const confirmCancelButton = document.getElementById('custom-confirm-cancel');
+        const confirmMsg = document.getElementById('custom-confirm-msg');
+
+        function showCustomConfirm(message, callback) {
+            confirmMsg.textContent = message;
+            modal.style.opacity = '1';
+            modal.style.visibility = 'visible';
+
+            confirmOkButton.onclick = function() {
+                modal.style.opacity = '0';
+                modal.style.visibility = 'hidden';
+                callback();
+            };
+
+            confirmCancelButton.onclick = function() {
+                modal.style.opacity = '0';
+                modal.style.visibility = 'hidden';
+            };
+        }
+    });
+
+    // Logique pour la recherche de chercheurs
+    document.getElementById('search-chercheur').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const chercheurs = document.querySelectorAll('.researcher-scroll-list .team-member');
+
+        chercheurs.forEach(chercheur => {
+            const nomChercheur = chercheur.querySelector('.name').textContent.toLowerCase();
+            if (nomChercheur.includes(searchTerm)) {
+                chercheur.style.display = 'flex'; // ou 'grid' si vous utilisez grid pour l'interne
+            } else {
+                chercheur.style.display = 'none';
+            }
+        });
     });
     </script>
 {% endblock %}
