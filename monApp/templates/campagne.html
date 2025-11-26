@@ -67,6 +67,34 @@
             border-left: 4px solid #4a80e8;
             font-weight: 600;
         }
+
+        /* Styles pour la liste des chercheurs modernisée */
+        .researcher-list-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* S'assure que le conteneur remplit la carte */
+        }
+        #search-chercheur {
+            width: calc(100% - 24px); margin: 0 12px 12px 12px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        .researcher-scroll-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            flex-grow: 1;
+            overflow-y: auto; /* Active le défilement vertical si nécessaire */
+            padding: 0 12px;
+        }
+        .researcher-scroll-list .team-member {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
     </style>
 {% endblock %}
 
@@ -118,7 +146,7 @@
         <div class="card team-list-card">
             <h4>Chercheurs Affectés</h4>
             <div id="chercheurs-affectes-list">
-                {% for chercheur in campagne_selectionnee.chercheurs_mobilises %}
+                {% for chercheur in campagne_selectionnee.chercheurs_mobilises|sort(attribute='nom') %}
                 <div class="team-member">
                     <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
                     <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
@@ -129,23 +157,29 @@
 
         <!-- LISTE CHERCHEURS -->
         <div class="card team-list-card">
-            {% for chercheur in chercheurs_disponibles %}
-                <div class="team-member">
-                    <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
-                    <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
-                    {% set habilitation = chercheur.posseder[0].habilitation.types if chercheur.posseder and chercheur.posseder[0].habilitation else None %}
-                    {% set icone = icones_habilitations.get(habilitation, 'fa-user') %}
-                    <i 
-                        class="fas {{ icone }} icon-badge" 
-                        title="{{ habilitation if habilitation else 'Aucune habilitation spécifiée' }}"
-                    >
-                    </i>
-                    <form class="form-add-researcher" action="{{ url_for('ajouter_chercheurs_campagne', id_campagne=campagne_selectionnee.id_campagne) }}" method="post" style="display: inline;">
-                        <input type="hidden" name="chercheur_id" value="{{ chercheur.id_chercheur }}">
-                        <button type="submit" class="btn-secondary" data-chercheur-id="{{ chercheur.idChercheur }}">Ajouter</button>
-                    </form>
+            <div class="researcher-list-container">
+                <h4>Chercheurs Disponibles</h4>
+                <input type="text" id="search-chercheur" placeholder="Rechercher un chercheur...">
+                <div class="researcher-scroll-list">
+                    {% for chercheur in chercheurs_disponibles %}
+                        <div class="team-member">
+                            <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
+                            <p class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</p>
+                            {% set habilitation = chercheur.posseder[0].habilitation.types if chercheur.posseder and chercheur.posseder[0].habilitation else None %}
+                            {% set icone = icones_habilitations.get(habilitation, 'fa-user') %}
+                            <i 
+                                class="fas {{ icone }} icon-badge" 
+                                title="{{ habilitation if habilitation else 'Aucune habilitation spécifiée' }}"
+                            >
+                            </i>
+                            <form class="form-add-researcher" action="{{ url_for('ajouter_chercheurs_campagne', id_campagne=campagne_selectionnee.id_campagne) }}" method="post" style="display: inline;">
+                                <input type="hidden" name="chercheur_id" value="{{ chercheur.id_chercheur }}">
+                                <button type="submit" class="btn-secondary" data-chercheur-id="{{ chercheur.idChercheur }}">Ajouter</button>
+                            </form>
+                        </div>
+                    {% endfor %}
                 </div>
-            {% endfor %}
+            </div>
         </div>
 
         <!-- CARTE -->
@@ -447,6 +481,21 @@
                 modal.style.visibility = 'hidden';
             };
         }
+    });
+
+    // Logique pour la recherche de chercheurs
+    document.getElementById('search-chercheur').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const chercheurs = document.querySelectorAll('.researcher-scroll-list .team-member');
+
+        chercheurs.forEach(chercheur => {
+            const nomChercheur = chercheur.querySelector('.name').textContent.toLowerCase();
+            if (nomChercheur.includes(searchTerm)) {
+                chercheur.style.display = 'flex'; // ou 'grid' si vous utilisez grid pour l'interne
+            } else {
+                chercheur.style.display = 'none';
+            }
+        });
     });
     </script>
 {% endblock %}
