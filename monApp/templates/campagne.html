@@ -129,6 +129,9 @@ crossorigin=""></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const monthYearElement = document.getElementById('month-year');
+        const campagnesExistantes = {{ campagnes_existantes|tojson|safe }};
+        let bookedDates = [];
+
         const calendarBody = document.getElementById('calendar-body');
         const prevMonthButton = document.getElementById('prev-month');
         const nextMonthButton = document.getElementById('next-month');
@@ -197,6 +200,7 @@ crossorigin=""></script>
                         marker.setStyle(selectedMarkerStyle);
                     }
                     updatePlateformeListUI();
+                    updateBookedDatesForSelectedPlateforme();
                 });
             }
         });
@@ -223,6 +227,24 @@ crossorigin=""></script>
                 }
             });
         }
+
+        function updateBookedDatesForSelectedPlateforme() {
+            bookedDates = [];
+            if (selectedPlateforme) {
+                campagnesExistantes.forEach(campagne => {
+                    const usePlateforme = campagne.plateformes.some(p => p.id_plateforme === selectedPlateforme.id);
+                    if (usePlateforme) {
+                        const start = new Date(campagne.date_debut);
+                        const end = new Date(start.getTime());
+                        end.setDate(start.getDate() + campagne.duree_jours -1);
+                        bookedDates.push({ start: start, end: end });
+                    }
+                });
+            }
+            // On redessine le calendrier avec les dates de réservation mises à jour
+            renderCalendar(currentDate);
+        }
+
 
         const monthNames = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
 
@@ -253,6 +275,15 @@ crossorigin=""></script>
                         cell.textContent = dateCounter;
                         const cellDate = new Date(year, month, dateCounter);
 
+                        const isBooked = bookedDates.some(range => {
+                            const current = new Date(Date.UTC(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate()));
+                            const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                            return current >= rangeStart && current <= range.end;
+                        });
+
+                        if (isBooked) {
+                            cell.classList.add('booked');
+                        }
                         if (startDate && cellDate.getTime() === startDate.getTime()) {
                             cell.classList.add('start-date');
                         }
@@ -263,7 +294,9 @@ crossorigin=""></script>
                             cell.classList.add('in-range');
                         }
 
-                        cell.addEventListener('click', () => selectDate(cellDate));
+                        if (!isBooked) {
+                            cell.addEventListener('click', () => selectDate(cellDate));
+                        }
                         dateCounter++;
                     }
                     row.appendChild(cell);
@@ -274,6 +307,13 @@ crossorigin=""></script>
         }
 
         function selectDate(date) {
+            const isBooked = bookedDates.some(range => {
+                const current = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                return current >= rangeStart && current <= range.end;
+            });
+            if (isBooked) return; // Ne rien faire si la date est réservée
+
             if (!startDate || (startDate && endDate)) {
                 startDate = date;
                 endDate = null;
@@ -283,6 +323,22 @@ crossorigin=""></script>
                     startDate = date;
                 } else {
                     endDate = date;
+                }
+
+                // Vérifier si la plage sélectionnée contient une date réservée
+                if (startDate && endDate) {
+                    for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+                        const isDateInRangeBooked = bookedDates.some(range => {
+                            const current = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+                            const rangeStart = new Date(Date.UTC(range.start.getFullYear(), range.start.getMonth(), range.start.getDate()));
+                            return current >= rangeStart && current <= range.end;
+                        });
+                        if (isDateInRangeBooked) {
+                            startDate = null;
+                            endDate = null;
+                            break;
+                        }
+                    }
                 }
             }
             renderCalendar(currentDate);

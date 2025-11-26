@@ -94,6 +94,20 @@ def campagne(id_campagne=2):
                 "longitude": 1.2 + (p.idPlate % 15) * 0.1 + (hash(p.nom) % 100) / 1000.0,
             })
 
+        # Récupérer toutes les campagnes existantes pour vérifier les dates de réservation
+        toutes_les_campagnes = Campagne.query.options(db.joinedload(Campagne.appartenir)).all()
+        campagnes_existantes = []
+        for c in toutes_les_campagnes:
+            # On ne prend que les campagnes qui ont une date de début et des plateformes
+            if c.date_debut and c.appartenir:
+                campagnes_existantes.append({
+                    'id_campagne': c.id_campagne,
+                    'date_debut': c.date_debut.isoformat(),
+                    'duree_jours': c.duree_jour,
+                    'plateformes': [{'id_plateforme': a.idPlate} for a in c.appartenir]
+                })
+
+
         return render_template(
                 "campagne.html",
                 campagne_selectionnee=campagne_selectionnee,
@@ -101,7 +115,8 @@ def campagne(id_campagne=2):
                 tous_les_chercheurs=tous_les_chercheurs,
                 chercheurs_disponibles=chercheurs_disponibles,
                 plateformes_coords=plateformes_coords,
-                icones_habilitations=icones_habilitations
+                icones_habilitations=icones_habilitations,
+                campagnes_existantes=campagnes_existantes
         )
 
 @app.route('/campagne/creer', methods=['POST'])

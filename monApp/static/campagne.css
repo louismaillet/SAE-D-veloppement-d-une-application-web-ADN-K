@@ -230,3 +230,17 @@
         .leaflet-popup-content-wrapper {
             border-radius: 8px;
         }
+
+        .calendar-card td.booked {
+    background-color: #e9ecef; /* Un gris clair */
+    color: #adb5bd; /* Texte plus clair */
+    cursor: not-allowed; /* Curseur pour indiquer que ce n'est pas cliquable */
+    text-decoration: line-through; /* Barrer le texte */
+}
+.calendar-card td.booked:hover {
+    background-color: #e9ecef; /* Empêche le changement de couleur au survol */
+}
+
+.calendar-card .start-date.booked, .calendar-card .end-date.booked, .calendar-card .in-range.booked {
+    background-color: #e9ecef !important; /* Force le style "réservé" même si la date est dans la sélection */
+}
