@@ -95,3 +95,138 @@
             }
             .site-info-card { flex-direction: column; text-align: center; }
         }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas:
+                "calendar calendar map map"
+                "controls controls map map"
+                "affected affected available available"
+                "actions actions available available";
+            gap: 20px;
+            padding: 20px;
+        }
+        .calendar-card { grid-area: calendar; }
+        .control-panel-card { grid-area: controls; }
+        .map-wrapper { grid-area: map; display: flex; flex-direction: column; gap: 1rem; }
+        .team-list-card.affected { grid-area: affected; }
+        .team-list-card.available { grid-area: available; }
+        #btn-creer-campagne { grid-area: actions; }
+
+        /* Styles pour la modale de confirmation moderne */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .modal-actions {
+            margin-top: 20px;
+        }
+        .modal-actions .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Styles pour la liste des plateformes */
+        #plateformes-list-card {
+            margin-top: 1rem;
+            padding: 0; /* Le padding sera sur les li */
+        }
+        #plateformes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 160px; /* Limite la hauteur et ajoute un scroll si besoin */
+            overflow-y: auto;
+        }
+        #plateformes-list li {
+            padding: 12px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-left 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        #plateformes-list li:last-child {
+            border-bottom: none;
+        }
+        #plateformes-list li:hover {
+            background-color: #f9f9f9;
+        }
+        #plateformes-list li.selected {
+            background-color: #e8f0fe;
+            border-left: 4px solid #4a80e8;
+            font-weight: 600;
+        }
+
+        /* Styles pour la liste des chercheurs modernisée */
+        .researcher-list-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* S'assure que le conteneur remplit la carte */
+        }
+        #search-chercheur {
+            width: calc(100% - 24px); margin: 0 12px 12px 12px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        .researcher-scroll-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            flex-grow: 1;
+            overflow-y: auto; /* Active le défilement vertical si nécessaire */
+            padding: 0 12px;
+        }
+        .researcher-scroll-list .team-member {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Style moderne pour le bouton de création de campagne */
+        #btn-creer-campagne.btn-primary {
+            background-color: #4a80e8; /* Couleur primaire vive */
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #btn-creer-campagne.btn-primary:hover {
+            background-color: #3c6ad6; /* Un peu plus sombre au survol */
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Style pour les popups de la carte */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+        }
