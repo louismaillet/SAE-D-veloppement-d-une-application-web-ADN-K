@@ -10,6 +10,12 @@ from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
 from collections import defaultdict
 from datetime import datetime
+import sys
+import os
+
+# Ajouter le dossier adn au path pour importer le module adn
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
+from adn import Adn, fichier_to_lst
 
 def admin_required(f):
     @wraps(f)
@@ -252,7 +258,6 @@ def budget_mensuel():
         annee = request.form.get('annee')
         montant_budget = request.form.get('montant_budget')
         
-        # Calculer le budget déjà utilisé ce mois (en excluant les campagnes "En attente")
         budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
             extract('month', Campagne.date_debut) == int(mois),
             extract('year', Campagne.date_debut) == int(annee),
@@ -263,7 +268,6 @@ def budget_mensuel():
         budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
         
         if budget_existant:
-            # Vérifier que le nouveau montant n'est pas inférieur au budget utilisé
             if float(montant_budget) < budget_utilise:
                 flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
                 return redirect(url_for('budget_mensuel'))
@@ -271,7 +275,6 @@ def budget_mensuel():
             budget_existant.montant_budget = float(montant_budget)
             flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
         else:
-            # Pour une création, vérifier aussi que le montant est suffisant
             if float(montant_budget) < budget_utilise:
                 flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
                 return redirect(url_for('budget_mensuel'))
@@ -363,21 +366,17 @@ def televersement():
     if form.validate_on_submit():
         fichier = form.fichier_adn.data
         filename = secure_filename(fichier.filename)
-        
-        # Vérifier l'extension .adn
+    
         if not filename.endswith('.adn'):
             flash("Le fichier doit avoir l'extension .adn", "error")
             return redirect(url_for('televersement'))
         
-        # Créer le dossier uploads s'il n'existe pas
         upload_folder = os.path.join(app.root_path, 'static', 'uploads')
         os.makedirs(upload_folder, exist_ok=True)
-        
-        # Sauvegarder le fichier
+
         filepath = os.path.join(upload_folder, filename)
         fichier.save(filepath)
         
-        # Créer l'échantillon en base de données
         nouvel_echantillon = Echantillon(
             nom=form.nom.data,
             nom_fichier_sequence=filename,
@@ -385,8 +384,6 @@ def televersement():
         )
         db.session.add(nouvel_echantillon)
         db.session.commit()
-        
-        # Créer la relation OBTENIR avec le chercheur actuel
         obtenir = Obtenir(
             idE=nouvel_echantillon.idE,
             idChercheur=current_user.idChercheur
@@ -486,3 +483,84 @@ def changer_statut_campagne(id_campagne):
     else:
         flash(f"La campagne '{campagne.nom}' n'est pas planifiée et ne peut pas être modifiée.", "error")
     return redirect(url_for('campagne_validee'))
+
+@app.route('/comparaison_adn/', methods=['GET', 'POST'])
+@login_required
+def comparaison_adn():
+    echantillons = Echantillon.query.all()
+    
+    resultat = None
+    echantillon1 = None
+    echantillon2 = None
+    
+    if request.method == 'POST':
+        id_ech1 = request.form.get('echantillon1')
+        id_ech2 = request.form.get('echantillon2')
+        
+        if not id_ech1 or not id_ech2:
+            flash("Veuillez sélectionner deux échantillons.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        if id_ech1 == id_ech2:
+            flash("Veuillez sélectionner deux échantillons différents.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        echantillon1 = Echantillon.query.get_or_404(int(id_ech1))
+        echantillon2 = Echantillon.query.get_or_404(int(id_ech2))
+        
+        try:
+            upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+            fichier1 = os.path.join(upload_folder, echantillon1.nom_fichier_sequence)
+            fichier2 = os.path.join(upload_folder, echantillon2.nom_fichier_sequence)
+            
+            if not os.path.exists(fichier1):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon1.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            if not os.path.exists(fichier2):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon2.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            sequence1 = fichier_to_lst(fichier1)
+            sequence2 = fichier_to_lst(fichier2)
+            MAX_LENGTH = 10000
+            taille_complete1 = len(sequence1)
+            taille_complete2 = len(sequence2)
+            
+            if len(sequence1) > MAX_LENGTH or len(sequence2) > MAX_LENGTH:
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                distance_lev = Adn.distance_naif(adn1, adn2)
+                methode_calcul = "naïve (alignement direct)"
+            else:
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                distance_lev = Adn.distance_levenshtein(adn1, adn2)
+                methode_calcul = "Levenshtein (édition)"
+            
+            max_len = max(taille_complete1, taille_complete2)
+            similarite = ((max_len - distance_lev) / max_len * 100) if max_len > 0 else 0
+            resultat = {
+                'distance_levenshtein': distance_lev,
+                'similarite': similarite,
+                'taille1': taille_complete1,
+                'taille2': taille_complete2,
+                'diff_taille': abs(taille_complete1 - taille_complete2),
+                'sequence1_preview': ''.join(sequence1[:100]),
+                'sequence2_preview': ''.join(sequence2[:100]),
+                'methode': methode_calcul
+            }
+            
+        except Exception as e:
+            flash(f"Erreur lors de la comparaison : {str(e)}", "danger")
+            return redirect(url_for('comparaison_adn'))
+    
+    return render_template("comparaison_adn.html", 
+                         echantillons=echantillons,
+                         resultat=resultat,
+                         echantillon1=echantillon1,
+                         echantillon2=echantillon2)
