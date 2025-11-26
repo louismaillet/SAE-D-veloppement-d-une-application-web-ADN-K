@@ -1,5 +1,5 @@
 from .app import app
-from flask import render_template, request, url_for, redirect, flash, session
+from flask import abort, render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
 from .app import db
 from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel
@@ -448,41 +448,75 @@ def gestion_habilitations():
                            toutes_habilitations=toutes_habilitations,
                            habilitations_possedees_ids=habilitations_possedees_ids,
                            q=q)
+
+
+
 @app.route('/campagne-a-validee/')
 def campagne_validee():
-    month_translation = {
-        "January": "Janvier",
-        "February": "Février",
-        "March": "Mars",
-        "April": "Avril",
-        "May": "Mai",
-        "June": "Juin",
-        "July": "Juillet",
-        "August": "Août",
-        "September": "Septembre",
-        "October": "Octobre",
-        "November": "Novembre",
-        "December": "Décembre"
-    }
+    from collections import defaultdict
 
-    # Filtrer uniquement les campagnes planifiées
-    campagnes_planifiees = Campagne.query.filter_by(statut="Planifiée").all()
+    campagnes = Campagne.query.filter_by(statut="En attente").all()
 
     campagnes_par_mois = defaultdict(list)
-    for campagne in campagnes_planifiees:
-        if campagne.date_debut:
-            month = f"{month_translation[campagne.date_debut.strftime('%B')]} {campagne.date_debut.year}"
-            campagnes_par_mois[month].append(campagne)
+    budget_utilise_par_mois = defaultdict(float)
 
-    return render_template("campagne_a_validee.html", campagnes_par_mois=campagnes_par_mois)
+    for campagne in campagnes:
+        if campagne.date_debut:
+            mois_annee = campagne.date_debut.strftime("%B %Y")
+            campagnes_par_mois[mois_annee].append(campagne)
+
+            mois = campagne.date_debut.month
+            annee = campagne.date_debut.year
+            
+            budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+                extract('month', Campagne.date_debut) == mois,
+                extract('year', Campagne.date_debut) == annee,
+                Campagne.statut == "Validee"
+            ).scalar() or 0
+            
+            budget_utilise_par_mois[mois_annee] = float(budget_utilise)
+
+    budgets_mensuels = {}
+    for mois_annee, campagnes_list in campagnes_par_mois.items():
+        if campagnes_list:
+            mois = campagnes_list[0].date_debut.month
+            annee = campagnes_list[0].date_debut.year
+            
+            budget_mensuel = BudgetMensuel.query.filter_by(mois=mois, annee=annee).first()
+            if budget_mensuel:
+                budgets_mensuels[mois_annee] = float(budget_mensuel.montant_budget)
+            else:
+                budgets_mensuels[mois_annee] = 0  
+
+    return render_template(
+        "campagne_a_validee.html",
+        campagnes_par_mois=campagnes_par_mois,
+        budget_utilise_par_mois=budget_utilise_par_mois,
+        budgets_mensuels=budgets_mensuels
+
+    )
 
 @app.route('/campagne/<int:id_campagne>/changer-statut', methods=['POST'])
 def changer_statut_campagne(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
-    if campagne.statut == "Planifiée":
-        campagne.statut = "En cours"
-        db.session.commit()
-        flash(f"La campagne '{campagne.nom}' est maintenant en cours.", "success")
-    else:
-        flash(f"La campagne '{campagne.nom}' n'est pas planifiée et ne peut pas être modifiée.", "error")
-    return redirect(url_for('campagne_validee'))
+    campagne = Campagne.query.get(id_campagne)
+
+    mois = campagne.date_debut.month
+    annee = campagne.date_debut.year
+
+    budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+        extract('month', Campagne.date_debut) == mois,
+        extract('year', Campagne.date_debut) == annee,
+        Campagne.statut == "Validee"
+    ).scalar() or 0
+
+    budget_mensuel = db.session.query(BudgetMensuel).filter_by(mois=mois, annee=annee).first()
+
+    if not budget_mensuel:
+        return redirect(url_for('.campagne_validee'))
+
+    if budget_utilise + campagne.budget > budget_mensuel.montant_budget:
+        return redirect(url_for('.campagne_validee'))
+
+    campagne.statut = "Validee"
+    db.session.commit()
+    return redirect(url_for('.campagne_validee'))

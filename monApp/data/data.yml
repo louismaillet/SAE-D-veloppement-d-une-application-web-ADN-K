@@ -989,7 +989,7 @@ CAMPAGNE:
     date_debut: '2025-10-10'
     duree_jour: 8
     budget: 0.0
-    statut: 'Validee'
+    statut: 'En attente'
     lieu: 'Nouan-le-Fuzelier'
     latitude: 47.5361
     longitude: 2.0369
@@ -999,7 +999,7 @@ CAMPAGNE:
     date_debut: '2025-11-01'
     duree_jour: 13
     budget: 0.0
-    statut: 'Validee'
+    statut: 'En attente'
     lieu: 'Romorantin-Lanthenay'
     latitude: 47.3583
     longitude: 1.7683
@@ -1009,7 +1009,7 @@ CAMPAGNE:
     date_debut: '2025-11-15'
     duree_jour: 11
     budget: 0.0
-    statut: 'Validee'
+    statut: 'En attente'
     lieu: 'Lamotte-Beuvron'
     latitude: 47.5986
     longitude: 2.0253
@@ -1019,7 +1019,7 @@ CAMPAGNE:
     date_debut: '2025-12-01'
     duree_jour: 15
     budget: 0.0
-    statut: 'Validee'
+    statut: 'En attente'
     lieu: 'Salbris'
     latitude: 47.4269
     longitude: 2.0514
@@ -1049,7 +1049,7 @@ CAMPAGNE:
     date_debut: '2025-02-20'
     duree_jour: 12
     budget: 0.0
-    statut: 'Validee'
+    statut: 'En attente'
     lieu: 'Chambord'
     latitude: 47.6150
     longitude: 1.5172
