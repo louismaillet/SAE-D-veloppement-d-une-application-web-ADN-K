@@ -35,16 +35,17 @@
                                 <span>{{ chercheur.prenom }} {{ chercheur.nom }}</span>
                             </div>
                             <div class="user-actions">
-                                <form action="{{ url_for('add_chercheur', id_campagne=campagne.id_campagne, id_chercheur=chercheur.idChercheur) }}" method="POST" style="display: inline;">
+                                <form action="{{ url_for('ajouter_chercheur_fouille', id_campagne=campagne.id_campagne, id_chercheur=chercheur.idChercheur) }}" method="POST" style="display: inline;">
                                     <button type="submit" class="btn btn-primary">Ajouter</button>
                                 </form>
                             </div>
                         </li>
                         {% else %}
-                        <li>Aucun chercheur compatible trouvé.</li>
+                        <li>Aucun chercheur compatible à ajouter.</li>
                         {% endfor %}
                     </ul>
                 </div>
+                <a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}" class="btn">Retour à la campagne</a>
             </section>
         </main>
     </div>
