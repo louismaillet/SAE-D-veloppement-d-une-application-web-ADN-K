@@ -8,11 +8,15 @@
 
 {% block main %}
 <form id="form-creer-campagne" class="dashboard-container" method="POST" action="{{ url_for('creer_campagne') }}" onsubmit="return confirm('Confirmez-vous cette action ?');">
-    <input type="hidden" name="campagne_id" value="{{ campagne_selectionnee.id_campagne or '' }}">
-
     <!-- Section Planification -->
     <div class="card">
         <h4><i class="fas fa-calendar-alt icon"></i> Planification</h4>
+        <div class="form-group">
+            <label for="nom_campagne">Nom de la campagne</label>
+            <input type="text" id="nom_campagne" name="nom_campagne" value="{{ campagne_selectionnee.nom if campagne_selectionnee.id_campagne else '' }}" placeholder="Ex: Fouilles de la Vallée Perdue" required>
+        </div>
+    </div>
+    <div class="card">
         <div class="form-group">
             <label for="start_date">Date de début</label>
             <input type="date" id="start_date" name="start_date" value="{{ campagne_selectionnee.date_debut.isoformat() if campagne_selectionnee.date_debut else '' }}" required>
@@ -31,7 +35,7 @@
             <select id="plateforme_id" name="plateforme_id" required>
                 <option value="">-- Sélectionnez une plateforme --</option>
                 {% for p in toutes_les_plateformes %}
-                    <option value="{{ p.id_plateforme }}">{{ p.nom }} - {{ p.lieu }}</option>
+                    <option value="{{ p.idPlate }}">{{ p.nom }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -59,9 +63,7 @@
     </div>
 
     <!-- ACTIONS -->
-    <button type="submit" class="btn-primary">
-        <i class="fas fa-plus-circle"></i> {{ "Mettre à jour la Campagne" if campagne_selectionnee.id_campagne else "Créer la Campagne" }}
-    </button>
+    <button type="submit" class="btn-primary">Créer la campagne</button>
 </form>
 
 <script>
