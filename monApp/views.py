@@ -1,8 +1,8 @@
 from .app import app
-from flask import abort, render_template, request, url_for, redirect, flash, session
+from flask import abort, render_template, request, url_for, redirect, flash, session, g
 # Import des modèles de la base de données
-from .app import db
-from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel,Plateforme, Appartenir
+from .app import db, app
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -41,6 +41,12 @@ def deconnexion():
 @app.route('/parametres/')
 def parametres():
         return render_template("parametres.html")
+  
+  
+@app.route('/')
+@app.route('/index/')
+def index():
+        return render_template("index.html")
 
 @app.route('/campagne/')
 @app.route('/campagne/<int:id_campagne>')
@@ -189,36 +195,66 @@ def ajouter_chercheurs_campagne(id_campagne):
 
     return redirect(url_for('campagne', id_campagne=id_campagne))
 
-@app.route('/page-fouille/')
+from decimal import Decimal
 @app.route('/page-fouille/<int:id_campagne>')
-def page_fouille(id_campagne=None):
-        if not id_campagne:
-            return render_template("page-fouille.html", campagne=None)
-        campagne = Campagne.query.get_or_404(id_campagne)
-        return render_template("page-fouille.html", campagne=campagne)
+def page_fouille(id_campagne):
+    campagne_info = Campagne.query.get(id_campagne)
 
-@app.route('/')
-@app.route('/connexion/', methods=['GET', 'POST'])
-def connexion():
-    lg.warning('connexion à la page de connexion')
-    form = ConnexionForm()
-    client = None
-    if not form.is_submitted():
-        form.next.data = request.args.get('next')
-    elif form.validate_on_submit():
-        client = form.get_authenticated_client()
-        if client:
-            login_user(client)
-            match client.role:
-                case 'admin':
-                    home_url = "home_admin"
-                case 'chercheur':
-                    home_url = "home_chercheur"
-                case 'technique':
-                    home_url = "home_technique"
-            next = url_for(home_url)
-            return redirect(next)
-    return render_template("connexion.html", form=form)
+    if not campagne_info:
+        flash(f"Campagne {id_campagne} non trouvée.", "error")
+        return redirect(url_for('index'))
+
+    equipe = Chercheur.query.join(Mobiliser).filter(Mobiliser.id_campagne == id_campagne).all()
+
+    outils = Materiel.query.join(Utiliser).filter(Utiliser.id_campagne == id_campagne).all()
+
+    echantillons = campagne_info.echantillons if campagne_info else []
+
+    calculated_budget = Decimal('0.0')
+    duree = campagne_info.duree_jour or 0
+
+    cout_chercheurs = sum(c.salaire_par_jour for c in equipe if c.salaire_par_jour)
+    calculated_budget += Decimal(cout_chercheurs) * Decimal(duree)
+
+    cout_materiel = sum(o.prix for o in outils if o.prix)
+    calculated_budget += Decimal(cout_materiel)
+    
+    plateformes = Plateforme.query.join(Appartenir).filter(Appartenir.id_campagne == id_campagne).all()
+    cout_plateformes = sum(p.cout_par_jour for p in plateformes if p.cout_par_jour)
+    calculated_budget += Decimal(cout_plateformes) * Decimal(duree)
+
+    return render_template("page-fouille.html", 
+                           campagne=campagne_info, 
+                           equipe=equipe, 
+                           outils=outils, 
+                           echantillons=echantillons,
+                           calculated_budget=calculated_budget)
+
+@app.route('/page-fouille/<int:id_campagne>/select-chercheur')
+def select_chercheur(id_campagne):
+    campagne_info = Campagne.query.get(id_campagne)
+    equipe = Chercheur.query.join(Mobiliser).filter(Mobiliser.id_campagne == id_campagne).all()
+    equipe_ids = [chercheur.idChercheur for chercheur in equipe]
+
+    plateformes = Plateforme.query.join(Appartenir).filter(Appartenir.id_campagne == id_campagne).all()
+    
+    required_habilitations_ids = set()
+    for plateforme in plateformes:
+        habilitations = Habilitation.query.join(Requerir).filter(Requerir.idPlate == plateforme.idPlate).all()
+        for h in habilitations:
+            required_habilitations_ids.add(h.idH)
+            
+    compatible_chercheurs = []
+    if required_habilitations_ids:
+        all_chercheurs = Chercheur.query.filter(Chercheur.idChercheur.notin_(equipe_ids)).all()
+        for chercheur in all_chercheurs:
+            chercheur_habilitations_ids = {p.idH for p in chercheur.posseder}
+            if not required_habilitations_ids.isdisjoint(chercheur_habilitations_ids):
+                compatible_chercheurs.append(chercheur)
+    else:
+        compatible_chercheurs = Chercheur.query.filter(Chercheur.idChercheur.notin_(equipe_ids)).all()
+
+    return render_template("add_chercheur.html", campagne=campagne_info, compatible_chercheurs=compatible_chercheurs)
 
 @app.route('/logout')
 @login_required

@@ -231,3 +231,9 @@ def syncdb():
     '''Creates all missing tables. '''
     db.create_all()
     lg.warning('Database synchronized!')
+
+@app.cli.command()
+def delateAll():
+    '''Creates all missing tables. '''
+    db.drop_all()
+    lg.warning('Database deleted!')

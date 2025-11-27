@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
-from wtforms.fields import StringField, HiddenField, SelectField, PasswordField, DecimalField
+from wtforms.fields import StringField, HiddenField, SelectField, PasswordField, DecimalField, FloatField, IntegerField, SubmitField
 from wtforms.validators import DataRequired, EqualTo, Optional
 from monApp import db
 
@@ -31,4 +31,10 @@ class TeleversementForm(FlaskForm):
         super(TeleversementForm, self).__init__(*args, **kwargs)
         from .models import Campagne
         self.id_campagne.choices = [(c.id_campagne, f"{c.lieu} - {c.date_debut}") for c in Campagne.query.order_by(Campagne.date_debut.desc()).all()]
+        
+class MaterielForm(FlaskForm):
+    nomMat = StringField('Nom du matériel', validators=[DataRequired()])
+    prix = FloatField('Prix', validators=[DataRequired()])
+    durabilite = IntegerField('Durabilité', validators=[DataRequired()])
+    submit = SubmitField('Ajouter')
     

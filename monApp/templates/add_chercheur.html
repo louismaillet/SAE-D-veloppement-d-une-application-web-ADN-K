@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un chercheur - {{ campagne.lieu }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='page-fouille.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="main-header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='Images/logo_index.png') }}" alt="Logo Laboratoire de Paléontologie" class="logo-img">
+                <div class="logo-text">
+                    <strong>Laboratoire de Paléontologie</strong>
+                    <span>UNIVERSITÉ D'ORLÉANS</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}">Retour à la campagne</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Ajouter un chercheur à la campagne "{{ campagne.lieu }}"</h2>
+                <p>Liste des chercheurs compatibles.</p>
+                
+                <div class="add-researcher-section" style="border-top: none; margin-top: 1rem;">
+                    <ul class="team-list">
+                        {% for chercheur in compatible_chercheurs %}
+                        <li class="team-member">
+                            <div class="user-info">
+                                <img src="{{ url_for('static', filename='Images/avatar.png') }}" alt="Avatar de {{ chercheur.prenom }}" class="avatar-small">
+                                <span>{{ chercheur.prenom }} {{ chercheur.nom }}</span>
+                            </div>
+                            <div class="user-actions">
+                                <form action="{{ url_for('add_chercheur', id_campagne=campagne.id_campagne, id_chercheur=chercheur.idChercheur) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                                </form>
+                            </div>
+                        </li>
+                        {% else %}
+                        <li>Aucun chercheur compatible trouvé.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
