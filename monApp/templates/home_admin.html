@@ -30,20 +30,10 @@
             </article>
 
             <article class="card">
-                <a class="card-link" href="#">
-                    <h3>MAINTENANCE À VALIDER 🛠️</h3>
-                    <p>Accède à la liste des opérations de maintenance proposées par le personnel technique.</p>
-                    <small class="small-muted">Objectif : Permettre la validation des opérations.</small>
-                    <div><span class="btn" style="margin-top:0.75rem;">Valider</span></div>
-                </a>
-            </article>
-
-            <article class="card">
-                <a class="card-link" href="#">
-                    <h3>CHANGEMENTS À APPROUVER ⚙️</h3>
-                    <p>Liste des modifications récentes du personnel ou du matériel (ajout matériel, habilitation).</p>
-                    <small class="small-muted">Objectif : Gérer l'enregistrement des changements.</small>
-                    <div><span class="btn" style="margin-top:0.75rem;">Gérer</span></div>
+                <a class="card-link" href="{{ url_for('ajoute_technique') }}">
+                    <h3>Ajouter un Personel technique ⚙️</h3>
+                    <p>Vous pouvez ajouter un nouveau Personel technique à la base de données.</p>
+                    <div><span class="btn" style="margin-top:0.75rem;">Ajouter</span></div>
                 </a>
             </article>
         </section>

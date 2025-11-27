@@ -1,0 +1,51 @@
+.container {
+    max-width: 720px;
+    margin: 30px auto;
+}
+
+.container h1 {
+    margin: 0 0 18px;
+}
+
+
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #111827;
+}
+
+.btn {
+    padding: 9px 14px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    margin-top: 12px;
+    background: #0366d6;
+    color: #fff;
+    box-shadow: 0 6px 12px rgba(2,86,179,0.15);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #000000;
+    border: 1px solid #e5e7eb;
+}
+@media (max-width: 520px) {
+    .container {
+        margin: 18px;
+        padding: 18px;
+    }
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
