@@ -408,102 +408,102 @@ PLATEFORME:
     nom: 'Séquençage NGS'
     capacite: 8
     cout_journalier: 3500.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 2
     nom: 'Microscopie confocale'
     capacite: 4
     cout_journalier: 2200.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 3
     nom: 'Cytométrie flux'
     capacite: 5
     cout_journalier: 1800.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 4
     nom: 'Protéomique'
     capacite: 6
     cout_journalier: 2800.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 5
     nom: 'Génomique fonctionnelle'
     capacite: 7
     cout_journalier: 3200.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 6
     nom: 'Culture cellulaire L2'
     capacite: 10
     cout_journalier: 1500.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 7
     nom: 'Bioinformatique'
     capacite: 12
     cout_journalier: 2500.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 8
     nom: 'Spectrométrie masse'
     capacite: 5
     cout_journalier: 3800.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 9
     nom: 'RMN 600MHz'
     capacite: 3
     cout_journalier: 4200.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 10
     nom: 'Cristallographie'
     capacite: 4
     cout_journalier: 2900.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 11
     nom: 'Imagerie cellulaire'
     capacite: 6
     cout_journalier: 2100.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 12
     nom: 'PCR temps réel'
     capacite: 8
     cout_journalier: 1600.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 13
     nom: 'Western blot'
     capacite: 5
     cout_journalier: 1200.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 14
     nom: 'ELISA automatisé'
     capacite: 4
     cout_journalier: 1400.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 15
     nom: 'Chromatographie HPLC'
     capacite: 6
     cout_journalier: 2600.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 16
     nom: 'Microbiologie L3'
     capacite: 8
     cout_journalier: 3000.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 17
     nom: 'Animalerie'
     capacite: 15
     cout_journalier: 2300.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 18
     nom: 'Chimie analytique'
     capacite: 7
     cout_journalier: 2000.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 19
     nom: 'Biologie moléculaire'
     capacite: 9
     cout_journalier: 1900.00
-    stock: 100
+    minNbPers: 0
   - id_plateforme: 20
     nom: 'Génotypage'
     capacite: 6
     cout_journalier: 2400.00
-    stock: 100
+    minNbPers: 0
 
 # Insertion des données dans la table POSSEDER (70 insertions)
 POSSEDER:
@@ -1099,24 +1099,14 @@ CAMPAGNE:
 APPARTENIR:
   - id_campagne: 1
     id_plateforme: 1
-  - id_campagne: 1
-    id_plateforme: 12
   - id_campagne: 2
     id_plateforme: 1
-  - id_campagne: 2
-    id_plateforme: 5
   - id_campagne: 3
     id_plateforme: 13
-  - id_campagne: 3
-    id_plateforme: 19
-  - id_campagne: 3
-    id_plateforme: 6
   - id_campagne: 4
     id_plateforme: 4
   - id_campagne: 5
     id_plateforme: 5
-  - id_campagne: 5
-    id_plateforme: 9
   - id_campagne: 6
     id_plateforme: 6
   - id_campagne: 7
@@ -1129,8 +1119,6 @@ APPARTENIR:
     id_plateforme: 10
   - id_campagne: 11
     id_plateforme: 11
-  - id_campagne: 11
-    id_plateforme: 2
   - id_campagne: 12
     id_plateforme: 12
   - id_campagne: 13
@@ -1169,14 +1157,6 @@ APPARTENIR:
     id_plateforme: 16
   - id_campagne: 30
     id_plateforme: 17
-  - id_campagne: 10
-    id_plateforme: 1
-  - id_campagne: 15
-    id_plateforme: 1
-  - id_campagne: 20
-    id_plateforme: 1
-  - id_campagne: 25
-    id_plateforme: 12
 
 # Insertion des données dans la table MOBILISER (40 insertions)
 MOBILISER:
@@ -1200,7 +1180,7 @@ MOBILISER:
     id_campagne: 8
   - id_chercheur: 4
     id_campagne: 9
-  - id_chercheur: 11
+  - id_chercheur: 15
     id_campagne: 10
   - id_chercheur: 10
     id_campagne: 11
@@ -1226,7 +1206,7 @@ MOBILISER:
     id_campagne: 23
   - id_chercheur: 7
     id_campagne: 24
-  - id_chercheur: 27
+  - id_chercheur: 5
     id_campagne: 25
   - id_chercheur: 4
     id_campagne: 26
