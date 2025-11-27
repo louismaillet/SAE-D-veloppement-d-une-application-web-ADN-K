@@ -1,16 +1,199 @@
-from .app import app, db
-from flask import render_template, request, url_for, redirect, flash, session, g
+from .app import app
+from flask import abort, render_template, request, url_for, redirect, flash, session, g
+# Import des modèles de la base de données
+from .app import db, app
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel
+from sqlalchemy import or_, func, extract
 import logging as lg
-from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir
+from .forms import ConnexionForm
+from flask_login import login_user, logout_user, login_required, current_user
+from functools import wraps
+from collections import defaultdict
+from datetime import datetime
+import sys
+import os
 
+# Ajouter le dossier adn au path pour importer le module adn
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
+from adn import Adn, fichier_to_lst
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'admin':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def technique_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != 'technique':
+            flash("Vous n'avez pas les droits pour accéder à cette page.", "error")
+            return redirect(url_for('index'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/deconnexion/')
+def deconnexion():
+        return render_template("deconnexion.html")
+@app.route('/parametres/')
+def parametres():
+        return render_template("parametres.html")
+  
+  
 @app.route('/')
 @app.route('/index/')
 def index():
         return render_template("index.html")
 
 @app.route('/campagne/')
-def campagne():
-        return render_template("campagne.html")
+@app.route('/campagne/<int:id_campagne>')
+def campagne(id_campagne=2):
+        # Coordonnées approximatives pour les villes françaises
+        # Dans une vraie application, cela viendrait de la BDD ou d'une API de géocodage
+        lieux_coords = {
+            "Paris": [48.8566, 2.3522], "Lyon": [45.7640, 4.8357], "Marseille": [43.2965, 5.3698],
+            "Toulouse": [43.6047, 1.4442], "Nice": [43.7102, 7.2620], "Nantes": [47.2184, -1.5536],
+            "Strasbourg": [48.5734, 7.7521], "Montpellier": [43.6108, 3.8767], "Bordeaux": [44.8378, -0.5792],
+            "Lille": [50.6292, 3.0573], "Rennes": [48.1173, -1.6778], "Reims": [49.2583, 4.0317],
+            "Le Havre": [49.4944, 0.1079], "Saint-Étienne": [45.4397, 4.3872], "Toulon": [43.1242, 5.9280],
+            "Grenoble": [45.1885, 5.7245], "Dijon": [47.3220, 5.0415], "Angers": [47.4784, -0.5632],
+            "Nîmes": [43.8367, 4.3601], "Villeurbanne": [45.7719, 4.8902], "Le Mans": [48.0061, 0.1996],
+            "Aix-en-Provence": [43.5297, 5.4474], "Clermont-Ferrand": [45.7772, 3.0870], "Brest": [48.3904, -4.4861],
+            "Limoges": [45.8336, 1.2611], "Tours": [47.3941, 0.6848], "Amiens": [49.8941, 2.2958],
+            "Metz": [49.1193, 6.1757], "Besançon": [47.2378, 6.0241], "Perpignan": [42.6887, 2.8948]
+        }
+
+        # Dictionnaire pour mapper les habilitations à des icônes Font Awesome
+        icones_habilitations = {
+            'Manipulation génétique niveau 1': 'fa-dna',
+            'Manipulation génétique niveau 2': 'fa-dna',
+            'Biologie moléculaire': 'fa-atom',
+            'Microbiologie': 'fa-bacterium',
+            'Chimie organique': 'fa-flask',
+            'Bioinformatique': 'fa-laptop-code',
+            'Immunologie': 'fa-shield-virus',
+            'Virologie': 'fa-virus',
+            'Culture cellulaire': 'fa-vial',
+            'Spectroscopie': 'fa-wave-square',
+            'Chromatographie': 'fa-chart-bar',
+            'Microscopie électronique': 'fa-microscope',
+            'PCR et séquençage': 'fa-dna',
+            'Protéomique': 'fa-project-diagram',
+            'Génomique': 'fa-dna'
+        }
+
+        # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
+        campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
+        chercheurs_mobilises = campagne_selectionnee.mobiliser
+        
+        # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
+        tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
+
+        # Chercheurs déjà mobilisés pour cette campagne
+        chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
+        chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
+
+        # Préparer les données des plateformes pour la carte
+        toutes_les_plateformes = Plateforme.query.all()
+        plateformes_coords = []
+        for p in toutes_les_plateformes:
+            # Pour la démo, on assigne des coordonnées aléatoires dans la région de la Sologne
+            # Dans une vraie application, ces coordonnées viendraient de la base de données
+            plateformes_coords.append({
+                "id": p.idPlate,
+                "nom": p.nom,
+                "latitude": 47.1 + (p.idPlate % 8) * 0.1 + (hash(p.nom) % 100) / 1000.0,
+                "longitude": 1.2 + (p.idPlate % 15) * 0.1 + (hash(p.nom) % 100) / 1000.0,
+            })
+
+        # Récupérer toutes les campagnes existantes pour vérifier les dates de réservation
+        toutes_les_campagnes = Campagne.query.options(db.joinedload(Campagne.appartenir)).all()
+        campagnes_existantes = []
+        for c in toutes_les_campagnes:
+            # On ne prend que les campagnes qui ont une date de début et des plateformes
+            if c.date_debut and c.appartenir:
+                campagnes_existantes.append({
+                    'id_campagne': c.id_campagne,
+                    'date_debut': c.date_debut.isoformat(),
+                    'duree_jours': c.duree_jour,
+                    'plateformes': [{'id_plateforme': a.idPlate} for a in c.appartenir]
+                })
+
+
+        return render_template(
+                "campagne.html",
+                campagne_selectionnee=campagne_selectionnee,
+                chercheurs_mobilises=chercheurs_mobilises,
+                tous_les_chercheurs=tous_les_chercheurs,
+                chercheurs_disponibles=chercheurs_disponibles,
+                plateformes_coords=plateformes_coords,
+                icones_habilitations=icones_habilitations,
+                campagnes_existantes=campagnes_existantes
+        )
+
+@app.route('/campagne/creer', methods=['POST'])
+@login_required
+def creer_campagne():
+    from datetime import datetime
+    data = request.get_json()
+    campagne_id = data.get('campagne_id')
+    start_date_str = data.get('start_date')
+    end_date_str = data.get('end_date')
+    plateforme_id = data.get('plateforme_id')
+
+    if not all([campagne_id, start_date_str, end_date_str, plateforme_id]):
+        return {"success": False, "error": "Données manquantes"}, 400
+
+    try:
+        campagne = Campagne.query.get(campagne_id)
+        if not campagne:
+            return {"success": False, "error": "Campagne non trouvée"}, 404
+
+        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+
+        campagne.date_debut = start_date
+        campagne.duree_jours = (end_date - start_date).days + 1
+        campagne.statut = 'Planifiée'
+        campagne.idChercheurPatron = current_user.idChercheur
+
+        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
+        db.session.add(appartenance)
+
+        db.session.commit()
+        return {"success": True, "redirect_url": url_for('home_chercheur')}
+    except Exception as e:
+        db.session.rollback()
+        return {"success": False, "error": str(e)}, 500
+
+@app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
+@login_required
+def ajouter_chercheurs_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    # Gère l'ajout depuis une liste (getlist) ou un seul ajout (get)
+    ids_chercheurs_a_ajouter_list = request.form.getlist('chercheurs_a_ajouter')
+    id_chercheur_unique = request.form.get('chercheur_id')
+
+    if not ids_chercheurs_a_ajouter_list and not id_chercheur_unique:
+        flash("Veuillez sélectionner au moins un chercheur à ajouter.", "warning")
+        return redirect(url_for('campagne', id_campagne=id_campagne))
+
+    try:
+        chercheurs_ids = ids_chercheurs_a_ajouter_list + ([id_chercheur_unique] if id_chercheur_unique else [])
+        for chercheur_id in chercheurs_ids:
+            if chercheur_id: # S'assurer que l'ID n'est pas vide
+                mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
+                db.session.add(mobilisation)
+        db.session.commit()
+        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.lieu}.", "success")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
+
+    return redirect(url_for('campagne', id_campagne=id_campagne))
 
 from decimal import Decimal
 @app.route('/page-fouille/<int:id_campagne>')
@@ -73,71 +256,431 @@ def select_chercheur(id_campagne):
 
     return render_template("add_chercheur.html", campagne=campagne_info, compatible_chercheurs=compatible_chercheurs)
 
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    flash("Vous avez été déconnecté.", "success")
+    return redirect(url_for('connexion'))
 
-@app.route('/campagne/<int:id_campagne>/retirer-chercheur/<int:id_chercheur>', methods=['POST'])
-def retirer_chercheur(id_campagne, id_chercheur):
-    mobilisation = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
+@app.route('/inscription/', methods=['GET', 'POST'])
+def inscription():
+    if request.method == 'POST':
+        # --- LOGIQUE SIMPLIFIÉE ---
+        # 1. Récupérer les données directement depuis le formulaire
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        identifiant = request.form.get('identifiant')
+        mdp = request.form.get('mdp')
+        confirmation_mdp = request.form.get('confirmation_mdp')
+        tarif_horaire = request.form.get('tarif_horaire')
 
-    if mobilisation:
-        db.session.delete(mobilisation)
+        # 2. Validations manuelles simples
+        if not all([nom, prenom, identifiant, mdp, confirmation_mdp, tarif_horaire]):
+            flash("Tous les champs sont obligatoires.", "error")
+            return render_template("inscription.html")
+
+        if mdp != confirmation_mdp:
+            flash("Les mots de passe ne correspondent pas.", "error")
+            return render_template("inscription.html")
+
+        chercheur_existant = Chercheur.query.filter_by(identifiant=identifiant).first()
+        if chercheur_existant:
+            flash("Cet identifiant est déjà utilisé. Veuillez en choisir un autre.", "error")
+            return render_template("inscription.html")
+
+        # 3. Hachage du mot de passe et création
+        from hashlib import sha256
+        m = sha256()
+        m.update(mdp.encode())
+        mdp_hash = m.hexdigest()
+        from decimal import Decimal
+
+        try:
+            new_client = Chercheur(
+                prenom=prenom,
+                nom=nom,
+                identifiant=identifiant,
+                mot_de_passe=mdp_hash,
+                salaire_par_jour=Decimal(tarif_horaire),
+                role='chercheur'
+            )
+            db.session.add(new_client)
+            db.session.commit()
+            flash("Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.", "success")
+            return redirect(url_for('connexion'))
+        except Exception as e:
+            db.session.rollback()
+            flash(f"Une erreur est survenue lors de la création du compte : {e}", "error")
+            return render_template("inscription.html")
+
+    # Si la méthode est GET, on affiche simplement le formulaire
+    return render_template("inscription.html")
+
+@app.route('/home_chercheur/')
+def home_chercheur():
+    return render_template("home_chercheur.html",chercheur=current_user)
+
+@app.route('/home_admin/')
+def home_admin():
+    campagnes_en_planifie = Campagne.query.filter_by(statut="Planifiée").limit(5).all()
+
+    return render_template("home_admin.html", campagnes_en_planifie=campagnes_en_planifie)
+
+@app.route('/budget_mensuel/', methods=['GET', 'POST'])
+@admin_required
+def budget_mensuel():
+    if request.method == 'POST':
+        mois = request.form.get('mois')
+        annee = request.form.get('annee')
+        montant_budget = request.form.get('montant_budget')
+        
+        budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == int(mois),
+            extract('year', Campagne.date_debut) == int(annee),
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget_utilise = float(budget_utilise) if budget_utilise else 0.0
+
+        budget_existant = BudgetMensuel.query.filter_by(mois=int(mois), annee=int(annee)).first()
+        
+        if budget_existant:
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de modifier le budget à {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
+            budget_existant.montant_budget = float(montant_budget)
+            flash(f"Budget pour {mois}/{annee} mis à jour avec succès !", "success")
+        else:
+            if float(montant_budget) < budget_utilise:
+                flash(f"Erreur : Impossible de créer un budget de {montant_budget}€. Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€. Vous devez définir un budget supérieur ou égal au budget utilisé.", "danger")
+                return redirect(url_for('budget_mensuel'))
+            
+            nouveau_budget = BudgetMensuel(
+                mois=int(mois),
+                annee=int(annee),
+                montant_budget=float(montant_budget)
+            )
+            db.session.add(nouveau_budget)
+            flash(f"Budget pour {mois}/{annee} créé avec succès !", "success")
+        
         db.session.commit()
-        flash(f"Le chercheur a été retiré de la campagne.", "success")
-    else:
-        flash("Impossible de trouver le chercheur dans cette campagne.", "error")
+        return redirect(url_for('budget_mensuel'))
     
-    return redirect(url_for('page_fouille', id_campagne=id_campagne))
 
-@app.route('/page-fouille/<int:id_campagne>/add-chercheur/<int:id_chercheur>', methods=['POST'])
-def add_chercheur(id_campagne, id_chercheur):
-    mobilisation_existante = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
-    if mobilisation_existante:
-        flash("Ce chercheur est déjà dans la campagne.", "warning")
-        return redirect(url_for('page_fouille', id_campagne=id_campagne))
+    annee_selectionnee = request.args.get('annee_filtre', type=int)
+    query = BudgetMensuel.query
+    if annee_selectionnee:
+        query = query.filter_by(annee=annee_selectionnee)
+    budgets = query.order_by(BudgetMensuel.annee.desc(), BudgetMensuel.mois.desc()).all()
+    annees_disponibles = db.session.query(BudgetMensuel.annee).distinct().order_by(BudgetMensuel.annee.desc()).all()
+    annees_disponibles = [a[0] for a in annees_disponibles]
+    
+    # Pour chaque budget, calculer la somme des budgets des campagnes qui commencent ce mois
+    # (en excluant les campagnes avec statut "En attente")
+    for budget in budgets:
+        somme = db.session.query(func.sum(Campagne.budget)).filter(
+            extract('month', Campagne.date_debut) == budget.mois,
+            extract('year', Campagne.date_debut) == budget.annee,
+            Campagne.statut != 'En attente'
+        ).scalar()
+        budget.utilise = float(somme) if somme else 0.0
+    
+    current_year = datetime.now().year
+    return render_template("budget_mensuel.html", 
+                         budgets=budgets, 
+                         current_year=current_year,
+                         annees_disponibles=annees_disponibles,
+                         annee_selectionnee=annee_selectionnee)
 
-    nouvelle_mobilisation = Mobiliser(id_campagne=id_campagne, idChercheur=id_chercheur)
-    db.session.add(nouvelle_mobilisation)
-    db.session.commit()
-    flash("Le chercheur a été ajouté à la campagne.", "success")
-    return redirect(url_for('page_fouille', id_campagne=id_campagne))
+@app.route('/home_technique/')
+def home_technique():
+        return render_template("home_technique.html")
 
-from .forms import MaterielForm
-
-@app.route('/campagne/<int:id_campagne>/ajouter-materiel', methods=['GET', 'POST'])
-def ajouter_materiel(id_campagne):
-    campagne_info = Campagne.query.get(id_campagne)
-    if not campagne_info:
-        flash("Campagne non trouvée.", "error")
-        return redirect(url_for('index'))
-
-    form = MaterielForm()
-    if form.validate_on_submit():
-        nom_materiel = form.nomMat.data
-        prix_materiel = form.prix.data
-        durabilite_materiel = form.durabilite.data
-
-        # Crée un nouveau matériel
-        nouveau_materiel = Materiel(nomMat=nom_materiel, prix=prix_materiel, durabilite=durabilite_materiel)
-        db.session.add(nouveau_materiel)
-        db.session.flush()  # Pour obtenir l'ID du nouveau matériel
-
-        # Associe le nouveau matériel à la campagne
-        utilisation = Utiliser(id_campagne=id_campagne, idMat=nouveau_materiel.idMat)
-        db.session.add(utilisation)
-        
-        db.session.commit()
-        
-        flash("Le matériel a été ajouté et associé à la campagne.", "success")
-        return redirect(url_for('page_fouille', id_campagne=id_campagne))
-
-    return render_template('ajouter_materiel.html', campagne=campagne_info, form=form)
-
-@app.route('/campagne/<int:id_campagne>/retirer-materiel/<int:id_materiel>', methods=['POST'])
-def retirer_materiel(id_campagne, id_materiel):
-    utilisation = Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_materiel).first()
-    if utilisation:
-        db.session.delete(utilisation)
-        db.session.commit()
-        flash("Matériel retiré de la campagne.", "success")
+@app.route('/recherche-campagne/')
+def recherche_campagne():
+    search_term = request.args.get('rech')
+    if search_term:
+        lst_campagnes = db.session.query(Campagne).filter(
+            or_(
+                Campagne.nom.like(f'%{search_term}%'),
+                Campagne.lieu.like(f'%{search_term}%')
+            )
+        ).all()
+    
     else:
-        flash("Ce matériel n'est pas associé à la campagne.", "error")
-    return redirect(url_for('page_fouille', id_campagne=id_campagne))
+        lst_campagnes = db.session.query(Campagne).all()
+    filtre = request.args.get('tri')
+    if filtre == 'recent':
+        lst_campagnes.sort(key=lambda x: x.date_debut, reverse=False)
+    elif filtre == 'ancien':
+        lst_campagnes.sort(key=lambda x: x.date_debut,reverse=True)
+    return render_template("recherche_campagne.html", lst_campagnes=lst_campagnes, filtre=filtre)
+
+@app.route('/detail-campagne/<int:id_campagne>')
+def detail_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    return render_template('detail_campagne.html', campagne=campagne)
+
+@app.route('/campagnes/')
+def campagnes():
+        return render_template("campagnes.html")
+
+@app.route('/adn/')
+def adn():
+    return render_template("adn.html")
+
+@app.route('/televersement/', methods=['GET', 'POST'])
+@login_required
+def televersement():
+    from .forms import TeleversementForm
+    from .models import Echantillon, Obtenir
+    import os
+    from werkzeug.utils import secure_filename
+    
+    form = TeleversementForm()
+    
+    if form.validate_on_submit():
+        fichier = form.fichier_adn.data
+        filename = secure_filename(fichier.filename)
+    
+        if not filename.endswith('.adn'):
+            flash("Le fichier doit avoir l'extension .adn", "error")
+            return redirect(url_for('televersement'))
+        
+        upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+        os.makedirs(upload_folder, exist_ok=True)
+
+        filepath = os.path.join(upload_folder, filename)
+        fichier.save(filepath)
+        
+        nouvel_echantillon = Echantillon(
+            nom=form.nom.data,
+            nom_fichier_sequence=filename,
+            id_campagne=form.id_campagne.data
+        )
+        db.session.add(nouvel_echantillon)
+        db.session.commit()
+        obtenir = Obtenir(
+            idE=nouvel_echantillon.idE,
+            idChercheur=current_user.idChercheur
+        )
+        db.session.add(obtenir)
+        db.session.commit()
+        
+        flash(f"L'échantillon '{form.nom.data}' a été téléversé avec succès !", "success")
+        return redirect(url_for('televersement'))
+    
+    return render_template("televersement.html", form=form)
+
+
+@app.route('/gestion-habilitations/', methods=['GET', 'POST'])
+@technique_required
+def gestion_habilitations():
+    q = request.args.get('q', '').strip()
+    selected_id = request.args.get('id')
+    lst_chercheurs = []
+    if q:
+        lst_chercheurs = Chercheur.query.filter(
+            or_(
+                Chercheur.nom.ilike(f"%{q}%"),
+                Chercheur.prenom.ilike(f"%{q}%"),
+                Chercheur.identifiant.ilike(f"%{q}%")
+            )
+        ).order_by(Chercheur.nom).all()
+    chercheur = None
+    toutes_habilitations = Habilitation.query.order_by(Habilitation.types).all()
+    habilitations_possedees_ids = []
+    if request.method == 'POST':
+        chercheur_id = request.form.get('chercheur_id')
+        if not chercheur_id:
+            flash("Aucun chercheur sélectionné.", 'error')
+            return redirect(url_for('gestion_habilitations'))
+        chercheur = Chercheur.query.get(int(chercheur_id))
+        if not chercheur:
+            flash("Chercheur introuvable.", 'error')
+            return redirect(url_for('gestion_habilitations'))
+        selected_h = request.form.getlist('habilitations')
+        db.session.query(Posseder).filter_by(idChercheur=chercheur.idChercheur).delete()
+        for hid in selected_h:
+            try:
+                h_id = int(hid)
+            except ValueError:
+                continue
+            newp = Posseder(idChercheur=chercheur.idChercheur, idH=h_id)
+            db.session.add(newp)
+        db.session.commit()
+        flash(f"Habilitations mises à jour pour {chercheur.prenom} {chercheur.nom}.", 'success')
+        return redirect(url_for('gestion_habilitations', id=chercheur.idChercheur))
+    if selected_id:
+        chercheur = Chercheur.query.get(int(selected_id))
+        if chercheur:
+            habilitations_possedees_ids = [p.idH for p in chercheur.posseder]
+    return render_template('gestion_habilitations.html',
+                           lst_chercheurs=lst_chercheurs,
+                           chercheur=chercheur,
+                           toutes_habilitations=toutes_habilitations,
+                           habilitations_possedees_ids=habilitations_possedees_ids,
+                           q=q)
+
+
+
+@app.route('/campagne-a-validee/')
+def campagne_validee():
+    mois_trad = {
+    1: "Janvier", 2: "Février", 3: "Mars", 4: "Avril", 5: "Mai", 6: "Juin",
+    7: "Juillet", 8: "Août", 9: "Septembre", 10: "Octobre", 11: "Novembre", 12: "Décembre"
+}
+
+    campagnes = Campagne.query.filter_by(statut="En attente").all()
+
+    campagnes_par_mois = defaultdict(list)
+    budget_utilise_par_mois = defaultdict(float)
+
+    for campagne in campagnes:
+        if campagne.date_debut:
+            mois_int = campagne.date_debut.month
+            annee = campagne.date_debut.year
+
+            # Trad
+            mois_en_francais = mois_trad.get(mois_int, "Mois Inconnu")
+            mois_annee = f"{mois_en_francais} {annee}"  
+
+            campagnes_par_mois[mois_annee].append(campagne)
+
+            mois = campagne.date_debut.month
+            annee = campagne.date_debut.year
+            
+            budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+                extract('month', Campagne.date_debut) == mois,
+                extract('year', Campagne.date_debut) == annee,
+                Campagne.statut == "Validee"
+            ).scalar() or 0
+            
+            budget_utilise_par_mois[mois_annee] = float(budget_utilise)
+
+    budgets_mensuels = {}
+    for mois_annee, campagnes_list in campagnes_par_mois.items():
+        if campagnes_list:
+            mois = campagnes_list[0].date_debut.month
+            annee = campagnes_list[0].date_debut.year
+            
+            budget_mensuel = BudgetMensuel.query.filter_by(mois=mois, annee=annee).first()
+            if budget_mensuel:
+                budgets_mensuels[mois_annee] = float(budget_mensuel.montant_budget)
+            else:
+                budgets_mensuels[mois_annee] = 0  
+
+    return render_template(
+        "campagne_a_validee.html",
+        campagnes_par_mois=campagnes_par_mois,
+        budget_utilise_par_mois=budget_utilise_par_mois,
+        budgets_mensuels=budgets_mensuels
+
+    )
+
+@app.route('/campagne/<int:id_campagne>/changer-statut', methods=['POST'])
+def changer_statut_campagne(id_campagne):
+    campagne = Campagne.query.get(id_campagne)
+
+    mois = campagne.date_debut.month
+    annee = campagne.date_debut.year
+
+    budget_utilise = db.session.query(func.sum(Campagne.budget)).filter(
+        extract('month', Campagne.date_debut) == mois,
+        extract('year', Campagne.date_debut) == annee,
+        Campagne.statut == "Validee"
+    ).scalar() or 0
+
+    budget_mensuel = db.session.query(BudgetMensuel).filter_by(mois=mois, annee=annee).first()
+
+    if not budget_mensuel:
+        return redirect(url_for('.campagne_validee'))
+
+    if budget_utilise + campagne.budget > budget_mensuel.montant_budget:
+        return redirect(url_for('.campagne_validee'))
+
+    campagne.statut = "Validee"
+    db.session.commit()
+    return redirect(url_for('.campagne_validee'))
+
+@app.route('/comparaison_adn/', methods=['GET', 'POST'])
+@login_required
+def comparaison_adn():
+    echantillons = Echantillon.query.all()
+    
+    resultat = None
+    echantillon1 = None
+    echantillon2 = None
+    
+    if request.method == 'POST':
+        id_ech1 = request.form.get('echantillon1')
+        id_ech2 = request.form.get('echantillon2')
+        
+        if not id_ech1 or not id_ech2:
+            flash("Veuillez sélectionner deux échantillons.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        if id_ech1 == id_ech2:
+            flash("Veuillez sélectionner deux échantillons différents.", "danger")
+            return redirect(url_for('comparaison_adn'))
+        
+        echantillon1 = Echantillon.query.get_or_404(int(id_ech1))
+        echantillon2 = Echantillon.query.get_or_404(int(id_ech2))
+        
+        try:
+            upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+            fichier1 = os.path.join(upload_folder, echantillon1.nom_fichier_sequence)
+            fichier2 = os.path.join(upload_folder, echantillon2.nom_fichier_sequence)
+            
+            if not os.path.exists(fichier1):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon1.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            if not os.path.exists(fichier2):
+                flash(f"Fichier ADN introuvable pour l'échantillon {echantillon2.nom}", "danger")
+                return redirect(url_for('comparaison_adn'))
+            
+            sequence1 = fichier_to_lst(fichier1)
+            sequence2 = fichier_to_lst(fichier2)
+            MAX_LENGTH = 10000
+            taille_complete1 = len(sequence1)
+            taille_complete2 = len(sequence2)
+            
+            if len(sequence1) > MAX_LENGTH or len(sequence2) > MAX_LENGTH:
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                distance_lev = Adn.distance_naif(adn1, adn2)
+                methode_calcul = "naïve (alignement direct)"
+            else:
+                adn1 = Adn(len(sequence1))
+                adn1.sequence = sequence1
+                adn2 = Adn(len(sequence2))
+                adn2.sequence = sequence2
+                distance_lev = Adn.distance_levenshtein(adn1, adn2)
+                methode_calcul = "Levenshtein (édition)"
+            
+            max_len = max(taille_complete1, taille_complete2)
+            similarite = ((max_len - distance_lev) / max_len * 100) if max_len > 0 else 0
+            resultat = {
+                'distance_levenshtein': distance_lev,
+                'similarite': similarite,
+                'taille1': taille_complete1,
+                'taille2': taille_complete2,
+                'diff_taille': abs(taille_complete1 - taille_complete2),
+                'sequence1_preview': ''.join(sequence1[:100]),
+                'sequence2_preview': ''.join(sequence2[:100]),
+                'methode': methode_calcul
+            }
+            
+        except Exception as e:
+            flash(f"Erreur lors de la comparaison : {str(e)}", "danger")
+            return redirect(url_for('comparaison_adn'))
+    
+    return render_template("comparaison_adn.html", 
+                         echantillons=echantillons,
+                         resultat=resultat,
+                         echantillon1=echantillon1,
+                         echantillon2=echantillon2)

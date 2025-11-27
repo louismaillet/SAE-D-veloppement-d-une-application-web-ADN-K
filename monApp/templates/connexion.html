@@ -1,0 +1,44 @@
+
+<title>Connexion | Laboratoire de Paléontologie</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> 
+    <div class="login-container">
+        
+        <div class="form-section">
+            <div class="logo-header">
+                <img src="/static/images/logo_index.png" alt="Logo Laboratoire de Paléontologie" class="logo-icon">
+                <div class="logo-text">
+                    <p class="main-title">Laboratoire de Paléontologie</p>
+                    <p class="subtitle">UNIVERSITÉ D'ORLÉANS</p>
+                </div>
+            </div>
+
+            <form method="post" action="{{ url_for('connexion') }}">
+                        {{ form.hidden_tag() }}
+                        {% if error %}
+                            <div class="field-errors">{{ error }}</div>
+                        {% endif %}
+        
+                        <div class="login-form-group">
+                            {{ form.identifiant.label }}
+                            {{ form.identifiant(class="login-form-input", placeholder="Votre identifiant") }}
+                            {% if form.identifiant.errors %}
+                                <div class="field-errors">{{ form.identifiant.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="login-form-group">
+                            {{ form.mot_de_passe.label }}
+                            {{ form.mot_de_passe(class="login-form-input", placeholder="Votre mot de passe") }}
+                            {% if form.mot_de_passe.errors %}
+                                <div class="field-errors">{{ form.mot_de_passe.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+        
+                        <button type="submit" class="login-form-button">Se connecter</button>
+                    </form>
+        </div>
+        <div class="visual-section">
+            </div>
+
+    </div>

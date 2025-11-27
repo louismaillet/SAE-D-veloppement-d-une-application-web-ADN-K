@@ -1,452 +1,235 @@
-/* Variables de Couleur */
-:root {
-    --bg-color-light: #f3f5f6;
-    --bg-color-dark: #e8ecee;
-    --primary-color: #2e5c6a; /* Couleur du texte principal et icônes */
-    --secondary-color: #a4b2b6; /* Couleur de la grille de fond et des séparateurs */
-    --card-color: #ffffff;
-    --shadow-color: rgba(0, 0, 0, 0.05);
-    --hover-bg: #e0e5e8;
+
+        :root {
+            --background-color: #f4f7f6;
+            --card-background: #ffffff;
+            --primary-text-color: #333;
+            --secondary-text-color: #666;
+            --accent-color: #007bff;
+            --accent-hover-color: #0056b3;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 8px rgba(0,0,0,0.05);
+            --border-radius: 8px;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+            gap: 24px;
+            padding: 24px;
+            background-color: var(--background-color);
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            color: var(--primary-text-color);
+        }
+
+        .calendar-card { grid-column: 1 / 5; }
+        .site-info-wrapper { grid-column: 5 / 9; }
+        .map-wrapper { grid-column: 9 / 13; grid-row: 1 / 3; }
+        .team-list-card { grid-column: 1 / 9; }
+        .action-wrapper { grid-column: 9 / 13; }
+
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        #month-year { font-size: 1.2rem; font-weight: 600; }
+        .calendar-nav .nav-button { background: none; border: 1px solid var(--border-color); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; transition: background-color 0.2s; }
+        .calendar-nav .nav-button:hover { background-color: #f0f0f0; }
+        .calendar-card table { width: 100%; border-collapse: collapse; }
+        .calendar-card th, .calendar-card td { text-align: center; padding: 0.75rem 0.5rem; }
+        .calendar-card td { cursor: pointer; border-radius: 50%; }
+        .calendar-card td:not(.inactive):hover { background-color: #eaf4ff; }
+        .calendar-card .inactive { color: #ccc; }
+        .calendar-card .start-date, .calendar-card .end-date { background-color: var(--accent-color); color: white; }
+        .calendar-card .in-range { background-color: #d4e8ff; }
+
+        .site-info-card { display: flex; gap: 20px; align-items: center; }
+        .site-image { width: 120px; height: 120px; object-fit: cover; border-radius: var(--border-radius); }
+        .site-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
+        .location, .researcher-profile { display: flex; align-items: center; gap: 8px; color: var(--secondary-text-color); }
+        .researcher-photo { width: 30px; height: 30px; border-radius: 50%; }
+
+        .team-list-card { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-height: 400px; overflow-y: auto; }
+        .team-member { display: flex; align-items: center; gap: 12px; background-color: #f9f9f9; padding: 10px; border-radius: 6px; border: 1px solid #eee; }
+        .profile-photo { width: 40px; height: 40px; border-radius: 50%; }
+        .name { flex-grow: 1; font-weight: 500; }
+        .icon-badge { color: var(--secondary-text-color); }
+        .btn-secondary { background-color: #e9ecef; border: 1px solid #ced4da; color: #495057; padding: 5px 10px; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; }
+        .btn-secondary:hover { background-color: #d8dde2; }
+
+        .map-wrapper { display: flex; flex-direction: column; gap: 24px; }
+        #map { flex-grow: 1; border-radius: var(--border-radius); min-height: 300px; }
+        .action-wrapper { display: flex; flex-direction: column; gap: 24px; }
+        #plateformes-selectionnees-card h4 { margin-top: 0; margin-bottom: 8px; font-size: 1rem; }
+        #plateforme-selectionnee-nom { font-weight: 600; color: var(--accent-color); }
+        .btn-campaign { width: 100%; background-color: var(--accent-color); color: white; border: none; padding: 15px; font-size: 1.1rem; font-weight: 600; border-radius: var(--border-radius); cursor: pointer; transition: background-color 0.2s; }
+        .btn-campaign:hover { background-color: var(--accent-hover-color); }
+        .btn-choose-plateforme { background-color: var(--accent-color); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+
+        @media (max-width: 1200px) {
+            .calendar-card { grid-column: 1 / 6; }
+            .site-info-wrapper { grid-column: 6 / 13; }
+            .map-wrapper { grid-column: 1 / 13; grid-row: 3 / 4; }
+            .team-list-card { grid-column: 1 / 13; }
+            .action-wrapper { grid-column: 1 / 13; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            .calendar-card, .site-info-wrapper, .map-wrapper, .team-list-card, .action-wrapper {
+                grid-column: 1 / -1;
+                grid-row: auto;
+            }
+            .site-info-card { flex-direction: column; text-align: center; }
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas:
+                "calendar calendar map map"
+                "controls controls map map"
+                "affected affected available available"
+                "actions actions available available";
+            gap: 20px;
+            padding: 20px;
+        }
+        .calendar-card { grid-area: calendar; }
+        .control-panel-card { grid-area: controls; }
+        .map-wrapper { grid-area: map; display: flex; flex-direction: column; gap: 1rem; }
+        .team-list-card.affected { grid-area: affected; }
+        .team-list-card.available { grid-area: available; }
+        #btn-creer-campagne { grid-area: actions; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .modal-actions {
+            margin-top: 20px;
+        }
+        .modal-actions .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #plateformes-list-card {
+            margin-top: 1rem;
+            padding: 0;
+        }
+        #plateformes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+        #plateformes-list li {
+            padding: 12px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-left 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        #plateformes-list li:last-child {
+            border-bottom: none;
+        }
+        #plateformes-list li:hover {
+            background-color: #f9f9f9;
+        }
+        #plateformes-list li.selected {
+            background-color: #e8f0fe;
+            border-left: 4px solid #4a80e8;
+            font-weight: 600;
+        }
+
+        .researcher-list-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        #search-chercheur {
+            width: calc(100% - 24px); margin: 0 12px 12px 12px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        .researcher-scroll-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 0 12px;
+        }
+        .researcher-scroll-list .team-member {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        #btn-creer-campagne.btn-primary {
+            background-color: #4a80e8;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #btn-creer-campagne.btn-primary:hover {
+            background-color: #3c6ad6;
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+        }
+
+        .calendar-card td.booked {
+    background-color: #e9ecef;
+    color: #adb5bd;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+.calendar-card td.booked:hover {
+    background-color: #e9ecef;
 }
 
-/* Base et Conteneur */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-color-dark);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-}
-
-.dashboard-container {
-    width: 90%;
-    max-width: 1200px;
-    background-color: var(--bg-color-light);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px var(--shadow-color);
-    padding: 30px;
-    margin: 40px 0;
-}
-
-/* Composant de Carte Général */
-.card {
-    background-color: var(--card-color);
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: 0 4px 10px var(--shadow-color);
-    display: flex;
-    flex-direction: column;
-}
-
-/* 1. Barre de Navigation Supérieure */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 30px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--primary-color);
-}
-
-.logo i {
-    font-size: 24px;
-    padding: 8px;
-    background-color: var(--hover-bg);
-    border-radius: 50%;
-}
-
-.logo span {
-    font-size: 0.8em;
-    color: var(--secondary-color);
-}
-
-.main-nav {
-    display: flex;
-    gap: 40px;
-}
-
-.nav-item {
-    text-decoration: none;
-    color: var(--secondary-color);
-    font-weight: 500;
-    padding: 5px 10px;
-    transition: color 0.3s;
-}
-
-.nav-item.active {
-    color: var(--primary-color);
-    font-weight: bold;
-    border-bottom: 2px solid var(--primary-color);
-}
-
-.user-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.icon {
-    font-size: 1.2em;
-    color: var(--secondary-color);
-}
-
-/* Avatars (simulés) */
-.avatar-sm, .avatar-md, .avatar-xs {
-    border-radius: 50%;
-    background-color: var(--secondary-color);
-    /* Couleurs pour simuler des personnes différentes */
-    background-image: linear-gradient(135deg, #a4b2b6 0%, #7e8c90 100%); 
-}
-
-.avatar-sm {
-    width: 30px;
-    height: 30px;
-}
-.avatar-xs {
-    width: 20px;
-    height: 20px;
-}
-
-
-/* 2. Contenu Principal du Tableau de Bord (Grille) */
-.dashboard-content {
-    display: grid;
-    gap: 20px;
-    /* Définition de la grille: 2 colonnes principales à gauche, 1 colonne pour les cartes à droite */
-    grid-template-areas:
-        "calendar map site"
-        "users map site-placeholder"; /* J'ajoute un placeholder pour la zone libre en bas à droite */
-    grid-template-columns: 1fr 1.2fr 1fr;
-}
-
-/* Attribution des Zones de Grille */
-.calendar-card { grid-area: calendar; }
-.map-card { grid-area: map; }
-.excavation-site-card { grid-area: site; }
-.user-list-card { grid-area: users; }
-.upload-area { grid-area: site-placeholder; }
-
-/* 2.1. Bloc Calendrier */
-.calendar-card {
-    position: relative;
-    padding-top: 50px; /* Espace pour le titre et les flèches */
-}
-
-.calendar-card h3 {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    margin: 0;
-    color: var(--primary-color);
-}
-
-.calendar-header {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    display: flex;
-    gap: 10px;
-}
-
-.calendar-header .arrow {
-    background-color: var(--hover-bg);
-    padding: 5px 8px;
-    border-radius: 8px;
-    color: var(--secondary-color);
-    cursor: pointer;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    font-size: 0.9em;
-}
-
-.day-label {
-    color: var(--secondary-color);
-    padding: 10px 0;
-    font-weight: bold;
-}
-
-.day-num {
-    color: var(--primary-color);
-    padding: 10px 0;
-    margin: 2px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.day-num:hover:not(.empty):not(.selected-day) {
-    background-color: var(--hover-bg);
-}
-
-.day-num.empty {
-    color: var(--secondary-color);
-    opacity: 0.4;
-    cursor: default;
-}
-
-.day-num.active-day {
-    color: #4CAF50; /* Vert pour l'exemple */
-    font-weight: bold;
-}
-
-.day-num.selected-day {
-    background-color: var(--primary-color);
-    color: var(--card-color);
-    font-weight: bold;
-}
-
-/* 2.2. Bloc Carte de France */
-.map-card {
-    padding: 0; /* Pas de padding pour cette carte pour maximiser l'espace */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.france-map-placeholder {
-    width: 80%;
-    height: 80%;
-    /* Simuler la forme de la carte avec une couleur de fond */
-    background-color: #333333; 
-    position: relative;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.location-pin {
-    position: absolute;
-    top: 25%; /* Position approximative dans le centre-ouest de la France */
-    left: 45%;
-    font-size: 2em;
-    color: #f04e4e; /* Rouge pour le marqueur */
-    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
-}
-
-/* 2.3. Bloc Site de Fouille */
-.excavation-site-card {
-    padding: 10px;
-    overflow: hidden; /* Pour contenir l'image et le texte */
-}
-
-.site-image-placeholder {
-    height: 150px; /* Hauteur de l'image */
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="#a4b2b6"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="20" fill="white">Site</text></svg>');
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
-
-.site-title {
-    font-weight: bold;
-    color: var(--primary-color);
-    margin: 0;
-    line-height: 1.2;
-}
-
-.location-details {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 10px 0;
-    font-size: 0.9em;
-    color: var(--secondary-color);
-}
-
-.location-icon {
-    color: var(--secondary-color);
-}
-
-.site-manager {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 15px;
-    font-size: 0.9em;
-    color: var(--primary-color);
-}
-
-/* Bouton Choisir */
-.btn-choose {
-    background-color: var(--primary-color);
-    color: var(--card-color);
-    border: none;
-    padding: 10px 0;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
-}
-
-.btn-choose:hover {
-    background-color: #3f7b8c;
-}
-
-/* 2.4. Bloc Liste des Utilisateurs */
-.user-list-card {
-    padding: 20px 30px;
-}
-
-.user-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.user-item {
-    display: flex;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--hover-bg);
-}
-
-.user-item:last-child {
-    border-bottom: none;
-}
-
-.avatar-md {
-    width: 40px;
-    height: 40px;
-    margin-right: 15px;
-    /* Couleurs spécifiques pour les avatars (simulées) */
-    background-image: linear-gradient(45deg, #6c7a89 0%, #404b57 100%);
-}
-
-.user-2 {
-    background-image: linear-gradient(45deg, #a46473 0%, #874955 100%);
-}
-.user-3 {
-    background-image: linear-gradient(45deg, #5c9c9b 0%, #3e6a6a 100%);
-}
-
-.user-name {
-    flex-grow: 1;
-    font-weight: bold;
-    color: var(--primary-color); 
-    margin: 0;
-}
-
-.icon-user {
-    color: var(--secondary-color);
-    font-size: 1.2em;
-    padding: 5px;
-    border: 1px solid var(--hover-bg);
-    border-radius: 50%;
-    margin-right: 15px;
-}
-
-/* Bouton Ajouter */
-.btn-add {
-    background: none;
-    border: 1px solid var(--secondary-color);
-    color: var(--secondary-color);
-    padding: 5px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.8em;
-    transition: all 0.2s;
-}
-
-.btn-add:hover {
-    background-color: var(--secondary-color);
-    color: var(--card-color);
-}
-
-
-/* 2.5. Bloc Téléverser et Créer Campagne */
-.upload-area {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-end; /* Aligner le bouton "Créer campagne" à droite */
-}
-
-.upload-card {
-    width: 100%;
-    height: 200px;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--bg-color-light); /* Couleur de fond légèrement plus claire que le container principal */
-    border: 2px dashed var(--secondary-color);
-    cursor: pointer;
-}
-
-.upload-icon {
-    font-size: 3em;
-    color: var(--secondary-color);
-    margin-bottom: 5px;
-}
-
-.upload-card p {
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
-/* Bouton Créer Campagne */
-.btn-create-campaign {
-    background-color: var(--primary-color);
-    color: var(--card-color);
-    border: none;
-    padding: 15px 30px;
-    border-radius: 15px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1.1em;
-    transition: background-color 0.3s;
-}
-
-.btn-create-campaign:hover {
-    background-color: #3f7b8c;
-}
-
-/* Ajustements pour les petits écrans (Responsivité de base) */
-@media (max-width: 1000px) {
-    .dashboard-content {
-        grid-template-areas:
-            "calendar calendar"
-            "map map"
-            "site users"
-            "site-placeholder users";
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .main-nav {
-        gap: 20px;
-    }
-}
-
-@media (max-width: 600px) {
-    .dashboard-container {
-        padding: 15px;
-    }
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .main-nav {
-        gap: 10px;
-    }
-    .dashboard-content {
-        grid-template-areas:
-            "calendar"
-            "map"
-            "site"
-            "users"
-            "site-placeholder";
-        grid-template-columns: 1fr;
-    }
+.calendar-card .start-date.booked, .calendar-card .end-date.booked, .calendar-card .in-range.booked {
+    background-color: #e9ecef !important;
 }

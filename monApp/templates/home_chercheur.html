@@ -1,0 +1,42 @@
+{% extends "base_chercheur.html" %}
+
+{% block title %}<title>Chercheur</title>{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home_chercheur.css') }}">
+{% endblock %}
+
+{% block main %}
+
+<div class="home-chercheur-container">
+    <div class="home-chercheur-content">
+
+        <section class="action-cards">
+            <article class="card action-card">
+                <a href="{{ url_for('campagne') }}" class="card-link">
+                    <h3>PLANIFIER UNE NOUVELLE CAMPAGNE</h3>
+                    <p>Décider période, participants, plate-forme et lieu.</p>
+                    <span class="btn">Planifier</span>
+                </a>
+            </article>
+
+            <article class="card action-card">
+                <a href="{{ url_for('televersement') }}" class="card-link">
+                    <h3>TÉLÉVERSER SÉQUENCES OBTENUES</h3>
+                    <p>Charger les fichiers séquences d'ADN après une fouille.</p>
+                    <span class="btn">Téléverser</span>
+                </a>
+            </article>
+
+            <article class="card action-card">
+                <a href="{{ url_for('comparaison_adn') }}" class="card-link">
+                    <h3>COMPARER DES ÉCHANTILLONS D'ADN</h3>
+                    <p>Accéder aux outils algorithmiques pour l'analyse.</p>
+                    <span class="btn">Analyser</span>
+                </a>
+            </article>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

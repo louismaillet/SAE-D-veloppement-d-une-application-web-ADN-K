@@ -41,202 +41,366 @@ CHERCHEUR:
     nom: 'Dupont'
     prenom: 'Marie'
     tarif_horaire: 450.00
+    identifiant: 'user1'
+    mdp: 'pwd1'
+    role: 'chercheur'
   - id_chercheur: 2
     nom: 'Martin'
     prenom: 'Jean'
     tarif_horaire: 520.00
+    identifiant: 'user2'
+    mdp: 'pwd2'
+    role: 'chercheur'
   - id_chercheur: 3
     nom: 'Bernard'
     prenom: 'Sophie'
     tarif_horaire: 380.00
+    identifiant: 'user3'
+    mdp: 'pwd3'
+    role: 'chercheur'
   - id_chercheur: 4
     nom: 'Dubois'
     prenom: 'Pierre'
     tarif_horaire: 490.00
+    identifiant: 'user4'
+    mdp: 'pwd4'
+    role: 'chercheur'
   - id_chercheur: 5
     nom: 'Thomas'
     prenom: 'Julie'
     tarif_horaire: 410.00
+    identifiant: 'user5'
+    mdp: 'pwd5'
+    role: 'chercheur'
   - id_chercheur: 6
     nom: 'Robert'
     prenom: 'Marc'
     tarif_horaire: 550.00
+    identifiant: 'user6'
+    mdp: 'pwd6'
+    role: 'chercheur'
   - id_chercheur: 7
     nom: 'Petit'
     prenom: 'Anne'
     tarif_horaire: 420.00
+    identifiant: 'user7'
+    mdp: 'pwd7'
+    role: 'chercheur'
   - id_chercheur: 8
     nom: 'Richard'
     prenom: 'Paul'
     tarif_horaire: 480.00
+    identifiant: 'user8'
+    mdp: 'pwd8'
+    role: 'chercheur'
   - id_chercheur: 9
     nom: 'Durand'
     prenom: 'Claire'
     tarif_horaire: 390.00
+    identifiant: 'user9'
+    mdp: 'pwd9'
+    role: 'chercheur'
   - id_chercheur: 10
     nom: 'Leroy'
     prenom: 'François'
     tarif_horaire: 530.00
+    identifiant: 'user10'
+    mdp: 'pwd10'
+    role: 'chercheur'
   - id_chercheur: 11
     nom: 'Moreau'
     prenom: 'Isabelle'
     tarif_horaire: 460.00
+    identifiant: 'user11'
+    mdp: 'pwd11'
+    role: 'chercheur'
   - id_chercheur: 12
     nom: 'Simon'
     prenom: 'Michel'
     tarif_horaire: 500.00
+    identifiant: 'user12'
+    mdp: 'pwd12'
+    role: 'chercheur'
   - id_chercheur: 13
     nom: 'Laurent'
     prenom: 'Catherine'
     tarif_horaire: 370.00
+    identifiant: 'user13'
+    mdp: 'pwd13'
+    role: 'chercheur'
   - id_chercheur: 14
     nom: 'Lefebvre'
     prenom: 'Nicolas'
     tarif_horaire: 510.00
+    identifiant: 'user14'
+    mdp: 'pwd14'
+    role: 'chercheur'
   - id_chercheur: 15
     nom: 'Michel'
     prenom: 'Sandrine'
     tarif_horaire: 440.00
+    identifiant: 'user15'
+    mdp: 'pwd15'
+    role: 'chercheur'
   - id_chercheur: 16
     nom: 'Garcia'
     prenom: 'David'
     tarif_horaire: 470.00
+    identifiant: 'user16'
+    mdp: 'pwd16'
+    role: 'chercheur'
   - id_chercheur: 17
     nom: 'David'
     prenom: 'Nathalie'
     tarif_horaire: 400.00
+    identifiant: 'user17'
+    mdp: 'pwd17'
+    role: 'chercheur'
   - id_chercheur: 18
     nom: 'Bertrand'
     prenom: 'Olivier'
     tarif_horaire: 490.00
+    identifiant: 'user18'
+    mdp: 'pwd18'
+    role: 'chercheur'
   - id_chercheur: 19
     nom: 'Roux'
     prenom: 'Émilie'
     tarif_horaire: 430.00
+    identifiant: 'user19'
+    mdp: 'pwd19'
+    role: 'chercheur'
   - id_chercheur: 20
     nom: 'Vincent'
     prenom: 'Thomas'
     tarif_horaire: 520.00
+    identifiant: 'user20'
+    mdp: 'pwd20'
+    role: 'chercheur'
   - id_chercheur: 21
     nom: 'Fournier'
     prenom: 'Laure'
     tarif_horaire: 380.00
+    identifiant: 'user21'
+    mdp: 'pwd21'
+    role: 'chercheur'
   - id_chercheur: 22
     nom: 'Morel'
     prenom: 'Julien'
     tarif_horaire: 460.00
+    identifiant: 'user22'
+    mdp: 'pwd22'
+    role: 'chercheur'
   - id_chercheur: 23
     nom: 'Girard'
     prenom: 'Valérie'
     tarif_horaire: 410.00
+    identifiant: 'user23'
+    mdp: 'pwd23'
+    role: 'chercheur'
   - id_chercheur: 24
     nom: 'Andre'
     prenom: 'Philippe'
     tarif_horaire: 540.00
+    identifiant: 'user24'
+    mdp: 'pwd24'
+    role: 'chercheur'
   - id_chercheur: 25
     nom: 'Mercier'
     prenom: 'Caroline'
     tarif_horaire: 450.00
+    identifiant: 'user25'
+    mdp: 'pwd25'
+    role: 'chercheur'
   - id_chercheur: 26
     nom: 'Blanc'
     prenom: 'Stéphane'
     tarif_horaire: 480.00
+    identifiant: 'user26'
+    mdp: 'pwd26'
+    role: 'chercheur'
   - id_chercheur: 27
     nom: 'Guerin'
     prenom: 'Martine'
     tarif_horaire: 420.00
+    identifiant: 'user27'
+    mdp: 'pwd27'
+    role: 'chercheur'
   - id_chercheur: 28
     nom: 'Boyer'
     prenom: 'Laurent'
     tarif_horaire: 500.00
+    identifiant: 'user28'
+    mdp: 'pwd28'
+    role: 'chercheur'
   - id_chercheur: 29
     nom: 'Garnier'
     prenom: 'Sylvie'
     tarif_horaire: 390.00
+    identifiant: 'user29'
+    mdp: 'pwd29'
+    role: 'chercheur'
   - id_chercheur: 30
     nom: 'Chevalier'
     prenom: 'Patrick'
     tarif_horaire: 530.00
+    identifiant: 'user30'
+    mdp: 'pwd30'
+    role: 'chercheur'
   - id_chercheur: 31
     nom: 'Fabre'
     prenom: 'Monique'
     tarif_horaire: 440.00
+    identifiant: 'user31'
+    mdp: 'pwd31'
+    role: 'chercheur'
   - id_chercheur: 32
     nom: 'Rousseau'
     prenom: 'Christian'
     tarif_horaire: 470.00
+    identifiant: 'user32'
+    mdp: 'pwd32'
+    role: 'chercheur'
   - id_chercheur: 33
     nom: 'Henry'
     prenom: 'Brigitte'
     tarif_horaire: 400.00
+    identifiant: 'user33'
+    mdp: 'pwd33'
+    role: 'chercheur'
   - id_chercheur: 34
     nom: 'Duval'
     prenom: 'Alain'
     tarif_horaire: 510.00
+    identifiant: 'user34'
+    mdp: 'pwd34'
+    role: 'chercheur'
   - id_chercheur: 35
     nom: 'Lefevre'
     prenom: 'Christiane'
     tarif_horaire: 380.00
+    identifiant: 'user35'
+    mdp: 'pwd35'
+    role: 'chercheur'
   - id_chercheur: 36
     nom: 'Bonnet'
     prenom: 'Bruno'
     tarif_horaire: 490.00
+    identifiant: 'user36'
+    mdp: 'pwd36'
+    role: 'chercheur'
   - id_chercheur: 37
     nom: 'Fontaine'
     prenom: 'Francine'
     tarif_horaire: 420.00
+    identifiant: 'user37'
+    mdp: 'pwd37'
+    role: 'chercheur'
   - id_chercheur: 38
     nom: 'Roussel'
     prenom: 'Georges'
     tarif_horaire: 460.00
+    identifiant: 'user38'
+    mdp: 'pwd38'
+    role: 'chercheur'
   - id_chercheur: 39
     nom: 'Lemoine'
     prenom: 'Hélène'
     tarif_horaire: 430.00
+    identifiant: 'user39'
+    mdp: 'pwd39'
+    role: 'chercheur'
   - id_chercheur: 40
     nom: 'Robin'
     prenom: 'Henri'
     tarif_horaire: 520.00
+    identifiant: 'user40'
+    mdp: 'pwd40'
+    role: 'chercheur'
   - id_chercheur: 41
     nom: 'Barbier'
     prenom: 'Jacqueline'
     tarif_horaire: 390.00
+    identifiant: 'user41'
+    mdp: 'pwd41'
+    role: 'chercheur'
   - id_chercheur: 42
     nom: 'Arnaud'
     prenom: 'Jacques'
     tarif_horaire: 500.00
+    identifiant: 'user42'
+    mdp: 'pwd42'
+    role: 'chercheur'
   - id_chercheur: 43
     nom: 'Martinez'
     prenom: 'Jeanne'
     tarif_horaire: 410.00
+    identifiant: 'user43'
+    mdp: 'pwd43'
+    role: 'chercheur'
   - id_chercheur: 44
     nom: 'Gerard'
     prenom: 'Louis'
     tarif_horaire: 530.00
+    identifiant: 'user44'
+    mdp: 'pwd44'
+    role: 'chercheur'
   - id_chercheur: 45
     nom: 'Clement'
     prenom: 'Madeleine'
     tarif_horaire: 440.00
+    identifiant: 'user45'
+    mdp: 'pwd45'
+    role: 'chercheur'
   - id_chercheur: 46
     nom: 'Gauthier'
     prenom: 'Marcel'
     tarif_horaire: 480.00
+    identifiant: 'user46'
+    mdp: 'pwd46'
+    role: 'chercheur'
   - id_chercheur: 47
     nom: 'Perrin'
     prenom: 'Marguerite'
     tarif_horaire: 400.00
+    identifiant: 'user47'
+    mdp: 'pwd47'
+    role: 'chercheur'
   - id_chercheur: 48
     nom: 'Renard'
     prenom: 'Maurice'
     tarif_horaire: 510.00
+    identifiant: 'user48'
+    mdp: 'pwd48'
+    role: 'chercheur'
   - id_chercheur: 49
     nom: 'Roy'
     prenom: 'Michèle'
     tarif_horaire: 420.00
+    identifiant: 'user49'
+    mdp: 'pwd49'
+    role: 'chercheur'
   - id_chercheur: 50
     nom: 'Colin'
     prenom: 'Pierre'
     tarif_horaire: 490.00
+    identifiant: 'user50'
+    mdp: 'pwd50'
+    role: 'chercheur'
+  - id_chercheur: 51
+    nom: 'Akhemkham'
+    prenom: 'Mehdi'
+    tarif_horaire: 490.00
+    identifiant: 'admin'
+    mdp: 'admin'
+    role: 'admin'
+  - id_chercheur: 52
+    nom: 'Maillet'
+    prenom: 'Louis'
+    tarif_horaire: 490.00
+    identifiant: 'louis'
+    mdp: 'louis'
+    role: 'technique'
 
 # Insertion des données dans la table PLATEFORME (20 insertions)
 PLATEFORME:
@@ -486,7 +650,7 @@ POSSEDER:
 REQUERIR:
   - id_habilitation: 1
     id_plateforme: 1
-  - id_habilitation: 2
+  - id_habilitation: 3
     id_plateforme: 1
   - id_habilitation: 13
     id_plateforme: 1
@@ -545,269 +709,391 @@ REQUERIR:
   - id_habilitation: 4
     id_plateforme: 16
 
+# Ajout d'entrées REQUERIR pour la plateforme 20 (plus d'habilitations requises)
+  - id_habilitation: 1
+    id_plateforme: 20
+  - id_habilitation: 2
+    id_plateforme: 20
+  - id_habilitation: 3
+    id_plateforme: 20
+  - id_habilitation: 4
+    id_plateforme: 20
+  - id_habilitation: 5
+    id_plateforme: 20
+  - id_habilitation: 6
+    id_plateforme: 20
+  - id_habilitation: 7
+    id_plateforme: 20
+  - id_habilitation: 8
+    id_plateforme: 20
+  - id_habilitation: 9
+    id_plateforme: 20
+  - id_habilitation: 10
+    id_plateforme: 20
+  - id_habilitation: 11
+    id_plateforme: 20
+  - id_habilitation: 12
+    id_plateforme: 20
+  - id_habilitation: 13
+    id_plateforme: 20
+  - id_habilitation: 14
+    id_plateforme: 20
+  - id_habilitation: 15
+    id_plateforme: 20
+
 # Insertion des données dans BUDGET_MENSUEL (12 insertions)
 BUDGET_MENSUEL:
   - id_budget: 1
     mois: 1
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 2
     mois: 2
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 3
     mois: 3
     annee: 2025
-    montant: 160000.00
+    montant: 250000.00
   - id_budget: 4
     mois: 4
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
   - id_budget: 5
     mois: 5
     annee: 2025
-    montant: 170000.00
+    montant: 250000.00
   - id_budget: 6
     mois: 6
     annee: 2025
-    montant: 145000.00
+    montant: 250000.00
   - id_budget: 7
     mois: 7
     annee: 2025
-    montant: 135000.00
+    montant: 250000.00
   - id_budget: 8
     mois: 8
     annee: 2025
-    montant: 140000.00
+    montant: 250000.00
   - id_budget: 9
     mois: 9
     annee: 2025
-    montant: 165000.00
+    montant: 250000.00
   - id_budget: 10
     mois: 10
     annee: 2025
-    montant: 175000.00
+    montant: 250000.00
   - id_budget: 11
     mois: 11
     annee: 2025
-    montant: 150000.00
+    montant: 250000.00
   - id_budget: 12
     mois: 12
     annee: 2025
-    montant: 155000.00
+    montant: 250000.00
 
 # Insertion des données dans la table CAMPAGNE (30 insertions)
 CAMPAGNE:
   - id_campagne: 1
+    nom: 'Exploration Urbaine'
     date_debut: '2025-01-15'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Paris'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 6
   - id_campagne: 2
+    nom: 'Analyse Climatique'
     date_debut: '2025-01-25'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Lyon'
-    id_chercheur_responsable: 10
+    statut: 'Validee'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 10
   - id_campagne: 3
+    nom: 'Suivi Côtier'
     date_debut: '2025-02-05'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Marseille'
-    id_chercheur_responsable: 12
+    statut: 'Validee'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 4
+    nom: 'Écosystème Fluvial'
     date_debut: '2025-02-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Toulouse'
-    id_chercheur_responsable: 14
+    statut: 'Validee'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 5
+    nom: 'Étude de la Faune'
     date_debut: '2025-03-01'
-    duree_jours: 20
+    duree_jour: 20
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Nice'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 6
   - id_campagne: 6
+    nom: 'Observation Astronomique'
     date_debut: '2025-03-15'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Nantes'
-    id_chercheur_responsable: 18
+    statut: 'Validee'
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 18
   - id_campagne: 7
+    nom: 'Inventaire Forestier'
     date_debut: '2025-04-01'
-    duree_jours: 18
+    duree_jour: 18
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Strasbourg'
-    id_chercheur_responsable: 20
+    statut: 'Validee'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 20
   - id_campagne: 8
+    nom: 'Étude des Sols'
     date_debut: '2025-04-10'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Montpellier'
-    id_chercheur_responsable: 24
+    statut: 'Validee'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 24
   - id_campagne: 9
+    nom: 'Suivi Migratoire'
     date_debut: '2025-05-05'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Bordeaux'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 6
   - id_campagne: 10
+    nom: 'Étude Hydrologique'
     date_debut: '2025-05-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Lille'
-    id_chercheur_responsable: 10
+    statut: 'Validee'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 10
   - id_campagne: 11
+    nom: 'Observation des Oiseaux'
     date_debut: '2025-06-01'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Rennes'
-    id_chercheur_responsable: 28
+    statut: 'Validee'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 28
   - id_campagne: 12
+    nom: 'Analyse Géologique'
     date_debut: '2025-06-15'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Reims'
-    id_chercheur_responsable: 30
+    statut: 'Validee'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 30
   - id_campagne: 13
+    nom: 'Suivi des Marées'
     date_debut: '2025-07-01'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Le Havre'
-    id_chercheur_responsable: 12
+    statut: 'Validee'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 14
+    nom: 'Étude de la Biodiversité'
     date_debut: '2025-07-10'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Saint-Étienne'
-    id_chercheur_responsable: 14
+    statut: 'Validee'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 15
+    nom: 'Recherche Marine'
     date_debut: '2025-08-05'
-    duree_jours: 17
+    duree_jour: 17
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Toulon'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 6
   - id_campagne: 16
+    nom: 'Cartographie des Montagnes'
     date_debut: '2025-08-20'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Grenoble'
-    id_chercheur_responsable: 18
+    statut: 'Validee'
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 18
   - id_campagne: 17
+    nom: 'Analyse Urbaine'
     date_debut: '2025-09-01'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Dijon'
-    id_chercheur_responsable: 20
+    statut: 'Validee'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 20
   - id_campagne: 18
+    nom: 'Étude des Rivières'
     date_debut: '2025-09-15'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Angers'
-    id_chercheur_responsable: 24
+    statut: 'Validee'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 24
   - id_campagne: 19
+    nom: 'Observation Faunique'
     date_debut: '2025-10-01'
-    duree_jours: 16
+    duree_jour: 16
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Nîmes'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 6
   - id_campagne: 20
+    nom: 'Analyse du Climat'
     date_debut: '2025-10-10'
-    duree_jours: 8
+    duree_jour: 8
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Villeurbanne'
-    id_chercheur_responsable: 10
+    statut: 'En attente'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 10
   - id_campagne: 21
+    nom: 'Suivi Écologique'
     date_debut: '2025-11-01'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Le Mans'
-    id_chercheur_responsable: 28
+    statut: 'En attente'
+    lieu: 'Romorantin-Lanthenay'
+    latitude: 47.3583
+    longitude: 1.7683
+    idChercheurPatron: 28
   - id_campagne: 22
+    nom: 'Étude Botanique'
     date_debut: '2025-11-15'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Aix-en-Provence'
-    id_chercheur_responsable: 30
+    statut: 'En attente'
+    lieu: 'Lamotte-Beuvron'
+    latitude: 47.5986
+    longitude: 2.0253
+    idChercheurPatron: 30
   - id_campagne: 23
+    nom: 'Cartographie Urbaine'
     date_debut: '2025-12-01'
-    duree_jours: 15
+    duree_jour: 15
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Clermont-Ferrand'
-    id_chercheur_responsable: 12
+    statut: 'En attente'
+    lieu: 'Salbris'
+    latitude: 47.4269
+    longitude: 2.0514
+    idChercheurPatron: 12
   - id_campagne: 24
+    nom: 'Suivi Forestier'
     date_debut: '2025-12-10'
-    duree_jours: 9
+    duree_jour: 9
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Brest'
-    id_chercheur_responsable: 14
+    statut: 'Validee'
+    lieu: 'Aubigny-sur-Nère'
+    latitude: 47.4908
+    longitude: 2.4414
+    idChercheurPatron: 14
   - id_campagne: 25
+    nom: 'Étude Limousine'
     date_debut: '2025-01-25'
-    duree_jours: 10
+    duree_jour: 10
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Limoges'
-    id_chercheur_responsable: 18
+    statut: 'Validee'
+    lieu: 'La Ferté-Saint-Aubin'
+    latitude: 47.7194
+    longitude: 1.9414
+    idChercheurPatron: 18
   - id_campagne: 26
+    nom: 'Recherche Tourangelle'
     date_debut: '2025-02-20'
-    duree_jours: 12
+    duree_jour: 12
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Tours'
-    id_chercheur_responsable: 20
+    statut: 'En attente'
+    lieu: 'Chambord'
+    latitude: 47.6150
+    longitude: 1.5172
+    idChercheurPatron: 20
   - id_campagne: 27
+    nom: 'Observation Amiénoise'
     date_debut: '2025-03-20'
-    duree_jours: 14
+    duree_jour: 14
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Amiens'
-    id_chercheur_responsable: 24
+    statut: 'Validee'
+    lieu: 'Cheverny'
+    latitude: 47.5003
+    longitude: 1.4581
+    idChercheurPatron: 24
   - id_campagne: 28
+    nom: 'Étude Messine'
     date_debut: '2025-04-25'
-    duree_jours: 11
+    duree_jour: 11
     budget: 0.0
-    statut: 'Terminée'
-    lieu: 'Metz'
-    id_chercheur_responsable: 6
+    statut: 'Validee'
+    lieu: 'Bracieux'
+    latitude: 47.5508
+    longitude: 1.5386
+    idChercheurPatron: 6
   - id_campagne: 29
+    nom: 'Analyse Jurassienne'
     date_debut: '2025-05-25'
-    duree_jours: 13
+    duree_jour: 13
     budget: 0.0
-    statut: 'En cours'
-    lieu: 'Besançon'
-    id_chercheur_responsable: 10
+    statut: 'Validee'
+    lieu: 'Neung-sur-Beuvron'
+    latitude: 47.5314
+    longitude: 1.7892
+    idChercheurPatron: 10
   - id_campagne: 30
-    date_debut: '2025-06-25'
-    duree_jours: 10
+    nom: 'Observation Catalane'
+    date_debut: '2026-06-25'
+    duree_jour: 10
     budget: 0.0
-    statut: 'Planifiée'
-    lieu: 'Perpignan'
-    id_chercheur_responsable: 28
+    statut: 'Validee'
+    lieu: 'Nouan-le-Fuzelier'
+    latitude: 47.5361
+    longitude: 2.0369
+    idChercheurPatron: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)
 APPARTENIR:
@@ -1158,97 +1444,124 @@ UTILISER:
 # Insertion des données dans la table ECHANTILLON (30 insertions)
 ECHANTILLON:
   - id_echantillon: 1
-    fichier_sequence: 'seq_001.fasta'
-    id_campagne: 1
-  - id_echantillon: 31
-    fichier_sequence: 'seq_001.fasta'
+    nom_fichier: 'seq_001.fasta'
+    nom: 'Echantillon 001'
     id_campagne: 1
   - id_echantillon: 2
-    fichier_sequence: 'seq_002.fasta'
+    nom_fichier: 'seq_002.fasta'
+    nom: 'Echantillon 002'
     id_campagne: 2
   - id_echantillon: 3
-    fichier_sequence: 'seq_003.fasta'
+    nom_fichier: 'seq_003.fasta'
+    nom: 'Echantillon 003'
     id_campagne: 3
   - id_echantillon: 4
-    fichier_sequence: 'seq_004.fasta'
+    nom_fichier: 'seq_004.fasta'
+    nom: 'Echantillon 004'
     id_campagne: 4
   - id_echantillon: 5
-    fichier_sequence: 'seq_005.fasta'
+    nom_fichier: 'seq_005.fasta'
+    nom: 'Echantillon 005'
     id_campagne: 5
   - id_echantillon: 6
-    fichier_sequence: 'seq_006.fasta'
+    nom_fichier: 'seq_006.fasta'
+    nom: 'Echantillon 006'
     id_campagne: 6
   - id_echantillon: 7
-    fichier_sequence: 'seq_007.fasta'
+    nom_fichier: 'seq_007.fasta'
+    nom: 'Echantillon 007'
     id_campagne: 7
   - id_echantillon: 8
-    fichier_sequence: 'seq_008.fasta'
+    nom_fichier: 'seq_008.fasta'
+    nom: 'Echantillon 008'
     id_campagne: 8
   - id_echantillon: 9
-    fichier_sequence: 'seq_009.fasta'
+    nom_fichier: 'seq_009.fasta'
+    nom: 'Echantillon 009'
     id_campagne: 9
   - id_echantillon: 10
-    fichier_sequence: 'seq_010.fasta'
+    nom_fichier: 'seq_010.fasta'
+    nom: 'Echantillon 010'
     id_campagne: 10
   - id_echantillon: 11
-    fichier_sequence: 'seq_011.fasta'
+    nom_fichier: 'seq_011.fasta'
+    nom: 'Echantillon 011'
     id_campagne: 11
   - id_echantillon: 12
-    fichier_sequence: 'seq_012.fasta'
+    nom_fichier: 'seq_012.fasta'
+    nom: 'Echantillon 012'
     id_campagne: 12
   - id_echantillon: 13
-    fichier_sequence: 'seq_013.fasta'
+    nom_fichier: 'seq_013.fasta'
+    nom: 'Echantillon 013'
     id_campagne: 13
   - id_echantillon: 14
-    fichier_sequence: 'seq_014.fasta'
+    nom_fichier: 'seq_014.fasta'
+    nom: 'Echantillon 014'
     id_campagne: 14
   - id_echantillon: 15
-    fichier_sequence: 'seq_015.fasta'
+    nom_fichier: 'seq_015.fasta'
+    nom: 'Echantillon 015'
     id_campagne: 15
   - id_echantillon: 16
-    fichier_sequence: 'seq_016.fasta'
+    nom_fichier: 'seq_016.fasta'
+    nom: 'Echantillon 016'
     id_campagne: 16
   - id_echantillon: 17
-    fichier_sequence: 'seq_017.fasta'
+    nom_fichier: 'seq_017.fasta'
+    nom: 'Echantillon 017'
     id_campagne: 17
   - id_echantillon: 18
-    fichier_sequence: 'seq_018.fasta'
+    nom_fichier: 'seq_018.fasta'
+    nom: 'Echantillon 018'
     id_campagne: 18
   - id_echantillon: 19
-    fichier_sequence: 'seq_019.fasta'
+    nom_fichier: 'seq_019.fasta'
+    nom: 'Echantillon 019'
     id_campagne: 19
   - id_echantillon: 20
-    fichier_sequence: 'seq_020.fasta'
+    nom_fichier: 'seq_020.fasta'
+    nom: 'Echantillon 020'
     id_campagne: 20
   - id_echantillon: 21
-    fichier_sequence: 'seq_021.fasta'
+    nom_fichier: 'seq_021.fasta'
+    nom: 'Echantillon 021'
     id_campagne: 21
   - id_echantillon: 22
-    fichier_sequence: 'seq_022.fasta'
+    nom_fichier: 'seq_022.fasta'
+    nom: 'Echantillon 022'
     id_campagne: 22
   - id_echantillon: 23
-    fichier_sequence: 'seq_023.fasta'
+    nom_fichier: 'seq_023.fasta'
+    nom: 'Echantillon 023'
     id_campagne: 23
   - id_echantillon: 24
-    fichier_sequence: 'seq_024.fasta'
+    nom_fichier: 'seq_024.fasta'
+    nom: 'Echantillon 024'
     id_campagne: 24
   - id_echantillon: 25
-    fichier_sequence: 'seq_025.fasta'
+    nom_fichier: 'seq_025.fasta'
+    nom: 'Echantillon 025'
     id_campagne: 25
   - id_echantillon: 26
-    fichier_sequence: 'seq_026.fasta'
+    nom_fichier: 'seq_026.fasta'
+    nom: 'Echantillon 026'
     id_campagne: 26
   - id_echantillon: 27
-    fichier_sequence: 'seq_027.fasta'
+    nom_fichier: 'seq_027.fasta'
+    nom: 'Echantillon 027'
     id_campagne: 27
   - id_echantillon: 28
-    fichier_sequence: 'seq_028.fasta'
+    nom_fichier: 'seq_028.fasta'
+    nom: 'Echantillon 028'
     id_campagne: 28
   - id_echantillon: 29
-    fichier_sequence: 'seq_029.fasta'
+    nom_fichier: 'seq_029.fasta'
+    nom: 'Echantillon 029'
     id_campagne: 29
   - id_echantillon: 30
-    fichier_sequence: 'seq_030.fasta'
+    nom_fichier: 'seq_030.fasta'
+    nom: 'Echantillon 030'
     id_campagne: 30
 
 # Insertion des données dans la table OBTENIR (50 insertions)

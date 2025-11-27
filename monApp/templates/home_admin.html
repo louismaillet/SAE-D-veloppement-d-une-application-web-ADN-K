@@ -1,0 +1,53 @@
+{% extends "base_admin.html" %}
+
+{% block title %}<title>Home Admin</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_admin.css') }}">
+{% endblock %}
+
+{% block main %}
+
+<div class="home-admin-container">
+    <div class="home-admin-content">
+
+        <section class="action-cards">
+            <article class="card">
+                <a class="card-link" href="{{ url_for('campagne_validee') }}">
+                    <h3>CAMPAGNES À VALIDER ✅</h3>
+                    <p>Accède à la liste des campagnes planifiées par les chercheurs en attente d'approbation finale.</p>
+                    <div><span class="btn" style="margin-top:0.75rem;">Voir</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('budget_mensuel') }}">
+                    <h3>FIXER LE BUDGET MENSUEL 💰</h3>
+                    <p>Lance le formulaire pour définir la limite budgétaire pour le mois prochain.</p>
+                    <small class="small-muted">Objectif : Assurer la contrainte budgétaire.</small>
+                    <div><span class="btn" style="margin-top:0.75rem;">Fixer</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="#">
+                    <h3>MAINTENANCE À VALIDER 🛠️</h3>
+                    <p>Accède à la liste des opérations de maintenance proposées par le personnel technique.</p>
+                    <small class="small-muted">Objectif : Permettre la validation des opérations.</small>
+                    <div><span class="btn" style="margin-top:0.75rem;">Valider</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="#">
+                    <h3>CHANGEMENTS À APPROUVER ⚙️</h3>
+                    <p>Liste des modifications récentes du personnel ou du matériel (ajout matériel, habilitation).</p>
+                    <small class="small-muted">Objectif : Gérer l'enregistrement des changements.</small>
+                    <div><span class="btn" style="margin-top:0.75rem;">Gérer</span></div>
+                </a>
+            </article>
+        </section>
+    </div>
+</div>
+
+{% endblock %}
