@@ -1,3 +1,4 @@
+from hashlib import sha256
 from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session
 # Import des modèles de la base de données
@@ -151,8 +152,13 @@ def creer_campagne():
 
         campagne.date_debut = start_date
         campagne.duree_jours = (end_date - start_date).days + 1
-        campagne.statut = 'Planifiée'
+        campagne.statut = 'En attente'
         campagne.idChercheurPatron = current_user.idChercheur
+
+        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
+        if relation_existante:
+            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
+
 
         appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
@@ -648,3 +654,39 @@ def comparaison_adn():
                          resultat=resultat,
                          echantillon1=echantillon1,
                          echantillon2=echantillon2)
+
+
+
+@app.route('/ajoute-technique', methods=['GET', 'POST'])
+@admin_required
+def ajoute_technique():
+    if request.method == 'POST':
+        identifiant = request.form.get('identifiant')
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        mdp = request.form.get('mdp')
+        tarif_horaire = request.form.get('tarif_horaire')
+    
+        try:
+            m = sha256()
+            m.update(mdp.encode())
+            hashed = m.hexdigest()
+            nouveau_technique = Chercheur(
+                nom=nom,
+                prenom=prenom,
+                identifiant=identifiant,
+                mot_de_passe=hashed,
+                role='technique',
+                salaire_par_jour=float(tarif_horaire) 
+            )
+            
+            db.session.add(nouveau_technique)
+            db.session.commit()
+            
+            return redirect(url_for('home_admin'))
+
+        except Exception:
+            db.session.rollback()
+            flash(f"Erreur lors de l'ajout du personnel technique.{ Exception }", "danger")
+        
+    return render_template('ajoute_technique.html')
