@@ -2,7 +2,7 @@ from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session, g
 # Import des modèles de la base de données
 from .app import db, app
-from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -35,18 +35,30 @@ def technique_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-@app.route('/deconnexion/')
-def deconnexion():
-        return render_template("deconnexion.html")
-@app.route('/parametres/')
-def parametres():
-        return render_template("parametres.html")
-  
   
 @app.route('/')
-@app.route('/index/')
-def index():
-        return render_template("index.html")
+@app.route('/connexion/', methods=['GET', 'POST'])
+def connexion():
+    lg.warning('connexion à la page de connexion')
+    form = ConnexionForm()
+    client = None
+    if not form.is_submitted():
+        form.next.data = request.args.get('next')
+    elif form.validate_on_submit():
+        client = form.get_authenticated_client()
+        if client:
+            login_user(client)
+            match client.role:
+                case 'admin':
+                    home_url = "home_admin"
+                case 'chercheur':
+                    home_url = "home_chercheur"
+                case 'technique':
+                    home_url = "home_technique"
+            next = url_for(home_url)
+            return redirect(next)
+    return render_template("connexion.html", form=form)
+
 
 @app.route('/campagne/')
 @app.route('/campagne/<int:id_campagne>')
