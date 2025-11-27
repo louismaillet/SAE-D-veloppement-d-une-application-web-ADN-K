@@ -72,7 +72,7 @@ def campagne(id_campagne=None):
             campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
         else:
             # Mode création : on crée un objet Campagne vide pour le template
-            campagne_selectionnee = Campagne(nom="Nouvelle Campagne", lieu="À définir")
+            campagne_selectionnee = Campagne(nom="Nouvelle Campagne")
 
         chercheurs_mobilises = campagne_selectionnee.mobiliser
         
@@ -99,17 +99,19 @@ def campagne(id_campagne=None):
 @login_required
 def creer_campagne():
     from datetime import datetime
-    campagne_id = request.form.get('campagne_id') # On utilise l'ID pour récupérer les infos
+    lg.warning('Entrée dans creer_campagne — méthode appelée')
+    lg.warning(f'Request.form keys: {list(request.form.keys())}')
+    for key, value in request.form.items():
+        lg.warning(f'Form data - {key}: {value}')
     nom_campagne = request.form.get('nom_campagne') # Nom de la campagne
-    lieu_campagne = request.form.get('lieu_campagne') # Lieu de la campagne
     start_date_str = request.form.get('start_date')
     end_date_str = request.form.get('end_date')
     plateforme_id = request.form.get('plateforme_id')
-    chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
+    #chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
 
-    if not all([nom_campagne, lieu_campagne, start_date_str, end_date_str, plateforme_id]):
-        flash("Données manquantes pour créer la campagne.", "error")
-        return redirect(url_for('campagne'))
+    #if not all([nom_campagne, start_date_str, end_date_str, plateforme_id]):
+    #    flash("Données manquantes pour créer la campagne.", "error")
+    #    return redirect(url_for('campagne'))
 
     try:
         start_date = datetime.fromisoformat(start_date_str).date()
@@ -118,27 +120,27 @@ def creer_campagne():
         # Création d'une nouvelle campagne, sans toucher à une existante
         nouvelle_campagne = Campagne(
             nom=nom_campagne,
-            lieu=lieu_campagne,
             date_debut=start_date,
             duree_jour=(end_date - start_date).days + 1,
-            statut='En attente',  # Le statut par défaut est 'En attente'
+            statut="En attente",  # Le statut par défaut est 'En attente'
             idChercheurPatron=current_user.idChercheur,
             budget=0  # Le budget est initialisé à 0 et sera calculé par les triggers
         )
         db.session.add(nouvelle_campagne)
         # On doit faire un "flush" pour que nouvelle_campagne.id_campagne soit disponible
-        db.session.flush()
+        db.session.commit()
 
         appartenance = Appartenir(id_campagne=nouvelle_campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
+        db.session.commit()
 
         # Ajout des chercheurs sélectionnés
-        for chercheur_id in chercheurs_a_ajouter_ids:
-            mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
-            db.session.add(mobilisation)
+        #for chercheur_id in chercheurs_a_ajouter_ids:
+        #    mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
+        #    db.session.add(mobilisation)
 
-        db.session.commit()
-        flash("Campagne créée/mise à jour avec succès !", "success")
+        lg.warning(f"Campagne '{nom_campagne}' créée avec succès par l'utilisateur {current_user.identifiant}.")
+        flash("Campagne créée avec succès !", "success")
         return redirect(url_for('home_chercheur'))
     except Exception as e:
         db.session.rollback()
@@ -164,7 +166,7 @@ def ajouter_chercheurs_campagne(id_campagne):
                 mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
                 db.session.add(mobilisation)
         db.session.commit()
-        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.lieu}.", "success")
+        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.nom}.", "success")
     except Exception as e:
         db.session.rollback()
         flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
@@ -422,8 +424,7 @@ def recherche_campagne():
     if search_term:
         lst_campagnes = db.session.query(Campagne).filter(
             or_(
-                Campagne.nom.like(f'%{search_term}%'),
-                Campagne.lieu.like(f'%{search_term}%')
+                Campagne.nom.like(f'%{search_term}%')
             )
         ).all()
     

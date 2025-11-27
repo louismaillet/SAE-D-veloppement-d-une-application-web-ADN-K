@@ -406,161 +406,101 @@ CHERCHEUR:
 PLATEFORME:
   - id_plateforme: 1
     nom: 'Séquençage NGS'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     capacite: 8
     cout_journalier: 3500.00
     stock: 100
   - id_plateforme: 2
     nom: 'Microscopie confocale'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     capacite: 4
     cout_journalier: 2200.00
     stock: 100
   - id_plateforme: 3
     nom: 'Cytométrie flux'
-    lieu: 'Lamotte-Beuvron'
-    latitude: 47.5986
-    longitude: 2.0253
     capacite: 5
     cout_journalier: 1800.00
     stock: 100
   - id_plateforme: 4
     nom: 'Protéomique'
-    lieu: 'Aubigny-sur-Nère'
-    latitude: 47.4908
-    longitude: 2.4414
     capacite: 6
     cout_journalier: 2800.00
     stock: 100
   - id_plateforme: 5
     nom: 'Génomique fonctionnelle'
-    lieu: 'Lamotte-Beuvron'
-    latitude: 47.5986
-    longitude: 2.0253
     capacite: 7
     cout_journalier: 3200.00
     stock: 100
   - id_plateforme: 6
     nom: 'Culture cellulaire L2'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     capacite: 10
     cout_journalier: 1500.00
     stock: 100
   - id_plateforme: 7
     nom: 'Bioinformatique'
-    lieu: 'Cheverny'
-    latitude: 47.5003
-    longitude: 1.4581
     capacite: 12
     cout_journalier: 2500.00
     stock: 100
   - id_plateforme: 8
     nom: 'Spectrométrie masse'
-    lieu: 'Bracieux'
-    latitude: 47.5508
-    longitude: 1.5386
     capacite: 5
     cout_journalier: 3800.00
     stock: 100
   - id_plateforme: 9
     nom: 'RMN 600MHz'
-    lieu: 'La Ferté-Saint-Aubin'
-    latitude: 47.7194
-    longitude: 1.9414
     capacite: 3
     cout_journalier: 4200.00
     stock: 100
   - id_plateforme: 10
     nom: 'Cristallographie'
-    lieu: 'Nouan-le-Fuzelier'
-    latitude: 47.5361
-    longitude: 2.0369
     capacite: 4
     cout_journalier: 2900.00
     stock: 100
   - id_plateforme: 11
     nom: 'Imagerie cellulaire'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     capacite: 6
     cout_journalier: 2100.00
     stock: 100
   - id_plateforme: 12
     nom: 'PCR temps réel'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     capacite: 8
     cout_journalier: 1600.00
     stock: 100
   - id_plateforme: 13
     nom: 'Western blot'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     capacite: 5
     cout_journalier: 1200.00
     stock: 100
   - id_plateforme: 14
     nom: 'ELISA automatisé'
-    lieu: 'Aubigny-sur-Nère'
-    latitude: 47.4908
-    longitude: 2.4414
     capacite: 4
     cout_journalier: 1400.00
     stock: 100
   - id_plateforme: 15
     nom: 'Chromatographie HPLC'
-    lieu: 'La Ferté-Saint-Aubin'
-    latitude: 47.7194
-    longitude: 1.9414
     capacite: 6
     cout_journalier: 2600.00
     stock: 100
   - id_plateforme: 16
     nom: 'Microbiologie L3'
-    lieu: 'Chambord'
-    latitude: 47.6150
-    longitude: 1.5172
     capacite: 8
     cout_journalier: 3000.00
     stock: 100
   - id_plateforme: 17
     nom: 'Animalerie'
-    lieu: 'Cheverny'
-    latitude: 47.5003
-    longitude: 1.4581
     capacite: 15
     cout_journalier: 2300.00
     stock: 100
   - id_plateforme: 18
     nom: 'Chimie analytique'
-    lieu: 'Bracieux'
-    latitude: 47.5508
-    longitude: 1.5386
     capacite: 7
     cout_journalier: 2000.00
     stock: 100
   - id_plateforme: 19
     nom: 'Biologie moléculaire'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     capacite: 9
     cout_journalier: 1900.00
     stock: 100
   - id_plateforme: 20
     nom: 'Génotypage'
-    lieu: 'Nouan-le-Fuzelier'
-    latitude: 47.5361
-    longitude: 2.0369
     capacite: 6
     cout_journalier: 2400.00
     stock: 100
@@ -860,7 +800,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Romorantin-Lanthenay'
     idChercheurPatron: 6
   - id_campagne: 2
     nom: 'Analyse Climatique'
@@ -868,7 +807,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Lamotte-Beuvron'
     idChercheurPatron: 10
   - id_campagne: 3
     nom: 'Suivi Côtier'
@@ -876,7 +814,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Salbris'
     idChercheurPatron: 12
   - id_campagne: 4
     nom: 'Écosystème Fluvial'
@@ -884,7 +821,6 @@ CAMPAGNE:
     duree_jour: 8
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
     idChercheurPatron: 14
   - id_campagne: 5
     nom: 'Étude de la Faune'
@@ -892,7 +828,6 @@ CAMPAGNE:
     duree_jour: 20
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
     idChercheurPatron: 6
   - id_campagne: 6
     nom: 'Observation Astronomique'
@@ -900,7 +835,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Chambord'
     idChercheurPatron: 18
   - id_campagne: 7
     nom: 'Inventaire Forestier'
@@ -908,7 +842,6 @@ CAMPAGNE:
     duree_jour: 18
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
     idChercheurPatron: 20
   - id_campagne: 8
     nom: 'Étude des Sols'
@@ -916,7 +849,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
     idChercheurPatron: 24
   - id_campagne: 9
     nom: 'Suivi Migratoire'
@@ -924,7 +856,6 @@ CAMPAGNE:
     duree_jour: 16
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
     idChercheurPatron: 6
   - id_campagne: 10
     nom: 'Étude Hydrologique'
@@ -932,7 +863,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Nouan-le-Fuzelier'
     idChercheurPatron: 10
   - id_campagne: 11
     nom: 'Observation des Oiseaux'
@@ -940,7 +870,6 @@ CAMPAGNE:
     duree_jour: 9
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Romorantin-Lanthenay'
     idChercheurPatron: 28
   - id_campagne: 12
     nom: 'Analyse Géologique'
@@ -948,7 +877,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Lamotte-Beuvron'
     idChercheurPatron: 30
   - id_campagne: 13
     nom: 'Suivi des Marées'
@@ -956,7 +884,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Salbris'
     idChercheurPatron: 12
   - id_campagne: 14
     nom: 'Étude de la Biodiversité'
@@ -964,7 +891,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
     idChercheurPatron: 14
   - id_campagne: 15
     nom: 'Recherche Marine'
@@ -972,7 +898,6 @@ CAMPAGNE:
     duree_jour: 17
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
     idChercheurPatron: 6
   - id_campagne: 16
     nom: 'Cartographie des Montagnes'
@@ -980,7 +905,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Chambord'
     idChercheurPatron: 18
   - id_campagne: 17
     nom: 'Analyse Urbaine'
@@ -988,7 +912,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
     idChercheurPatron: 20
   - id_campagne: 18
     nom: 'Étude des Rivières'
@@ -996,7 +919,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
     idChercheurPatron: 24
   - id_campagne: 19
     nom: 'Observation Faunique'
@@ -1004,7 +926,6 @@ CAMPAGNE:
     duree_jour: 16
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
     idChercheurPatron: 6
   - id_campagne: 20
     nom: 'Analyse du Climat'
@@ -1012,7 +933,6 @@ CAMPAGNE:
     duree_jour: 8
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Nouan-le-Fuzelier'
     idChercheurPatron: 10
   - id_campagne: 21
     nom: 'Suivi Écologique'
@@ -1020,7 +940,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Romorantin-Lanthenay'
     idChercheurPatron: 28
   - id_campagne: 22
     nom: 'Étude Botanique'
@@ -1028,7 +947,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Lamotte-Beuvron'
     idChercheurPatron: 30
   - id_campagne: 23
     nom: 'Cartographie Urbaine'
@@ -1036,7 +954,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Salbris'
     idChercheurPatron: 12
   - id_campagne: 24
     nom: 'Suivi Forestier'
@@ -1044,7 +961,6 @@ CAMPAGNE:
     duree_jour: 9
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
     idChercheurPatron: 14
   - id_campagne: 25
     nom: 'Étude Limousine'
@@ -1052,7 +968,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
     idChercheurPatron: 18
   - id_campagne: 26
     nom: 'Recherche Tourangelle'
@@ -1060,7 +975,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Chambord'
     idChercheurPatron: 20
   - id_campagne: 27
     nom: 'Observation Amiénoise'
@@ -1068,7 +982,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
     idChercheurPatron: 24
   - id_campagne: 28
     nom: 'Étude Messine'
@@ -1076,7 +989,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
     idChercheurPatron: 6
   - id_campagne: 29
     nom: 'Analyse Jurassienne'
@@ -1084,7 +996,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
     idChercheurPatron: 10
   - id_campagne: 30
     nom: 'Observation Catalane'
@@ -1092,7 +1003,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Nouan-le-Fuzelier'
     idChercheurPatron: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)
