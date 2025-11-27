@@ -1,0 +1,40 @@
+{% extends 'base_technique.html' %}
+{% block main %}
+<div class="add-materiel-container">
+    <h2>Ajouter du matériel à la campagne {{ campagne.lieu }}</h2>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.nomMat.label(class="form-label") }}
+            {{ form.nomMat(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.prix.label(class="form-label") }}
+            {{ form.prix(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.durabilite.label(class="form-label") }}
+            {{ form.durabilite(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+    <hr>
+    <h3>Matériel(s) déjà utilisé(s) dans la campagne :</h3>
+    {% set materiels_utilises = campagne.utiliser | map(attribute='materiel') | list %}
+    {% if materiels_utilises %}
+    <ul>
+        {% for mat in materiels_utilises %}
+        <li>
+            {{ mat.nomMat }} ({{ mat.durabilite }} jours, {{ "%.2f"|format(mat.prix) }} €)
+            <form action="{{ url_for('retirer_materiel', id_campagne=campagne.id_campagne, id_materiel=mat.idMat) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-delete">Retirer</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Aucun matériel n'est encore utilisé dans cette campagne.</p>
+    {% endif %}
+    <a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}" class="btn">Retour à la campagne</a>
+</div>
+{% endblock %}

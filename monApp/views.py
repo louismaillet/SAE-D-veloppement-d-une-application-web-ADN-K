@@ -99,3 +99,45 @@ def add_chercheur(id_campagne, id_chercheur):
     db.session.commit()
     flash("Le chercheur a été ajouté à la campagne.", "success")
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
+from .forms import MaterielForm
+
+@app.route('/campagne/<int:id_campagne>/ajouter-materiel', methods=['GET', 'POST'])
+def ajouter_materiel(id_campagne):
+    campagne_info = Campagne.query.get(id_campagne)
+    if not campagne_info:
+        flash("Campagne non trouvée.", "error")
+        return redirect(url_for('index'))
+
+    form = MaterielForm()
+    if form.validate_on_submit():
+        nom_materiel = form.nomMat.data
+        prix_materiel = form.prix.data
+        durabilite_materiel = form.durabilite.data
+
+        # Crée un nouveau matériel
+        nouveau_materiel = Materiel(nomMat=nom_materiel, prix=prix_materiel, durabilite=durabilite_materiel)
+        db.session.add(nouveau_materiel)
+        db.session.flush()  # Pour obtenir l'ID du nouveau matériel
+
+        # Associe le nouveau matériel à la campagne
+        utilisation = Utiliser(id_campagne=id_campagne, idMat=nouveau_materiel.idMat)
+        db.session.add(utilisation)
+        
+        db.session.commit()
+        
+        flash("Le matériel a été ajouté et associé à la campagne.", "success")
+        return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
+    return render_template('ajouter_materiel.html', campagne=campagne_info, form=form)
+
+@app.route('/campagne/<int:id_campagne>/retirer-materiel/<int:id_materiel>', methods=['POST'])
+def retirer_materiel(id_campagne, id_materiel):
+    utilisation = Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_materiel).first()
+    if utilisation:
+        db.session.delete(utilisation)
+        db.session.commit()
+        flash("Matériel retiré de la campagne.", "success")
+    else:
+        flash("Ce matériel n'est pas associé à la campagne.", "error")
+    return redirect(url_for('page_fouille', id_campagne=id_campagne))
