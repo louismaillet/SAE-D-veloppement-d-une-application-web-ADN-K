@@ -12,10 +12,12 @@ from collections import defaultdict
 from datetime import datetime
 import sys
 import os
+from sqlalchemy.exc import OperationalError
+from flask import flash
 
 # Ajouter le dossier adn au path pour importer le module adn
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
-from adn import Adn, fichier_to_lst
+from adn import Adn, fichier_to_lst, reconstruire_arbre
 
 def admin_required(f):
     @wraps(f)
@@ -61,44 +63,17 @@ def connexion():
 
 
 @app.route('/campagne/')
-@app.route('/campagne/<int:id_campagne>')
-def campagne(id_campagne=2):
+@app.route('/campagne/<int:id_campagne>', methods=['GET', 'POST'])
+def campagne(id_campagne=None):
         # Coordonnées approximatives pour les villes françaises
-        # Dans une vraie application, cela viendrait de la BDD ou d'une API de géocodage
-        lieux_coords = {
-            "Paris": [48.8566, 2.3522], "Lyon": [45.7640, 4.8357], "Marseille": [43.2965, 5.3698],
-            "Toulouse": [43.6047, 1.4442], "Nice": [43.7102, 7.2620], "Nantes": [47.2184, -1.5536],
-            "Strasbourg": [48.5734, 7.7521], "Montpellier": [43.6108, 3.8767], "Bordeaux": [44.8378, -0.5792],
-            "Lille": [50.6292, 3.0573], "Rennes": [48.1173, -1.6778], "Reims": [49.2583, 4.0317],
-            "Le Havre": [49.4944, 0.1079], "Saint-Étienne": [45.4397, 4.3872], "Toulon": [43.1242, 5.9280],
-            "Grenoble": [45.1885, 5.7245], "Dijon": [47.3220, 5.0415], "Angers": [47.4784, -0.5632],
-            "Nîmes": [43.8367, 4.3601], "Villeurbanne": [45.7719, 4.8902], "Le Mans": [48.0061, 0.1996],
-            "Aix-en-Provence": [43.5297, 5.4474], "Clermont-Ferrand": [45.7772, 3.0870], "Brest": [48.3904, -4.4861],
-            "Limoges": [45.8336, 1.2611], "Tours": [47.3941, 0.6848], "Amiens": [49.8941, 2.2958],
-            "Metz": [49.1193, 6.1757], "Besançon": [47.2378, 6.0241], "Perpignan": [42.6887, 2.8948]
-        }
 
-        # Dictionnaire pour mapper les habilitations à des icônes Font Awesome
-        icones_habilitations = {
-            'Manipulation génétique niveau 1': 'fa-dna',
-            'Manipulation génétique niveau 2': 'fa-dna',
-            'Biologie moléculaire': 'fa-atom',
-            'Microbiologie': 'fa-bacterium',
-            'Chimie organique': 'fa-flask',
-            'Bioinformatique': 'fa-laptop-code',
-            'Immunologie': 'fa-shield-virus',
-            'Virologie': 'fa-virus',
-            'Culture cellulaire': 'fa-vial',
-            'Spectroscopie': 'fa-wave-square',
-            'Chromatographie': 'fa-chart-bar',
-            'Microscopie électronique': 'fa-microscope',
-            'PCR et séquençage': 'fa-dna',
-            'Protéomique': 'fa-project-diagram',
-            'Génomique': 'fa-dna'
-        }
+        if id_campagne:
+            # Mode planification d'une campagne existante
+            campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
+        else:
+            # Mode création : on crée un objet Campagne vide pour le template
+            campagne_selectionnee = Campagne(nom="Nouvelle Campagne", lieu="À définir")
 
-        # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
-        campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
         chercheurs_mobilises = campagne_selectionnee.mobiliser
         
         # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
@@ -108,32 +83,8 @@ def campagne(id_campagne=2):
         chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
         chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
 
-        # Préparer les données des plateformes pour la carte
+        # Récupérer toutes les plateformes pour la liste déroulante
         toutes_les_plateformes = Plateforme.query.all()
-        plateformes_coords = []
-        for p in toutes_les_plateformes:
-            # Pour la démo, on assigne des coordonnées aléatoires dans la région de la Sologne
-            # Dans une vraie application, ces coordonnées viendraient de la base de données
-            plateformes_coords.append({
-                "id": p.idPlate,
-                "nom": p.nom,
-                "latitude": 47.1 + (p.idPlate % 8) * 0.1 + (hash(p.nom) % 100) / 1000.0,
-                "longitude": 1.2 + (p.idPlate % 15) * 0.1 + (hash(p.nom) % 100) / 1000.0,
-            })
-
-        # Récupérer toutes les campagnes existantes pour vérifier les dates de réservation
-        toutes_les_campagnes = Campagne.query.options(db.joinedload(Campagne.appartenir)).all()
-        campagnes_existantes = []
-        for c in toutes_les_campagnes:
-            # On ne prend que les campagnes qui ont une date de début et des plateformes
-            if c.date_debut and c.appartenir:
-                campagnes_existantes.append({
-                    'id_campagne': c.id_campagne,
-                    'date_debut': c.date_debut.isoformat(),
-                    'duree_jours': c.duree_jour,
-                    'plateformes': [{'id_plateforme': a.idPlate} for a in c.appartenir]
-                })
-
 
         return render_template(
                 "campagne.html",
@@ -141,45 +92,58 @@ def campagne(id_campagne=2):
                 chercheurs_mobilises=chercheurs_mobilises,
                 tous_les_chercheurs=tous_les_chercheurs,
                 chercheurs_disponibles=chercheurs_disponibles,
-                plateformes_coords=plateformes_coords,
-                icones_habilitations=icones_habilitations,
-                campagnes_existantes=campagnes_existantes
+                toutes_les_plateformes=toutes_les_plateformes
         )
 
 @app.route('/campagne/creer', methods=['POST'])
 @login_required
 def creer_campagne():
     from datetime import datetime
-    data = request.get_json()
-    campagne_id = data.get('campagne_id')
-    start_date_str = data.get('start_date')
-    end_date_str = data.get('end_date')
-    plateforme_id = data.get('plateforme_id')
+    campagne_id = request.form.get('campagne_id') # On utilise l'ID pour récupérer les infos
+    nom_campagne = request.form.get('nom_campagne') # Nom de la campagne
+    lieu_campagne = request.form.get('lieu_campagne') # Lieu de la campagne
+    start_date_str = request.form.get('start_date')
+    end_date_str = request.form.get('end_date')
+    plateforme_id = request.form.get('plateforme_id')
+    chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
 
-    if not all([campagne_id, start_date_str, end_date_str, plateforme_id]):
-        return {"success": False, "error": "Données manquantes"}, 400
+    if not all([nom_campagne, lieu_campagne, start_date_str, end_date_str, plateforme_id]):
+        flash("Données manquantes pour créer la campagne.", "error")
+        return redirect(url_for('campagne'))
 
     try:
-        campagne = Campagne.query.get(campagne_id)
-        if not campagne:
-            return {"success": False, "error": "Campagne non trouvée"}, 404
+        start_date = datetime.fromisoformat(start_date_str).date()
+        end_date = datetime.fromisoformat(end_date_str).date()
+        
+        # Création d'une nouvelle campagne, sans toucher à une existante
+        nouvelle_campagne = Campagne(
+            nom=nom_campagne,
+            lieu=lieu_campagne,
+            date_debut=start_date,
+            duree_jour=(end_date - start_date).days + 1,
+            statut='En attente',  # Le statut par défaut est 'En attente'
+            idChercheurPatron=current_user.idChercheur,
+            budget=0  # Le budget est initialisé à 0 et sera calculé par les triggers
+        )
+        db.session.add(nouvelle_campagne)
+        # On doit faire un "flush" pour que nouvelle_campagne.id_campagne soit disponible
+        db.session.flush()
 
-        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
-        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
-
-        campagne.date_debut = start_date
-        campagne.duree_jours = (end_date - start_date).days + 1
-        campagne.statut = 'Planifiée'
-        campagne.idChercheurPatron = current_user.idChercheur
-
-        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
+        appartenance = Appartenir(id_campagne=nouvelle_campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
 
+        # Ajout des chercheurs sélectionnés
+        for chercheur_id in chercheurs_a_ajouter_ids:
+            mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
+            db.session.add(mobilisation)
+
         db.session.commit()
-        return {"success": True, "redirect_url": url_for('home_chercheur')}
+        flash("Campagne créée/mise à jour avec succès !", "success")
+        return redirect(url_for('home_chercheur'))
     except Exception as e:
         db.session.rollback()
-        return {"success": False, "error": str(e)}, 500
+        flash(f"Erreur lors de la création de la campagne : {str(e)}", "error")
+        return redirect(url_for('campagne'))
 
 @app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
 @login_required
@@ -743,11 +707,6 @@ def comparaison_adn():
 
 
 
-# Ajoute cet import tout en haut de views.py si tu ne l'as pas :
-from sqlalchemy.exc import OperationalError
-from flask import flash
-
-# ... (le début de ta fonction ajouter_chercheur_fouille reste pareil) ...
 
 @app.route("/page-fouille/<int:id_campagne>/ajouter-chercheur/<int:id_chercheur>", methods=['POST'])
 def ajouter_chercheur_fouille(id_campagne, id_chercheur):
@@ -770,3 +729,59 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
         else:
             raise e
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
+@app.route('/reconstruction_arbre/', methods=['GET', 'POST'])
+@login_required
+def reconstruction_arbre():
+    echantillons = Echantillon.query.order_by(Echantillon.nom).all()
+    arbre_resultat = None
+    echantillons_selectionnes = []
+
+    if request.method == 'POST':
+        ids_echantillons = request.form.getlist('echantillons')
+        echantillons_selectionnes = [int(id) for id in ids_echantillons]
+
+        if len(ids_echantillons) < 2:
+            flash("Veuillez sélectionner au moins deux échantillons pour construire un arbre.", "danger")
+            return render_template("reconstruction_arbre.html", 
+                                 echantillons=echantillons, 
+                                 arbre_resultat=None,
+                                 echantillons_selectionnes=echantillons_selectionnes)
+
+        echantillons_a_traiter = Echantillon.query.filter(Echantillon.idE.in_(ids_echantillons)).all()
+        
+        sequences_adn = []
+        upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+
+        try:
+            for ech in echantillons_a_traiter:
+                filepath = os.path.join(upload_folder, ech.nom_fichier_sequence)
+                if not os.path.exists(filepath):
+                    flash(f"Fichier ADN introuvable pour l'échantillon '{ech.nom}'", "danger")
+                    return redirect(url_for('reconstruction_arbre'))
+                
+                sequence_lst = fichier_to_lst(filepath)
+                adn_obj = Adn(len(sequence_lst))
+                adn_obj.sequence = sequence_lst
+                # On attache le nom de l'échantillon à l'objet Adn pour l'affichage
+                adn_obj.nom_espece = ech.nom 
+                sequences_adn.append(adn_obj)
+
+            # Choix de la fonction de distance
+            methode_distance = request.form.get('distance_func', 'naif')
+            if methode_distance == 'levenshtein':
+                fonction_distance = Adn.distance_levenshtein
+            else:
+                fonction_distance = Adn.distance_naif
+
+            # Reconstruction de l'arbre
+            racine_arbre = reconstruire_arbre(sequences_adn, fonction_distance)
+            arbre_resultat = repr(racine_arbre)
+
+        except Exception as e:
+            flash(f"Une erreur est survenue lors de la reconstruction de l'arbre : {str(e)}", "danger")
+            lg.error(f"Erreur reconstruction arbre: {e}")
+
+    return render_template("reconstruction_arbre.html", 
+                         echantillons=echantillons, 
+                         arbre_resultat=arbre_resultat,
+                         echantillons_selectionnes=echantillons_selectionnes)

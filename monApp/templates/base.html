@@ -28,7 +28,7 @@
             </nav>
 
             <div class="nav-right">
-                <img src="{{ url_for('static', filename='images/notification.png') }}" alt="Notifications" class="notification-icon">
+                <p>{{ current_user.nom }} {{ current_user.prenom }}</p>
                 <img src="{{ url_for('static', filename='images/avatar_placeholder.png') }}" alt="Avatar" class="avatar">
                 <a href="{{ url_for('logout') }}" class="nav-link">Se déconnecter</a>
             </div>
