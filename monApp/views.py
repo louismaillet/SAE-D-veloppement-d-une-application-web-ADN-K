@@ -207,6 +207,10 @@ def ajouter_chercheurs_campagne(id_campagne):
 
     return redirect(url_for('campagne', id_campagne=id_campagne))
 
+
+
+
+
 from decimal import Decimal
 @app.route('/page-fouille/<int:id_campagne>')
 def page_fouille(id_campagne):
@@ -267,6 +271,45 @@ def select_chercheur(id_campagne):
         compatible_chercheurs = Chercheur.query.filter(Chercheur.idChercheur.notin_(equipe_ids)).all()
 
     return render_template("add_chercheur.html", campagne=campagne_info, compatible_chercheurs=compatible_chercheurs)
+
+@app.route('/campagne/<int:id_campagne>/retirer-chercheur/<int:id_chercheur>', methods=['POST'])
+def retirer_chercheur(id_campagne, id_chercheur):
+    mobilisation = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
+    if mobilisation:
+        db.session.delete(mobilisation)
+        db.session.commit()
+        flash("Chercheur retiré de la campagne.", "success")
+    else:
+        flash("Ce chercheur n'est pas mobilisé sur cette campagne.", "error")
+    return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
+@app.route('/ajouter-materiel/<int:id_campagne>', methods=['GET', 'POST'])
+def ajouter_materiel(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    materiels_utilises_ids = [u.idMat for u in Utiliser.query.filter_by(id_campagne=id_campagne).all()]
+    materiels_disponibles = Materiel.query.filter(~Materiel.idMat.in_(materiels_utilises_ids)).all()
+    if request.method == 'POST':
+        id_mat = request.form.get('idMat')
+        if id_mat:
+            if Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_mat).first():
+                flash("Ce matériel est déjà utilisé dans la campagne.", "error")
+            else:
+                db.session.add(Utiliser(id_campagne=id_campagne, idMat=id_mat))
+                db.session.commit()
+                flash("Matériel ajouté à la campagne.", "success")
+        return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
+    return render_template('ajouter_materiel.html', campagne=campagne, materiels_disponibles=materiels_disponibles)
+
+@app.route('/retirer-materiel/<int:id_campagne>/<int:id_materiel>', methods=['POST'])
+def retirer_materiel(id_campagne, id_materiel):
+    utilisation = Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_materiel).first()
+    if utilisation:
+        db.session.delete(utilisation)
+        db.session.commit()
+        flash("Matériel retiré de la campagne.", "success")
+    else:
+        flash("Ce matériel n'est pas associé à la campagne.", "error")
+    return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
 
 @app.route('/logout')
 @login_required
@@ -696,3 +739,34 @@ def comparaison_adn():
                          resultat=resultat,
                          echantillon1=echantillon1,
                          echantillon2=echantillon2)
+
+
+
+
+# Ajoute cet import tout en haut de views.py si tu ne l'as pas :
+from sqlalchemy.exc import OperationalError
+from flask import flash
+
+# ... (le début de ta fonction ajouter_chercheur_fouille reste pareil) ...
+
+@app.route("/page-fouille/<int:id_campagne>/ajouter-chercheur/<int:id_chercheur>", methods=['POST'])
+def ajouter_chercheur_fouille(id_campagne, id_chercheur):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    chercheur = Chercheur.query.get_or_404(id_chercheur)
+    # Vérifier si le chercheur est déjà mobilisé sur cette campagne
+    deja_mobilise = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
+    if deja_mobilise:
+        flash("Ce chercheur est déjà mobilisé sur cette campagne.", "warning")
+        return redirect(url_for('page_fouille', id_campagne=id_campagne))
+    try:
+        mobilisation = Mobiliser(id_campagne=id_campagne, idChercheur=id_chercheur)
+        db.session.add(mobilisation)
+        db.session.commit()  # Ici le Trigger SQL peut bloquer si le chercheur est occupé ailleurs
+        flash("Chercheur ajouté avec succès !", "success")
+    except OperationalError as e:
+        db.session.rollback()
+        if '1644' in str(e):
+            flash("Impossible : Ce chercheur est déjà occupé sur une autre campagne !", "danger")
+        else:
+            raise e
+    return redirect(url_for('page_fouille', id_campagne=id_campagne))
