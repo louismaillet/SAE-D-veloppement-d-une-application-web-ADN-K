@@ -1,9 +1,9 @@
 from hashlib import sha256
 from .app import app
-from flask import abort, render_template, request, url_for, redirect, flash, session
+from flask import abort, render_template, request, url_for, redirect, flash, session, g
 # Import des modèles de la base de données
-from .app import db
-from .models import Campagne, Chercheur, Mobiliser, Habilitation, Posseder, BudgetMensuel,Plateforme, Appartenir
+from .app import db, app
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -13,10 +13,12 @@ from collections import defaultdict
 from datetime import datetime
 import sys
 import os
+from sqlalchemy.exc import OperationalError
+from flask import flash
 
 # Ajouter le dossier adn au path pour importer le module adn
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
-from adn import Adn, fichier_to_lst
+from adn import Adn, fichier_to_lst, reconstruire_arbre
 
 def admin_required(f):
     @wraps(f)
@@ -36,173 +38,7 @@ def technique_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-@app.route('/deconnexion/')
-def deconnexion():
-        return render_template("deconnexion.html")
-@app.route('/parametres/')
-def parametres():
-        return render_template("parametres.html")
-
-@app.route('/campagne/')
-@app.route('/campagne/<int:id_campagne>')
-def campagne(id_campagne=2):
-        # Coordonnées approximatives pour les villes françaises
-        # Dans une vraie application, cela viendrait de la BDD ou d'une API de géocodage
-        lieux_coords = {
-            "Paris": [48.8566, 2.3522], "Lyon": [45.7640, 4.8357], "Marseille": [43.2965, 5.3698],
-            "Toulouse": [43.6047, 1.4442], "Nice": [43.7102, 7.2620], "Nantes": [47.2184, -1.5536],
-            "Strasbourg": [48.5734, 7.7521], "Montpellier": [43.6108, 3.8767], "Bordeaux": [44.8378, -0.5792],
-            "Lille": [50.6292, 3.0573], "Rennes": [48.1173, -1.6778], "Reims": [49.2583, 4.0317],
-            "Le Havre": [49.4944, 0.1079], "Saint-Étienne": [45.4397, 4.3872], "Toulon": [43.1242, 5.9280],
-            "Grenoble": [45.1885, 5.7245], "Dijon": [47.3220, 5.0415], "Angers": [47.4784, -0.5632],
-            "Nîmes": [43.8367, 4.3601], "Villeurbanne": [45.7719, 4.8902], "Le Mans": [48.0061, 0.1996],
-            "Aix-en-Provence": [43.5297, 5.4474], "Clermont-Ferrand": [45.7772, 3.0870], "Brest": [48.3904, -4.4861],
-            "Limoges": [45.8336, 1.2611], "Tours": [47.3941, 0.6848], "Amiens": [49.8941, 2.2958],
-            "Metz": [49.1193, 6.1757], "Besançon": [47.2378, 6.0241], "Perpignan": [42.6887, 2.8948]
-        }
-
-        # Dictionnaire pour mapper les habilitations à des icônes Font Awesome
-        icones_habilitations = {
-            'Manipulation génétique niveau 1': 'fa-dna',
-            'Manipulation génétique niveau 2': 'fa-dna',
-            'Biologie moléculaire': 'fa-atom',
-            'Microbiologie': 'fa-bacterium',
-            'Chimie organique': 'fa-flask',
-            'Bioinformatique': 'fa-laptop-code',
-            'Immunologie': 'fa-shield-virus',
-            'Virologie': 'fa-virus',
-            'Culture cellulaire': 'fa-vial',
-            'Spectroscopie': 'fa-wave-square',
-            'Chromatographie': 'fa-chart-bar',
-            'Microscopie électronique': 'fa-microscope',
-            'PCR et séquençage': 'fa-dna',
-            'Protéomique': 'fa-project-diagram',
-            'Génomique': 'fa-dna'
-        }
-
-        # Récupérer la campagne sélectionnée pour l'affichage (partie droite)
-        campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
-        chercheurs_mobilises = campagne_selectionnee.mobiliser
-        
-        # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
-        tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
-
-        # Chercheurs déjà mobilisés pour cette campagne
-        chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
-        chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
-
-        # Préparer les données des plateformes pour la carte
-        toutes_les_plateformes = Plateforme.query.all()
-        plateformes_coords = []
-        for p in toutes_les_plateformes:
-            # Pour la démo, on assigne des coordonnées aléatoires dans la région de la Sologne
-            # Dans une vraie application, ces coordonnées viendraient de la base de données
-            plateformes_coords.append({
-                "id": p.idPlate,
-                "nom": p.nom,
-                "latitude": 47.1 + (p.idPlate % 8) * 0.1 + (hash(p.nom) % 100) / 1000.0,
-                "longitude": 1.2 + (p.idPlate % 15) * 0.1 + (hash(p.nom) % 100) / 1000.0,
-            })
-
-        # Récupérer toutes les campagnes existantes pour vérifier les dates de réservation
-        toutes_les_campagnes = Campagne.query.options(db.joinedload(Campagne.appartenir)).all()
-        campagnes_existantes = []
-        for c in toutes_les_campagnes:
-            # On ne prend que les campagnes qui ont une date de début et des plateformes
-            if c.date_debut and c.appartenir:
-                campagnes_existantes.append({
-                    'id_campagne': c.id_campagne,
-                    'date_debut': c.date_debut.isoformat(),
-                    'duree_jours': c.duree_jour,
-                    'plateformes': [{'id_plateforme': a.idPlate} for a in c.appartenir]
-                })
-
-
-        return render_template(
-                "campagne.html",
-                campagne_selectionnee=campagne_selectionnee,
-                chercheurs_mobilises=chercheurs_mobilises,
-                tous_les_chercheurs=tous_les_chercheurs,
-                chercheurs_disponibles=chercheurs_disponibles,
-                plateformes_coords=plateformes_coords,
-                icones_habilitations=icones_habilitations,
-                campagnes_existantes=campagnes_existantes
-        )
-
-@app.route('/campagne/creer', methods=['POST'])
-@login_required
-def creer_campagne():
-    from datetime import datetime
-    data = request.get_json()
-    campagne_id = data.get('campagne_id')
-    start_date_str = data.get('start_date')
-    end_date_str = data.get('end_date')
-    plateforme_id = data.get('plateforme_id')
-
-    if not all([campagne_id, start_date_str, end_date_str, plateforme_id]):
-        return {"success": False, "error": "Données manquantes"}, 400
-
-    try:
-        campagne = Campagne.query.get(campagne_id)
-        if not campagne:
-            return {"success": False, "error": "Campagne non trouvée"}, 404
-
-        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
-        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
-
-        campagne.date_debut = start_date
-        campagne.duree_jours = (end_date - start_date).days + 1
-        campagne.statut = 'En attente'
-        campagne.idChercheurPatron = current_user.idChercheur
-
-        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
-        if relation_existante:
-            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
-
-
-        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
-        db.session.add(appartenance)
-
-        db.session.commit()
-        return {"success": True, "redirect_url": url_for('home_chercheur')}
-    except Exception as e:
-        db.session.rollback()
-        return {"success": False, "error": str(e)}, 500
-
-@app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
-@login_required
-def ajouter_chercheurs_campagne(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
-    # Gère l'ajout depuis une liste (getlist) ou un seul ajout (get)
-    ids_chercheurs_a_ajouter_list = request.form.getlist('chercheurs_a_ajouter')
-    id_chercheur_unique = request.form.get('chercheur_id')
-
-    if not ids_chercheurs_a_ajouter_list and not id_chercheur_unique:
-        flash("Veuillez sélectionner au moins un chercheur à ajouter.", "warning")
-        return redirect(url_for('campagne', id_campagne=id_campagne))
-
-    try:
-        chercheurs_ids = ids_chercheurs_a_ajouter_list + ([id_chercheur_unique] if id_chercheur_unique else [])
-        for chercheur_id in chercheurs_ids:
-            if chercheur_id: # S'assurer que l'ID n'est pas vide
-                mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
-                db.session.add(mobilisation)
-        db.session.commit()
-        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.lieu}.", "success")
-    except Exception as e:
-        db.session.rollback()
-        flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
-
-    return redirect(url_for('campagne', id_campagne=id_campagne))
-
-@app.route('/page-fouille/')
-@app.route('/page-fouille/<int:id_campagne>')
-def page_fouille(id_campagne=None):
-        if not id_campagne:
-            return render_template("page-fouille.html", campagne=None)
-        campagne = Campagne.query.get_or_404(id_campagne)
-        return render_template("page-fouille.html", campagne=campagne)
-
+  
 @app.route('/')
 @app.route('/connexion/', methods=['GET', 'POST'])
 def connexion():
@@ -225,6 +61,223 @@ def connexion():
             next = url_for(home_url)
             return redirect(next)
     return render_template("connexion.html", form=form)
+
+
+@app.route('/campagne/')
+@app.route('/campagne/<int:id_campagne>', methods=['GET', 'POST'])
+def campagne(id_campagne=None):
+        # Coordonnées approximatives pour les villes françaises
+
+        if id_campagne:
+            # Mode planification d'une campagne existante
+            campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
+        else:
+            # Mode création : on crée un objet Campagne vide pour le template
+            campagne_selectionnee = Campagne(nom="Nouvelle Campagne")
+
+        chercheurs_mobilises = campagne_selectionnee.mobiliser
+        
+        # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
+        tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
+
+        # Chercheurs déjà mobilisés pour cette campagne
+        chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
+        chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
+
+        # Récupérer toutes les plateformes pour la liste déroulante
+        toutes_les_plateformes = Plateforme.query.all()
+
+        return render_template(
+                "campagne.html",
+                campagne_selectionnee=campagne_selectionnee,
+                chercheurs_mobilises=chercheurs_mobilises,
+                tous_les_chercheurs=tous_les_chercheurs,
+                chercheurs_disponibles=chercheurs_disponibles,
+                toutes_les_plateformes=toutes_les_plateformes
+        )
+
+@app.route('/campagne/creer', methods=['POST'])
+@login_required
+def creer_campagne():
+    from datetime import datetime
+    lg.warning('Entrée dans creer_campagne — méthode appelée')
+    lg.warning(f'Request.form keys: {list(request.form.keys())}')
+    for key, value in request.form.items():
+        lg.warning(f'Form data - {key}: {value}')
+    nom_campagne = request.form.get('nom_campagne') # Nom de la campagne
+    start_date_str = request.form.get('start_date')
+    end_date_str = request.form.get('end_date')
+    plateforme_id = request.form.get('plateforme_id')
+    #chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
+
+    #if not all([nom_campagne, start_date_str, end_date_str, plateforme_id]):
+    #    flash("Données manquantes pour créer la campagne.", "error")
+    #    return redirect(url_for('campagne'))
+
+    try:
+        campagne = Campagne.query.get(campagne_id)
+        if not campagne:
+            return {"success": False, "error": "Campagne non trouvée"}, 404
+
+        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+
+        campagne.date_debut = start_date
+        campagne.duree_jours = (end_date - start_date).days + 1
+        campagne.statut = 'En attente'
+        campagne.idChercheurPatron = current_user.idChercheur
+
+        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
+        if relation_existante:
+            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
+
+
+        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
+        db.session.add(appartenance)
+        db.session.commit()
+
+        # Ajout des chercheurs sélectionnés
+        #for chercheur_id in chercheurs_a_ajouter_ids:
+        #    mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
+        #    db.session.add(mobilisation)
+
+        lg.warning(f"Campagne '{nom_campagne}' créée avec succès par l'utilisateur {current_user.identifiant}.")
+        flash("Campagne créée avec succès !", "success")
+        return redirect(url_for('home_chercheur'))
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erreur lors de la création de la campagne : {str(e)}", "error")
+        return redirect(url_for('campagne'))
+
+@app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
+@login_required
+def ajouter_chercheurs_campagne(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    # Gère l'ajout depuis une liste (getlist) ou un seul ajout (get)
+    ids_chercheurs_a_ajouter_list = request.form.getlist('chercheurs_a_ajouter')
+    id_chercheur_unique = request.form.get('chercheur_id')
+
+    if not ids_chercheurs_a_ajouter_list and not id_chercheur_unique:
+        flash("Veuillez sélectionner au moins un chercheur à ajouter.", "warning")
+        return redirect(url_for('campagne', id_campagne=id_campagne))
+
+    try:
+        chercheurs_ids = ids_chercheurs_a_ajouter_list + ([id_chercheur_unique] if id_chercheur_unique else [])
+        for chercheur_id in chercheurs_ids:
+            if chercheur_id: # S'assurer que l'ID n'est pas vide
+                mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
+                db.session.add(mobilisation)
+        db.session.commit()
+        flash(f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.nom}.", "success")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
+
+    return redirect(url_for('campagne', id_campagne=id_campagne))
+
+
+
+
+
+from decimal import Decimal
+@app.route('/page-fouille/<int:id_campagne>')
+def page_fouille(id_campagne):
+    campagne_info = Campagne.query.get(id_campagne)
+
+    if not campagne_info:
+        flash(f"Campagne {id_campagne} non trouvée.", "error")
+        return redirect(url_for('index'))
+
+    equipe = Chercheur.query.join(Mobiliser).filter(Mobiliser.id_campagne == id_campagne).all()
+
+    outils = Materiel.query.join(Utiliser).filter(Utiliser.id_campagne == id_campagne).all()
+
+    echantillons = campagne_info.echantillons if campagne_info else []
+
+    calculated_budget = Decimal('0.0')
+    duree = campagne_info.duree_jour or 0
+
+    cout_chercheurs = sum(c.salaire_par_jour for c in equipe if c.salaire_par_jour)
+    calculated_budget += Decimal(cout_chercheurs) * Decimal(duree)
+
+    cout_materiel = sum(o.prix for o in outils if o.prix)
+    calculated_budget += Decimal(cout_materiel)
+    
+    plateformes = Plateforme.query.join(Appartenir).filter(Appartenir.id_campagne == id_campagne).all()
+    cout_plateformes = sum(p.cout_par_jour for p in plateformes if p.cout_par_jour)
+    calculated_budget += Decimal(cout_plateformes) * Decimal(duree)
+
+    return render_template("page-fouille.html", 
+                           campagne=campagne_info, 
+                           equipe=equipe, 
+                           outils=outils, 
+                           echantillons=echantillons,
+                           calculated_budget=calculated_budget)
+
+@app.route('/page-fouille/<int:id_campagne>/select-chercheur')
+def select_chercheur(id_campagne):
+    campagne_info = Campagne.query.get(id_campagne)
+    equipe = Chercheur.query.join(Mobiliser).filter(Mobiliser.id_campagne == id_campagne).all()
+    equipe_ids = [chercheur.idChercheur for chercheur in equipe]
+
+    plateformes = Plateforme.query.join(Appartenir).filter(Appartenir.id_campagne == id_campagne).all()
+    
+    required_habilitations_ids = set()
+    for plateforme in plateformes:
+        habilitations = Habilitation.query.join(Requerir).filter(Requerir.idPlate == plateforme.idPlate).all()
+        for h in habilitations:
+            required_habilitations_ids.add(h.idH)
+            
+    compatible_chercheurs = []
+    if required_habilitations_ids:
+        all_chercheurs = Chercheur.query.filter(Chercheur.idChercheur.notin_(equipe_ids)).all()
+        for chercheur in all_chercheurs:
+            chercheur_habilitations_ids = {p.idH for p in chercheur.posseder}
+            if not required_habilitations_ids.isdisjoint(chercheur_habilitations_ids):
+                compatible_chercheurs.append(chercheur)
+    else:
+        compatible_chercheurs = Chercheur.query.filter(Chercheur.idChercheur.notin_(equipe_ids)).all()
+
+    return render_template("add_chercheur.html", campagne=campagne_info, compatible_chercheurs=compatible_chercheurs)
+
+@app.route('/campagne/<int:id_campagne>/retirer-chercheur/<int:id_chercheur>', methods=['POST'])
+def retirer_chercheur(id_campagne, id_chercheur):
+    mobilisation = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
+    if mobilisation:
+        db.session.delete(mobilisation)
+        db.session.commit()
+        flash("Chercheur retiré de la campagne.", "success")
+    else:
+        flash("Ce chercheur n'est pas mobilisé sur cette campagne.", "error")
+    return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
+@app.route('/ajouter-materiel/<int:id_campagne>', methods=['GET', 'POST'])
+def ajouter_materiel(id_campagne):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    materiels_utilises_ids = [u.idMat for u in Utiliser.query.filter_by(id_campagne=id_campagne).all()]
+    materiels_disponibles = Materiel.query.filter(~Materiel.idMat.in_(materiels_utilises_ids)).all()
+    if request.method == 'POST':
+        id_mat = request.form.get('idMat')
+        if id_mat:
+            if Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_mat).first():
+                flash("Ce matériel est déjà utilisé dans la campagne.", "error")
+            else:
+                db.session.add(Utiliser(id_campagne=id_campagne, idMat=id_mat))
+                db.session.commit()
+                flash("Matériel ajouté à la campagne.", "success")
+        return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
+    return render_template('ajouter_materiel.html', campagne=campagne, materiels_disponibles=materiels_disponibles)
+
+@app.route('/retirer-materiel/<int:id_campagne>/<int:id_materiel>', methods=['POST'])
+def retirer_materiel(id_campagne, id_materiel):
+    utilisation = Utiliser.query.filter_by(id_campagne=id_campagne, idMat=id_materiel).first()
+    if utilisation:
+        db.session.delete(utilisation)
+        db.session.commit()
+        flash("Matériel retiré de la campagne.", "success")
+    else:
+        flash("Ce matériel n'est pas associé à la campagne.", "error")
+    return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
 
 @app.route('/logout')
 @login_required
@@ -373,8 +426,7 @@ def recherche_campagne():
     if search_term:
         lst_campagnes = db.session.query(Campagne).filter(
             or_(
-                Campagne.nom.like(f'%{search_term}%'),
-                Campagne.lieu.like(f'%{search_term}%')
+                Campagne.nom.like(f'%{search_term}%')
             )
         ).all()
     
@@ -690,3 +742,82 @@ def ajoute_technique():
             flash(f"Erreur lors de l'ajout du personnel technique.{ Exception }", "danger")
         
     return render_template('ajoute_technique.html')
+
+
+@app.route("/page-fouille/<int:id_campagne>/ajouter-chercheur/<int:id_chercheur>", methods=['POST'])
+def ajouter_chercheur_fouille(id_campagne, id_chercheur):
+    campagne = Campagne.query.get_or_404(id_campagne)
+    chercheur = Chercheur.query.get_or_404(id_chercheur)
+    # Vérifier si le chercheur est déjà mobilisé sur cette campagne
+    deja_mobilise = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
+    if deja_mobilise:
+        flash("Ce chercheur est déjà mobilisé sur cette campagne.", "warning")
+        return redirect(url_for('page_fouille', id_campagne=id_campagne))
+    try:
+        mobilisation = Mobiliser(id_campagne=id_campagne, idChercheur=id_chercheur)
+        db.session.add(mobilisation)
+        db.session.commit()  # Ici le Trigger SQL peut bloquer si le chercheur est occupé ailleurs
+        flash("Chercheur ajouté avec succès !", "success")
+    except OperationalError as e:
+        db.session.rollback()
+        if '1644' in str(e):
+            flash("Impossible : Ce chercheur est déjà occupé sur une autre campagne !", "danger")
+        else:
+            raise e
+    return redirect(url_for('page_fouille', id_campagne=id_campagne))
+@app.route('/reconstruction_arbre/', methods=['GET', 'POST'])
+@login_required
+def reconstruction_arbre():
+    echantillons = Echantillon.query.order_by(Echantillon.nom).all()
+    arbre_resultat = None
+    echantillons_selectionnes = []
+
+    if request.method == 'POST':
+        ids_echantillons = request.form.getlist('echantillons')
+        echantillons_selectionnes = [int(id) for id in ids_echantillons]
+
+        if len(ids_echantillons) < 2:
+            flash("Veuillez sélectionner au moins deux échantillons pour construire un arbre.", "danger")
+            return render_template("reconstruction_arbre.html", 
+                                 echantillons=echantillons, 
+                                 arbre_resultat=None,
+                                 echantillons_selectionnes=echantillons_selectionnes)
+
+        echantillons_a_traiter = Echantillon.query.filter(Echantillon.idE.in_(ids_echantillons)).all()
+        
+        sequences_adn = []
+        upload_folder = os.path.join(app.root_path, 'static', 'uploads')
+
+        try:
+            for ech in echantillons_a_traiter:
+                filepath = os.path.join(upload_folder, ech.nom_fichier_sequence)
+                if not os.path.exists(filepath):
+                    flash(f"Fichier ADN introuvable pour l'échantillon '{ech.nom}'", "danger")
+                    return redirect(url_for('reconstruction_arbre'))
+                
+                sequence_lst = fichier_to_lst(filepath)
+                adn_obj = Adn(len(sequence_lst))
+                adn_obj.sequence = sequence_lst
+                # On attache le nom de l'échantillon à l'objet Adn pour l'affichage
+                adn_obj.nom_espece = ech.nom 
+                sequences_adn.append(adn_obj)
+
+            # Choix de la fonction de distance
+            methode_distance = request.form.get('distance_func', 'naif')
+            if methode_distance == 'levenshtein':
+                fonction_distance = Adn.distance_levenshtein
+            else:
+                fonction_distance = Adn.distance_naif
+
+            # Reconstruction de l'arbre
+            racine_arbre = reconstruire_arbre(sequences_adn, fonction_distance)
+            arbre_resultat = repr(racine_arbre)
+
+        except Exception as e:
+            flash(f"Une erreur est survenue lors de la reconstruction de l'arbre : {str(e)}", "danger")
+            lg.error(f"Erreur reconstruction arbre: {e}")
+
+    return render_template("reconstruction_arbre.html", 
+                         echantillons=echantillons, 
+                         arbre_resultat=arbre_resultat,
+                         echantillons_selectionnes=echantillons_selectionnes)

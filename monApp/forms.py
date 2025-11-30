@@ -30,5 +30,5 @@ class TeleversementForm(FlaskForm):
     def __init__(self, *args, **kwargs):
         super(TeleversementForm, self).__init__(*args, **kwargs)
         from .models import Campagne
-        self.id_campagne.choices = [(c.id_campagne, f"{c.lieu} - {c.date_debut}") for c in Campagne.query.order_by(Campagne.date_debut.desc()).all()]
+        self.id_campagne.choices = [(c.id_campagne, f"{c.nom} - {c.date_debut}") for c in Campagne.query.order_by(Campagne.date_debut.desc()).all()]
     

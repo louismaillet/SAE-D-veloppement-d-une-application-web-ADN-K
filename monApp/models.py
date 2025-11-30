@@ -100,11 +100,7 @@ class Campagne(db.Model):
     duree_jour = db.Column(db.Integer)
     budget = db.Column(db.Numeric(15, 2), default=0.0)
     statut = db.Column(db.String(50))
-    lieu = db.Column(db.String(50))
     idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
-    # Coordonnées géographiques du site de fouille (optionnelles)
-    latitude = db.Column(db.Float)
-    longitude = db.Column(db.Float)
 
     __table_args__ = (
         db.CheckConstraint("statut IN ('En attente', 'Validee')", name='chk_statut_valide'),
@@ -117,7 +113,7 @@ class Campagne(db.Model):
     mobiliser = db.relationship("Mobiliser", back_populates="campagne")
 
     def __repr__(self):
-        return f"<Campagne {self.id_campagne} lieu={self.lieu}>"
+        return f"<Campagne {self.id_campagne} nom={self.nom}>"
 
 
 class Mobiliser(db.Model):

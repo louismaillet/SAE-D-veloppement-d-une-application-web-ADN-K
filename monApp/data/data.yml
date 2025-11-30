@@ -800,9 +800,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     idChercheurPatron: 6
   - id_campagne: 2
     nom: 'Analyse Climatique'
@@ -810,9 +807,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Lamotte-Beuvron'
-    latitude: 47.5986
-    longitude: 2.0253
     idChercheurPatron: 10
   - id_campagne: 3
     nom: 'Suivi Côtier'
@@ -820,9 +814,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     idChercheurPatron: 12
   - id_campagne: 4
     nom: 'Écosystème Fluvial'
@@ -830,9 +821,6 @@ CAMPAGNE:
     duree_jour: 8
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
-    latitude: 47.4908
-    longitude: 2.4414
     idChercheurPatron: 14
   - id_campagne: 5
     nom: 'Étude de la Faune'
@@ -840,9 +828,6 @@ CAMPAGNE:
     duree_jour: 20
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
-    latitude: 47.7194
-    longitude: 1.9414
     idChercheurPatron: 6
   - id_campagne: 6
     nom: 'Observation Astronomique'
@@ -850,9 +835,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Chambord'
-    latitude: 47.6150
-    longitude: 1.5172
     idChercheurPatron: 18
   - id_campagne: 7
     nom: 'Inventaire Forestier'
@@ -860,9 +842,6 @@ CAMPAGNE:
     duree_jour: 18
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
-    latitude: 47.5003
-    longitude: 1.4581
     idChercheurPatron: 20
   - id_campagne: 8
     nom: 'Étude des Sols'
@@ -870,9 +849,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
-    latitude: 47.5508
-    longitude: 1.5386
     idChercheurPatron: 24
   - id_campagne: 9
     nom: 'Suivi Migratoire'
@@ -880,9 +856,6 @@ CAMPAGNE:
     duree_jour: 16
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
-    latitude: 47.5314
-    longitude: 1.7892
     idChercheurPatron: 6
   - id_campagne: 10
     nom: 'Étude Hydrologique'
@@ -890,9 +863,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Nouan-le-Fuzelier'
-    latitude: 47.5361
-    longitude: 2.0369
     idChercheurPatron: 10
   - id_campagne: 11
     nom: 'Observation des Oiseaux'
@@ -900,9 +870,6 @@ CAMPAGNE:
     duree_jour: 9
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     idChercheurPatron: 28
   - id_campagne: 12
     nom: 'Analyse Géologique'
@@ -910,9 +877,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Lamotte-Beuvron'
-    latitude: 47.5986
-    longitude: 2.0253
     idChercheurPatron: 30
   - id_campagne: 13
     nom: 'Suivi des Marées'
@@ -920,9 +884,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     idChercheurPatron: 12
   - id_campagne: 14
     nom: 'Étude de la Biodiversité'
@@ -930,9 +891,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
-    latitude: 47.4908
-    longitude: 2.4414
     idChercheurPatron: 14
   - id_campagne: 15
     nom: 'Recherche Marine'
@@ -940,9 +898,6 @@ CAMPAGNE:
     duree_jour: 17
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
-    latitude: 47.7194
-    longitude: 1.9414
     idChercheurPatron: 6
   - id_campagne: 16
     nom: 'Cartographie des Montagnes'
@@ -950,9 +905,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Chambord'
-    latitude: 47.6150
-    longitude: 1.5172
     idChercheurPatron: 18
   - id_campagne: 17
     nom: 'Analyse Urbaine'
@@ -960,9 +912,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
-    latitude: 47.5003
-    longitude: 1.4581
     idChercheurPatron: 20
   - id_campagne: 18
     nom: 'Étude des Rivières'
@@ -970,9 +919,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
-    latitude: 47.5508
-    longitude: 1.5386
     idChercheurPatron: 24
   - id_campagne: 19
     nom: 'Observation Faunique'
@@ -980,9 +926,6 @@ CAMPAGNE:
     duree_jour: 16
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
-    latitude: 47.5314
-    longitude: 1.7892
     idChercheurPatron: 6
   - id_campagne: 20
     nom: 'Analyse du Climat'
@@ -990,9 +933,6 @@ CAMPAGNE:
     duree_jour: 8
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Nouan-le-Fuzelier'
-    latitude: 47.5361
-    longitude: 2.0369
     idChercheurPatron: 10
   - id_campagne: 21
     nom: 'Suivi Écologique'
@@ -1000,9 +940,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Romorantin-Lanthenay'
-    latitude: 47.3583
-    longitude: 1.7683
     idChercheurPatron: 28
   - id_campagne: 22
     nom: 'Étude Botanique'
@@ -1010,9 +947,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Lamotte-Beuvron'
-    latitude: 47.5986
-    longitude: 2.0253
     idChercheurPatron: 30
   - id_campagne: 23
     nom: 'Cartographie Urbaine'
@@ -1020,9 +954,6 @@ CAMPAGNE:
     duree_jour: 15
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Salbris'
-    latitude: 47.4269
-    longitude: 2.0514
     idChercheurPatron: 12
   - id_campagne: 24
     nom: 'Suivi Forestier'
@@ -1030,9 +961,6 @@ CAMPAGNE:
     duree_jour: 9
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Aubigny-sur-Nère'
-    latitude: 47.4908
-    longitude: 2.4414
     idChercheurPatron: 14
   - id_campagne: 25
     nom: 'Étude Limousine'
@@ -1040,9 +968,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'La Ferté-Saint-Aubin'
-    latitude: 47.7194
-    longitude: 1.9414
     idChercheurPatron: 18
   - id_campagne: 26
     nom: 'Recherche Tourangelle'
@@ -1050,9 +975,6 @@ CAMPAGNE:
     duree_jour: 12
     budget: 0.0
     statut: 'En attente'
-    lieu: 'Chambord'
-    latitude: 47.6150
-    longitude: 1.5172
     idChercheurPatron: 20
   - id_campagne: 27
     nom: 'Observation Amiénoise'
@@ -1060,9 +982,6 @@ CAMPAGNE:
     duree_jour: 14
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Cheverny'
-    latitude: 47.5003
-    longitude: 1.4581
     idChercheurPatron: 24
   - id_campagne: 28
     nom: 'Étude Messine'
@@ -1070,9 +989,6 @@ CAMPAGNE:
     duree_jour: 11
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Bracieux'
-    latitude: 47.5508
-    longitude: 1.5386
     idChercheurPatron: 6
   - id_campagne: 29
     nom: 'Analyse Jurassienne'
@@ -1080,9 +996,6 @@ CAMPAGNE:
     duree_jour: 13
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Neung-sur-Beuvron'
-    latitude: 47.5314
-    longitude: 1.7892
     idChercheurPatron: 10
   - id_campagne: 30
     nom: 'Observation Catalane'
@@ -1090,9 +1003,6 @@ CAMPAGNE:
     duree_jour: 10
     budget: 0.0
     statut: 'Validee'
-    lieu: 'Nouan-le-Fuzelier'
-    latitude: 47.5361
-    longitude: 2.0369
     idChercheurPatron: 28
 
 # Insertion des données dans la table APPARTENIR (40 insertions)

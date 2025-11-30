@@ -267,8 +267,10 @@ def reconstruire_arbre(echantillons_adn: List[Adn], fonction_distance: callable)
     
     # 1. On crée toutes les espèces (avérées)
     # On leur donne des noms simples (E1, E2...) pour la lisibilité
+    # MODIFICATION: Utilise le nom attaché à l'objet Adn s'il existe
     especes_vivantes: List[Espece] = [
-        EspeceAveree(adn, nom=f"E{i+1}") for i, adn in enumerate(echantillons_adn)
+        EspeceAveree(adn, nom=getattr(adn, 'nom_espece', f"E{i+1}")) 
+        for i, adn in enumerate(echantillons_adn)
     ]
     
     # Copie de la liste pour débogage (optionnel)

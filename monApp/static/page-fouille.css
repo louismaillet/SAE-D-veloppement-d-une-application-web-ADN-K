@@ -253,6 +253,7 @@ button {
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
+    font-size: 0.9rem; /* Ajustement pour une meilleure lisibilité */
 }
 
 /* 2. Team Management */
@@ -405,7 +406,19 @@ button {
     background-color: var(--accent-blue);
     border-radius: 4px;
 }
-/* Différentes couleurs pour les barres (optionnel) */
-.tool-card:nth-child(2) .progress-bar-inner { background-color: var(--accent-green); }
-.tool-card:nth-child(3) .progress-bar-inner { background-color: var(--accent-blue); }
-.tool-card:nth-child(4) .progress-bar-inner { background-color: var(--accent-red); }
+
+/* ====================
+   Add Researcher Section
+   ==================== */
+.add-researcher-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.add-researcher-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}

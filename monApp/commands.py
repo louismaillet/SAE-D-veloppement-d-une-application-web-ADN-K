@@ -106,8 +106,7 @@ def loaddb(filename):
         obj = Plateforme(
             idPlate=entry.get('id_plateforme'),
             nom=entry.get('nom'),
-            nbPers=entry.get('nbPers', entry.get('stock')),
-            cout_par_jour=entry.get('cout_journalier'),
+            cout_par_jour=entry.get('cout_par_jour'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance')
         )
         db.session.merge(obj)
@@ -140,10 +139,7 @@ def loaddb(filename):
             duree_jour=entry.get('duree_jours', entry.get('duree_jour')),
             budget=entry.get('budget'),
             statut=entry.get('statut'),
-            lieu=entry.get('lieu'),
             idChercheurPatron=entry.get('idChercheurPatron'),
-            latitude=entry.get('latitude'), # Ajout de la latitude
-            longitude=entry.get('longitude') # Ajout de la longitude
         )
         db.session.merge(obj)
     db.session.commit()
@@ -231,3 +227,9 @@ def syncdb():
     '''Creates all missing tables. '''
     db.create_all()
     lg.warning('Database synchronized!')
+
+@app.cli.command()
+def delateAll():
+    '''Creates all missing tables. '''
+    db.drop_all()
+    lg.warning('Database deleted!')

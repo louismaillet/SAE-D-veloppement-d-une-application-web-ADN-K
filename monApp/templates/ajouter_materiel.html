@@ -1,0 +1,37 @@
+{% extends 'base_technique.html' %}
+{% block main %}
+<div class="add-materiel-container">
+    <h2>Ajouter du matériel à la campagne {{ campagne.lieu }}</h2>
+    {% if materiels_disponibles %}
+    <form method="post">
+        <label for="idMat">Sélectionner un matériel :</label>
+        <select name="idMat" id="idMat" required>
+            {% for mat in materiels_disponibles %}
+                <option value="{{ mat.idMat }}">{{ mat.nomMat }} ({{ mat.durabilite }} jours, {{ "%.2f"|format(mat.prix) }} €)</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+    {% else %}
+    <p style="color: #c0392b; font-weight: bold;">Aucun matériel disponible à ajouter pour cette campagne.</p>
+    {% endif %}
+    <hr>
+    <h3>Matériel(s) déjà utilisé(s) dans la campagne :</h3>
+    {% set materiels_utilises = campagne.utiliser|map(attribute='materiel')|list %}
+    {% if materiels_utilises %}
+    <ul>
+        {% for mat in materiels_utilises %}
+        <li>
+            {{ mat.nomMat }} ({{ mat.durabilite }} jours, {{ "%.2f"|format(mat.prix) }} €)
+            <form action="{{ url_for('retirer_materiel', id_campagne=campagne.id_campagne, id_materiel=mat.idMat) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-delete">Retirer</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Aucun matériel n'est encore utilisé dans cette campagne.</p>
+    {% endif %}
+    <a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}" class="btn">Retour à la campagne</a>
+</div>
+{% endblock %}
