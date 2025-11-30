@@ -1,3 +1,4 @@
+from hashlib import sha256
 from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session, g
 # Import des modèles de la base de données
@@ -114,23 +115,24 @@ def creer_campagne():
     #    return redirect(url_for('campagne'))
 
     try:
-        start_date = datetime.fromisoformat(start_date_str).date()
-        end_date = datetime.fromisoformat(end_date_str).date()
-        
-        # Création d'une nouvelle campagne, sans toucher à une existante
-        nouvelle_campagne = Campagne(
-            nom=nom_campagne,
-            date_debut=start_date,
-            duree_jour=(end_date - start_date).days + 1,
-            statut="En attente",  # Le statut par défaut est 'En attente'
-            idChercheurPatron=current_user.idChercheur,
-            budget=0  # Le budget est initialisé à 0 et sera calculé par les triggers
-        )
-        db.session.add(nouvelle_campagne)
-        # On doit faire un "flush" pour que nouvelle_campagne.id_campagne soit disponible
-        db.session.commit()
+        campagne = Campagne.query.get(campagne_id)
+        if not campagne:
+            return {"success": False, "error": "Campagne non trouvée"}, 404
 
-        appartenance = Appartenir(id_campagne=nouvelle_campagne.id_campagne, idPlate=int(plateforme_id))
+        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+
+        campagne.date_debut = start_date
+        campagne.duree_jours = (end_date - start_date).days + 1
+        campagne.statut = 'En attente'
+        campagne.idChercheurPatron = current_user.idChercheur
+
+        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
+        if relation_existante:
+            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
+
+
+        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
         db.session.add(appartenance)
         db.session.commit()
 
@@ -707,6 +709,39 @@ def comparaison_adn():
 
 
 
+@app.route('/ajoute-technique', methods=['GET', 'POST'])
+@admin_required
+def ajoute_technique():
+    if request.method == 'POST':
+        identifiant = request.form.get('identifiant')
+        nom = request.form.get('nom')
+        prenom = request.form.get('prenom')
+        mdp = request.form.get('mdp')
+        tarif_horaire = request.form.get('tarif_horaire')
+    
+        try:
+            m = sha256()
+            m.update(mdp.encode())
+            hashed = m.hexdigest()
+            nouveau_technique = Chercheur(
+                nom=nom,
+                prenom=prenom,
+                identifiant=identifiant,
+                mot_de_passe=hashed,
+                role='technique',
+                salaire_par_jour=float(tarif_horaire) 
+            )
+            
+            db.session.add(nouveau_technique)
+            db.session.commit()
+            
+            return redirect(url_for('home_admin'))
+
+        except Exception:
+            db.session.rollback()
+            flash(f"Erreur lors de l'ajout du personnel technique.{ Exception }", "danger")
+        
+    return render_template('ajoute_technique.html')
 
 
 @app.route("/page-fouille/<int:id_campagne>/ajouter-chercheur/<int:id_chercheur>", methods=['POST'])
