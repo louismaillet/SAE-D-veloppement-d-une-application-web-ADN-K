@@ -1,0 +1,43 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Maintenance</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='maintenance.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="maintenance-container">
+    <h1>Maintenance des plateformes</h1>
+
+    {% if plateformes %}
+    <table class="maintenance-table">
+        <thead>
+            <tr>
+                <th>Plateforme</th>
+                <th>Jours avant maintenance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in plateformes %}
+            <tr class="{% if min_jours is not none and p.jour_avant_maintenance == min_jours %}soonest{% endif %}">
+                <td>{{ p.nom }}</td>
+                <td>{{ p.jour_avant_maintenance if p.jour_avant_maintenance is not none else 'N/A' }}</td>
+                <td>
+                        <form method="post" action="{{ url_for('planifier_maintenance', idPlate=p.idPlate) }}" onsubmit="return confirm('Planifier une maintenance pour {{ p.nom|e }} ?');">
+                        <input type="hidden" name="commentaire" value="Planifiée via interface">
+                        <button type="submit" class="btn-planifier">Planifier maintenance</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aucune plateforme trouvée.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
