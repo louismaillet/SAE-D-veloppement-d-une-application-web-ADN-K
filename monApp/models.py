@@ -1,8 +1,14 @@
+# Disable inconsistent-quotes warnings for this views module where both
+# single and double quotes are used intentionally (French strings contain
+# apostrophes which are easier to keep with double-quoted literals).
+# pylint: disable=inconsistent-quotes
 from sqlalchemy import event, DDL
-from .app import db, login_manager
+from .app import db
 from flask_login import UserMixin
 
+
 class Chercheur(db.Model, UserMixin):
+    """ class chercheur"""
     __tablename__ = 'CHERCHEUR'
 
     idChercheur = db.Column(db.Integer, primary_key=True)
@@ -17,7 +23,8 @@ class Chercheur(db.Model, UserMixin):
     posseder = db.relationship("Posseder", back_populates="chercheur")
     mobiliser = db.relationship("Mobiliser", back_populates="chercheur")
     obtenir = db.relationship("Obtenir", back_populates="chercheur")
-    campagnes_dirigees = db.relationship("Campagne", back_populates="chercheur_patron")
+    campagnes_dirigees = db.relationship("Campagne",
+                                         back_populates="chercheur_patron")
 
     def get_id(self):
         return self.identifiant
@@ -28,12 +35,13 @@ class Chercheur(db.Model, UserMixin):
     def __repr__(self):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
 
-@login_manager.user_loader
+
 def load_user(identifiant):
     return Chercheur.query.filter_by(identifiant=identifiant).first()
 
 
 class Plateforme(db.Model):
+    """ class plateforme"""
     __tablename__ = 'PLATEFORME'
 
     idPlate = db.Column(db.Integer, primary_key=True)
@@ -51,6 +59,7 @@ class Plateforme(db.Model):
 
 
 class Habilitation(db.Model):
+    """ class habilitation"""
     __tablename__ = 'HABILITATION'
 
     idH = db.Column(db.Integer, primary_key=True)
@@ -64,10 +73,15 @@ class Habilitation(db.Model):
 
 
 class Posseder(db.Model):
+    """ class posseder"""
     __tablename__ = 'POSSEDER'
 
-    idChercheur = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'), primary_key=True)
-    idH = db.Column(db.Integer, db.ForeignKey('HABILITATION.idH'), primary_key=True)
+    idChercheur = db.Column(db.Integer,
+                            db.ForeignKey('CHERCHEUR.idChercheur'),
+                            primary_key=True)
+    idH = db.Column(db.Integer,
+                    db.ForeignKey('HABILITATION.idH'),
+                    primary_key=True)
 
     chercheur = db.relationship("Chercheur", back_populates="posseder")
     habilitation = db.relationship("Habilitation", back_populates="posseder")
@@ -77,10 +91,15 @@ class Posseder(db.Model):
 
 
 class Requerir(db.Model):
+    """ class requerir"""
     __tablename__ = 'REQUERIR'
 
-    idH = db.Column(db.Integer, db.ForeignKey('HABILITATION.idH'), primary_key=True)
-    idPlate = db.Column(db.Integer, db.ForeignKey('PLATEFORME.idPlate'), primary_key=True)
+    idH = db.Column(db.Integer,
+                    db.ForeignKey('HABILITATION.idH'),
+                    primary_key=True)
+    idPlate = db.Column(db.Integer,
+                        db.ForeignKey('PLATEFORME.idPlate'),
+                        primary_key=True)
 
     habilitation = db.relationship("Habilitation", back_populates="requerir")
     plateforme = db.relationship("Plateforme", back_populates="requerir")
@@ -90,6 +109,7 @@ class Requerir(db.Model):
 
 
 class Campagne(db.Model):
+    """ class campagne"""
     __tablename__ = 'CAMPAGNE'
 
     id_campagne = db.Column(db.Integer, primary_key=True)
@@ -98,13 +118,14 @@ class Campagne(db.Model):
     duree_jour = db.Column(db.Integer)
     budget = db.Column(db.Numeric(15, 2), default=0.0)
     statut = db.Column(db.String(50))
-    idChercheurPatron = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'))
+    idChercheurPatron = db.Column(db.Integer,
+                                  db.ForeignKey('CHERCHEUR.idChercheur'))
 
-    __table_args__ = (
-        db.CheckConstraint("statut IN ('En attente', 'Validee')", name='chk_statut_valide'),
-    )
+    __table_args__ = (db.CheckConstraint("statut IN ('En attente', 'Validee')",
+                                         name='chk_statut_valide'), )
 
-    chercheur_patron = db.relationship("Chercheur", back_populates="campagnes_dirigees")
+    chercheur_patron = db.relationship("Chercheur",
+                                       back_populates="campagnes_dirigees")
     appartenir = db.relationship("Appartenir", back_populates="campagne")
     echantillons = db.relationship("Echantillon", back_populates="campagne")
     utiliser = db.relationship("Utiliser", back_populates="campagne")
@@ -115,23 +136,37 @@ class Campagne(db.Model):
 
 
 class Mobiliser(db.Model):
+    """ class mobiliser"""
     __tablename__ = 'MOBILISER'
 
-    idChercheur = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'), primary_key=True)
-    id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'), primary_key=True)
+    idChercheur = db.Column(db.Integer,
+                            db.ForeignKey('CHERCHEUR.idChercheur'),
+                            primary_key=True)
+    id_campagne = db.Column(db.Integer,
+                            db.ForeignKey('CAMPAGNE.id_campagne'),
+                            primary_key=True)
 
-    chercheur = db.relationship("Chercheur", back_populates="mobiliser", overlaps="campagnes,chercheurs")
-    campagne = db.relationship("Campagne", back_populates="mobiliser", overlaps="campagnes,chercheurs")
+    chercheur = db.relationship("Chercheur",
+                                back_populates="mobiliser",
+                                overlaps="campagnes,chercheurs")
+    campagne = db.relationship("Campagne",
+                               back_populates="mobiliser",
+                               overlaps="campagnes,chercheurs")
 
     def __repr__(self):
         return f"<Mobiliser chercheur={self.idChercheur} campagne={self.id_campagne}>"
 
 
 class Appartenir(db.Model):
+    """ class appartenir"""
     __tablename__ = 'APPARTENIR'
 
-    id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'), primary_key=True)
-    idPlate = db.Column(db.Integer, db.ForeignKey('PLATEFORME.idPlate'), primary_key=True)
+    id_campagne = db.Column(db.Integer,
+                            db.ForeignKey('CAMPAGNE.id_campagne'),
+                            primary_key=True)
+    idPlate = db.Column(db.Integer,
+                        db.ForeignKey('PLATEFORME.idPlate'),
+                        primary_key=True)
 
     campagne = db.relationship("Campagne", back_populates="appartenir")
     plateforme = db.relationship("Plateforme", back_populates="appartenir")
@@ -141,6 +176,7 @@ class Appartenir(db.Model):
 
 
 class Echantillon(db.Model):
+    """ class echantillon"""
     __tablename__ = 'ECHANTILLON'
 
     idE = db.Column(db.Integer, primary_key=True)
@@ -156,10 +192,15 @@ class Echantillon(db.Model):
 
 
 class Obtenir(db.Model):
+    """ class obtenir"""
     __tablename__ = 'OBTENIR'
 
-    idE = db.Column(db.Integer, db.ForeignKey('ECHANTILLON.idE'), primary_key=True)
-    idChercheur = db.Column(db.Integer, db.ForeignKey('CHERCHEUR.idChercheur'), primary_key=True)
+    idE = db.Column(db.Integer,
+                    db.ForeignKey('ECHANTILLON.idE'),
+                    primary_key=True)
+    idChercheur = db.Column(db.Integer,
+                            db.ForeignKey('CHERCHEUR.idChercheur'),
+                            primary_key=True)
 
     echantillon = db.relationship("Echantillon", back_populates="obtenir")
     chercheur = db.relationship("Chercheur", back_populates="obtenir")
@@ -169,6 +210,7 @@ class Obtenir(db.Model):
 
 
 class Maintenance(db.Model):
+    """ class maintenance"""
     __tablename__ = 'MAINTENANCE'
 
     idMaintenance = db.Column(db.Integer, primary_key=True)
@@ -182,10 +224,15 @@ class Maintenance(db.Model):
 
 
 class Necessiter(db.Model):
+    """ class necessiter"""
     __tablename__ = 'NECESSITER'
 
-    idMaintenance = db.Column(db.Integer, db.ForeignKey('MAINTENANCE.idMaintenance'), primary_key=True)
-    idPlate = db.Column(db.Integer, db.ForeignKey('PLATEFORME.idPlate'), primary_key=True)
+    idMaintenance = db.Column(db.Integer,
+                              db.ForeignKey('MAINTENANCE.idMaintenance'),
+                              primary_key=True)
+    idPlate = db.Column(db.Integer,
+                        db.ForeignKey('PLATEFORME.idPlate'),
+                        primary_key=True)
 
     maintenance = db.relationship("Maintenance", back_populates="necessiter")
     plateforme = db.relationship("Plateforme", back_populates="necessiter")
@@ -195,6 +242,7 @@ class Necessiter(db.Model):
 
 
 class Materiel(db.Model):
+    """ class materiel"""
     __tablename__ = 'MATERIEL'
 
     idMat = db.Column(db.Integer, primary_key=True)
@@ -209,10 +257,15 @@ class Materiel(db.Model):
 
 
 class Utiliser(db.Model):
+    """ class utiliser"""
     __tablename__ = 'UTILISER'
 
-    idMat = db.Column(db.Integer, db.ForeignKey('MATERIEL.idMat'), primary_key=True)
-    id_campagne = db.Column(db.Integer, db.ForeignKey('CAMPAGNE.id_campagne'), primary_key=True)
+    idMat = db.Column(db.Integer,
+                      db.ForeignKey('MATERIEL.idMat'),
+                      primary_key=True)
+    id_campagne = db.Column(db.Integer,
+                            db.ForeignKey('CAMPAGNE.id_campagne'),
+                            primary_key=True)
 
     materiel = db.relationship("Materiel", back_populates="utiliser")
     campagne = db.relationship("Campagne", back_populates="utiliser")
@@ -222,6 +275,7 @@ class Utiliser(db.Model):
 
 
 class BudgetMensuel(db.Model):
+    """ class budget mensuel"""
     __tablename__ = 'BUDGET_MENSUEL'
 
     id_budget = db.Column(db.Integer, primary_key=True)
@@ -231,7 +285,6 @@ class BudgetMensuel(db.Model):
 
     def __repr__(self):
         return f"<BudgetMensuel {self.mois}/{self.annee} montant={self.montant_budget}>"
-
 
 
 # DDL trigger creation for MySQL/MariaDB: create trigger after table creation
@@ -275,7 +328,8 @@ BEGIN
     where id_campagne=new.id_campagne;
 END ;''')
 
-event.listen(Mobiliser.__table__, 'after_create', trigger_insert_cout_chercheur)
+event.listen(Mobiliser.__table__, 'after_create',
+             trigger_insert_cout_chercheur)
 
 trigger_update_cout_chercheur = DDL('''
 CREATE TRIGGER updateCoutChercheur BEFORE UPDATE ON MOBILISER FOR EACH ROW
@@ -292,7 +346,8 @@ BEGIN
     where id_campagne=new.id_campagne;
 END ;''')
 
-event.listen(Mobiliser.__table__, 'after_create', trigger_update_cout_chercheur)
+event.listen(Mobiliser.__table__, 'after_create',
+             trigger_update_cout_chercheur)
 
 trigger_delete_cout_chercheur = DDL('''
 CREATE TRIGGER deleteCoutChercheur BEFORE DELETE ON MOBILISER FOR EACH ROW
@@ -304,8 +359,8 @@ BEGIN
     where id_campagne=old.id_campagne;
 END ;''')
 
-event.listen(Mobiliser.__table__, 'after_create', trigger_delete_cout_chercheur)
-
+event.listen(Mobiliser.__table__, 'after_create',
+             trigger_delete_cout_chercheur)
 
 trigger_insert_cout_materiel = DDL('''
 CREATE TRIGGER insertCoutMateriel BEFORE INSERT ON UTILISER FOR EACH ROW
@@ -402,7 +457,8 @@ BEGIN
     END IF;
 END ;''')
 
-event.listen(Mobiliser.__table__, 'after_create', trigger_check_mobilisation_unique)
+event.listen(Mobiliser.__table__, 'after_create',
+             trigger_check_mobilisation_unique)
 
 trigger_habilitation_mobiliser = DDL('''
 CREATE TRIGGER verif_habilitation_mobiliser BEFORE INSERT ON MOBILISER FOR EACH ROW
@@ -417,7 +473,8 @@ BEGIN
     END IF;
 END ;''')
 
-event.listen(Mobiliser.__table__, 'after_create', trigger_habilitation_mobiliser)
+event.listen(Mobiliser.__table__, 'after_create',
+             trigger_habilitation_mobiliser)
 
 trigger_check_maintenance_before_campagne = DDL('''
 CREATE TRIGGER checkMaintenanceAvantCampagne BEFORE INSERT ON APPARTENIR FOR EACH ROW
@@ -428,7 +485,8 @@ BEGIN
     UPDATE PLATEFORME set jour_avant_maintenance=jour_avant_maintenance-(select duree_jour from CAMPAGNE where id_campagne=NEW.id_campagne) where idPlate=NEW.idPlate;
 END ;''')
 
-event.listen(Appartenir.__table__, 'after_create', trigger_check_maintenance_before_campagne)
+event.listen(Appartenir.__table__, 'after_create',
+             trigger_check_maintenance_before_campagne)
 
 trigger_ajout_maintenance = DDL('''
 CREATE TRIGGER ajoutMaintenance AFTER INSERT ON NECESSITER FOR EACH ROW
@@ -464,7 +522,8 @@ BEGIN
     END IF;
 END ;''')
 
-event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_insert)
+event.listen(Appartenir.__table__, 'after_create',
+             trigger_verif_chevauchement_plateforme_insert)
 
 trigger_verif_chevauchement_plateforme_update = DDL('''
 CREATE TRIGGER verif_chevauchement_plateforme_update BEFORE UPDATE ON APPARTENIR FOR EACH ROW
@@ -492,7 +551,8 @@ BEGIN
     END IF;
 END ;''')
 
-event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_update)
+event.listen(Appartenir.__table__, 'after_create',
+             trigger_verif_chevauchement_plateforme_update)
 
 trigger_verif_minNbPers_campagne_update = DDL('''
 CREATE TRIGGER verif_minNbPers_campagne_update BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
@@ -502,4 +562,5 @@ BEGIN
     END IF;
 END ;''')
 
-event.listen(Campagne.__table__, 'after_create', trigger_verif_minNbPers_campagne_update)
+event.listen(Campagne.__table__, 'after_create',
+             trigger_verif_minNbPers_campagne_update)
