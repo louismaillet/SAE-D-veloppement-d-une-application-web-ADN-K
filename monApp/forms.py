@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
-from wtforms.fields import StringField, HiddenField, SelectField, PasswordField, DecimalField
-from wtforms.validators import DataRequired, EqualTo, Optional
+from wtforms.fields import StringField, HiddenField, SelectField, PasswordField
+from wtforms.validators import DataRequired
 from monApp import db
 
 class ConnexionForm(FlaskForm):

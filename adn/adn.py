@@ -1,8 +1,7 @@
 import random
-from typing import List
+from typing import List, TYPE_CHECKING, Callable
 from abc import ABC, abstractmethod
 import statistics
-from typing import List, TYPE_CHECKING, Callable
 
 NUCLEOTIDES = ['A', 'T', 'C', 'G']
 

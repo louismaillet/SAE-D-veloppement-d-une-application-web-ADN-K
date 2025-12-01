@@ -1,7 +1,6 @@
 from hashlib import sha256
-from .app import app
-from flask import abort, render_template, request, url_for, redirect, flash, session, g
-from .app import db, app
+from flask import render_template, request, url_for, redirect, flash
+from .app import app, db
 from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon, Maintenance, Necessiter
 from sqlalchemy import or_, func, extract
 import logging as lg
@@ -13,7 +12,6 @@ from datetime import datetime
 import sys
 import os
 from sqlalchemy.exc import OperationalError
-from flask import flash
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
 from adn import Adn, fichier_to_lst, reconstruire_arbre
@@ -331,7 +329,6 @@ def inscription():
             flash("Cet identifiant est déjà utilisé. Veuillez en choisir un autre.", "error")
             return render_template("inscription.html")
 
-        from hashlib import sha256
         m = sha256()
         m.update(mdp.encode())
         mdp_hash = m.hexdigest()
@@ -458,14 +455,6 @@ def recherche_campagne():
 def detail_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
-
-@app.route('/campagnes/')
-def campagnes():
-        return render_template("campagnes.html")
-
-@app.route('/adn/')
-def adn():
-    return render_template("adn.html")
 
 @app.route('/televersement/', methods=['GET', 'POST'])
 @login_required

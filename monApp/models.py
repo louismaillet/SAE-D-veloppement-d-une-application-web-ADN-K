@@ -1,7 +1,5 @@
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import event, DDL
-from datetime import datetime
-from .app import db,login_manager
+from .app import db, login_manager
 from flask_login import UserMixin
 
 class Chercheur(db.Model, UserMixin):
