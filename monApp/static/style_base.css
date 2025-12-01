@@ -40,7 +40,7 @@ body{
 
 .nav-left{ display:flex; align-items:center; gap:12px; }
 .nav-left a{ display:inline-flex; align-items:center; }
-.nav-logo{ height:48px; width:auto; display:block; }
+.nav-logo{ height: 200px; width:auto; display:block; }
 
 /* center navigation (ul.nav-links > li > a) */
 nav{ flex:1; display:flex; justify-content:center; }
