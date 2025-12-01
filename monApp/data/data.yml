@@ -406,121 +406,121 @@ CHERCHEUR:
 PLATEFORME:
   - id_plateforme: 1
     nom: 'Séquençage NGS'
-    capacite: 8
+    minNbPers: 0
     cout_journalier: 3500.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 2
     nom: 'Microscopie confocale'
-    capacite: 4
+    minNbPers: 0
     cout_journalier: 2200.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 3
     nom: 'Cytométrie flux'
-    capacite: 5
+    minNbPers: 0
     cout_journalier: 1800.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 4
     nom: 'Protéomique'
-    capacite: 6
+    minNbPers: 0
     cout_journalier: 2800.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 5
     nom: 'Génomique fonctionnelle'
-    capacite: 7
+    minNbPers: 0
     cout_journalier: 3200.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 6
     nom: 'Culture cellulaire L2'
-    capacite: 10
+    minNbPers: 0
     cout_journalier: 1500.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 7
     nom: 'Bioinformatique'
-    capacite: 12
+    minNbPers: 0
     cout_journalier: 2500.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 8
     nom: 'Spectrométrie masse'
-    capacite: 5
+    minNbPers: 0
     cout_journalier: 3800.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 9
     nom: 'RMN 600MHz'
-    capacite: 3
+    minNbPers: 0
     cout_journalier: 4200.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 10
     nom: 'Cristallographie'
-    capacite: 4
+    minNbPers: 0
     cout_journalier: 2900.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 11
     nom: 'Imagerie cellulaire'
-    capacite: 6
+    minNbPers: 0
     cout_journalier: 2100.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 12
     nom: 'PCR temps réel'
-    capacite: 8
+    minNbPers: 0
     cout_journalier: 1600.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 13
     nom: 'Western blot'
-    capacite: 5
+    minNbPers: 0
     cout_journalier: 1200.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 14
     nom: 'ELISA automatisé'
-    capacite: 4
+    minNbPers: 0
     cout_journalier: 1400.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 15
     nom: 'Chromatographie HPLC'
-    capacite: 6
+    minNbPers: 0
     cout_journalier: 2600.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 16
     nom: 'Microbiologie L3'
-    capacite: 8
+    minNbPers: 0
     cout_journalier: 3000.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 17
     nom: 'Animalerie'
-    capacite: 15
+    minNbPers: 0
     cout_journalier: 2300.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 18
     nom: 'Chimie analytique'
-    capacite: 7
+    minNbPers: 0
     cout_journalier: 2000.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 19
     nom: 'Biologie moléculaire'
-    capacite: 9
+    minNbPers: 0
     cout_journalier: 1900.00
     stock: 100
     jour_avant_maintenance: 100
   - id_plateforme: 20
     nom: 'Génotypage'
-    capacite: 6
+    minNbPers: 0
     cout_journalier: 2400.00
     stock: 100
     jour_avant_maintenance: 100
