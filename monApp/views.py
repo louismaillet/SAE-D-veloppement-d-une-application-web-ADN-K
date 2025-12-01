@@ -743,6 +743,11 @@ def ajoute_technique():
         
     return render_template('ajoute_technique.html')
 
+@app.route('/parametres/')
+@login_required
+def parametres():
+    return render_template('parametres.html')
+
 
 @app.route("/page-fouille/<int:id_campagne>/ajouter-chercheur/<int:id_chercheur>", methods=['POST'])
 def ajouter_chercheur_fouille(id_campagne, id_chercheur):
