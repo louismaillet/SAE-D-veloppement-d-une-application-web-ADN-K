@@ -106,7 +106,7 @@ def loaddb(filename):
         obj = Plateforme(
             idPlate=entry.get('id_plateforme'),
             nom=entry.get('nom'),
-            cout_par_jour=entry.get('cout_par_jour'),
+            cout_par_jour=entry.get('cout_journalier'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance')
         )
         db.session.merge(obj)
