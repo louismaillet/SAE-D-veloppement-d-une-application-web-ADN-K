@@ -1,9 +1,8 @@
-
 :root {
     --bg-page: #f0f2f5;
     --bg-container: #ffffff;
-    --bg-card: #fdfdfd; 
-    --bg-card-alt: #f5f5f5; 
+    --bg-card: #fdfdfd;
+    --bg-card-alt: #f5f5f5;
     --text-primary: #333333;
     --text-secondary: #757575;
     --border-color: #eeeeee;
@@ -26,7 +25,10 @@ body {
     background-color: var(--bg-page);
     color: var(--text-primary);
     line-height: 1.5;
-    padding: 2rem;
+    padding-top: 120px;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 
 img {
@@ -80,7 +82,7 @@ button {
     .main-content {
         grid-template-areas:
             "site team aside"
-            "tools tools tools"; 
+            "tools tools tools";
     }
 }
 
@@ -107,7 +109,6 @@ button {
             "tools";
     }
 }
-
 
 .card {
     background-color: var(--bg-card);
@@ -271,7 +272,7 @@ button {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 1rem; 
+    font-size: 1rem;
     display: grid;
     place-items: center;
 }
@@ -393,4 +394,22 @@ button {
     font-weight: 600;
     margin-bottom: 1rem;
     color: var(--text-primary);
+}
+
+.campagne-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.campagne-switcher label {
+    font-weight: bold;
+    margin-right: 6px;
+}
+.campagne-switcher select {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #f8f8f8;
+    font-size: 1em;
 }

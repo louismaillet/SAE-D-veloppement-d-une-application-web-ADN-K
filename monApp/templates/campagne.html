@@ -33,7 +33,7 @@
             <select id="plateforme_id" name="plateforme_id" required>
                 <option value="">-- Sélectionnez une plateforme --</option>
                 {% for p in toutes_les_plateformes %}
-                    <option value="{{ p.idPlate }}">{{ p.nom }}</option>
+                    <option value="{{ p.idPlate }}" data-habilitations-requises="{{ p.habilitations_requises_ids }}">{{ p.nom }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -48,7 +48,7 @@
             </div>
             <div class="researcher-grid">
                 {% for chercheur in chercheurs_disponibles %}
-                <label class="researcher-card">
+                <label class="researcher-card" data-habilitations="{{ chercheur.habilitations_ids }}">
                     <input type="checkbox" name="chercheurs_a_ajouter" value="{{ chercheur.idChercheur }}" class="researcher-checkbox">
                     <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
                     <span class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</span>
@@ -66,15 +66,46 @@
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('search-chercheur');
     const researcherCards = document.querySelectorAll('.researcher-card');
+    const plateformeSelect = document.getElementById('plateforme_id');
 
-    searchInput.addEventListener('input', function(e) {
-        const searchTerm = e.target.value.toLowerCase();
+    function filterResearchers() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedPlateforme = plateformeSelect.options[plateformeSelect.selectedIndex];
+        const requiredHabilitations = selectedPlateforme.dataset.habilitationsRequises ? selectedPlateforme.dataset.habilitationsRequises.split(',').filter(id => id) : [];
 
         researcherCards.forEach(card => {
             const name = card.querySelector('.name').textContent.toLowerCase();
-            card.style.display = name.includes(searchTerm) ? '' : 'none';
+            const researcherHabilitations = card.dataset.habilitations ? card.dataset.habilitations.split(',') : [];
+
+            // Condition 1: Le nom du chercheur correspond à la recherche
+            const nameMatch = name.includes(searchTerm);
+
+            // Condition 2: Le chercheur a les habilitations requises
+            let habilitationMatch = false;
+            if (requiredHabilitations.length === 0) {
+                // Si aucune plateforme n'est sélectionnée, ou si la plateforme ne requiert aucune habilitation,
+                // tous les chercheurs sont considérés comme "compatibles" à ce stade.
+                habilitationMatch = true;
+            } else {
+                // Le chercheur doit avoir AU MOINS UNE des habilitations requises par la plateforme.
+                habilitationMatch = requiredHabilitations.some(reqId => researcherHabilitations.includes(reqId));
+            }
+
+            // La carte du chercheur n'est affichée que si les deux conditions sont vraies.
+            if (nameMatch && habilitationMatch) {
+                card.style.display = ''; // Affiche la carte
+            } else {
+                card.style.display = 'none'; // Masque la carte
+            }
         });
-    });
+    }
+
+    // Appliquer le filtre dès qu'on tape un nom ou qu'on change de plateforme
+    searchInput.addEventListener('input', filterResearchers);
+    plateformeSelect.addEventListener('change', filterResearchers);
+
+    // Lancer un premier filtre au chargement de la page
+    filterResearchers();
 });
 </script>
 {% endblock %}

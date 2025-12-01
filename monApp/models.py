@@ -40,7 +40,7 @@ class Plateforme(db.Model):
 
     idPlate = db.Column(db.Integer, primary_key=True)
     nom = db.Column(db.String(50), unique=True)
-    nbPers = db.Column(db.Integer)
+    minNbPers = db.Column(db.Integer)
     cout_par_jour = db.Column(db.Numeric(15, 2))
     jour_avant_maintenance = db.Column(db.Integer)
 
@@ -495,3 +495,13 @@ BEGIN
 END ;''')
 
 event.listen(Appartenir.__table__, 'after_create', trigger_verif_chevauchement_plateforme_update)
+
+trigger_verif_minNbPers_campagne_update = DDL('''
+CREATE TRIGGER verif_minNbPers_campagne_update BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
+BEGIN
+    IF (SELECT COUNT(*) FROM APPARTENIR WHERE id_campagne = NEW.id_campagne) < (SELECT minNbPers FROM PLATEFORME WHERE idPlate = (SELECT idPlate FROM APPARTENIR WHERE id_campagne = NEW.id_campagne)) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Erreur : Le nombre de plateformes associées à la campagne ne respecte pas le minimum requis de personnel.';
+    END IF;
+END ;''')
+
+event.listen(Campagne.__table__, 'after_create', trigger_verif_minNbPers_campagne_update)

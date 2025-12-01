@@ -2,7 +2,7 @@ from hashlib import sha256
 from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session, g
 from .app import db, app
-from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon, Maintenance, Necessiter
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -79,13 +79,20 @@ def campagne(id_campagne=None):
 
         toutes_les_plateformes = Plateforme.query.all()
 
+        for chercheur in chercheurs_disponibles:
+            chercheur.habilitations_ids = ",".join(str(p.idH) for p in chercheur.posseder)
+
+        for plateforme in toutes_les_plateformes:
+            plateforme.habilitations_requises_ids = ",".join(str(r.idH) for r in plateforme.requerir)
+
         return render_template(
                 "campagne.html",
                 campagne_selectionnee=campagne_selectionnee,
                 chercheurs_mobilises=chercheurs_mobilises,
                 tous_les_chercheurs=tous_les_chercheurs,
                 chercheurs_disponibles=chercheurs_disponibles,
-                toutes_les_plateformes=toutes_les_plateformes
+                toutes_les_plateformes=toutes_les_plateformes,
+                chercheur=current_user
         )
 
 @app.route('/campagne/creer', methods=['POST'])
@@ -99,37 +106,71 @@ def creer_campagne():
     nom_campagne = request.form.get('nom_campagne')
     start_date_str = request.form.get('start_date')
     end_date_str = request.form.get('end_date')
+    start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+    end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+    lg.warning(int((end_date - start_date).days + 1))
+
+    campagne = Campagne(
+        nom=nom_campagne,
+        budget=0.0,
+        date_debut=start_date,
+        duree_jour=int((end_date - start_date).days + 1),
+        statut="En attente",
+        idChercheurPatron=current_user.idChercheur
+    )
+    db.session.add(campagne)
+    db.session.flush()
+
     plateforme_id = request.form.get('plateforme_id')
+    if not plateforme_id:
+        db.session.rollback()
+        flash("Aucune plateforme sélectionnée.", "error")
+        return redirect(url_for('campagne'))
 
     try:
-        campagne = Campagne.query.get(campagne_id)
-        if not campagne:
-            return {"success": False, "error": "Campagne non trouvée"}, 404
+        plateforme_obj = Plateforme.query.get(int(plateforme_id))
+    except Exception:
+        plateforme_obj = None
 
-        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
-        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+    if not plateforme_obj:
+        db.session.rollback()
+        flash("Plateforme introuvable.", "error")
+        return redirect(url_for('campagne'))
 
-        campagne.date_debut = start_date
-        campagne.duree_jours = (end_date - start_date).days + 1
-        campagne.statut = 'En attente'
-        campagne.idChercheurPatron = current_user.idChercheur
+    appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=plateforme_obj.idPlate)
+    db.session.add(appartenance)
 
-        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
-        if relation_existante:
-            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
+    chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
+    if plateforme_obj.minNbPers and len(chercheurs_a_ajouter_ids) > plateforme_obj.minNbPers:
+        db.session.rollback()
+        flash(f"Erreur : Le nombre de chercheurs ({len(chercheurs_a_ajouter_ids)}) dépasse la capacité de la plateforme '{plateforme_obj.nom}' ({plateforme_obj.minNbPers}).", "error")
+        return redirect(url_for('campagne'))
 
 
-        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
-        db.session.add(appartenance)
+    for chercheur_id in chercheurs_a_ajouter_ids:
+        if not chercheur_id:
+            continue
+        try:
+            cid = int(chercheur_id)
+        except ValueError:
+            continue
+        if Chercheur.query.get(cid):
+            mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=cid)
+            db.session.add(mobilisation)
+
+    try:
         db.session.commit()
-
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par l'utilisateur {current_user.identifiant}.")
         flash("Campagne créée avec succès !", "success")
         return redirect(url_for('home_chercheur'))
-    except Exception as e:
+    except OperationalError as e:
         db.session.rollback()
-        flash(f"Erreur lors de la création de la campagne : {str(e)}", "error")
+        if 'plateforme est déjà mobilisée' in str(e):
+            flash("Impossible de créer la campagne : la plateforme sélectionnée est déjà utilisée sur ces dates.", "error")
+        else:
+            flash(f"Une erreur de base de données est survenue : {e}", "error")
         return redirect(url_for('campagne'))
+
 
 @app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
 @login_required
@@ -743,6 +784,7 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
         else:
             raise e
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
 @app.route('/reconstruction_arbre/', methods=['GET', 'POST'])
 @login_required
 def reconstruction_arbre():
@@ -796,3 +838,30 @@ def reconstruction_arbre():
                          echantillons=echantillons, 
                          arbre_resultat=arbre_resultat,
                          echantillons_selectionnes=echantillons_selectionnes)
+
+@app.route('/maintenance/')
+@technique_required
+def maintenance():
+    plateformes = Plateforme.query.order_by(Plateforme.jour_avant_maintenance).all()
+    return render_template('maintenance.html', plateformes=plateformes)
+
+
+@app.route('/maintenance/planifier/<int:idPlate>', methods=['POST'])
+@technique_required
+def planifier_maintenance(idPlate):
+    try:
+        nouvelle = Maintenance(dateRealise=datetime.now().date(), commentaire=request.form.get('commentaire', 'Planifiée via interface'))
+        db.session.add(nouvelle)
+        db.session.commit()
+
+        assoc = Necessiter(idMaintenance=nouvelle.idMaintenance, idPlate=idPlate)
+        db.session.add(assoc)
+        db.session.commit()
+
+        flash("Maintenance planifiée avec succès.", "success")
+    except Exception as e:
+        db.session.rollback()
+        lg.error(f"Erreur lors de la planification de la maintenance: {e}")
+        flash(f"Erreur lors de la planification de la maintenance : {e}", "danger")
+
+    return redirect(url_for('maintenance'))
