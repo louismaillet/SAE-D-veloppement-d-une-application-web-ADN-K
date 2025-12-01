@@ -1,5 +1,8 @@
 {% extends 'base_technique.html' %}
 {% block main %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='gestion_habilitations.css') }}">
+{% endblock %}
 <div class="habilitation-container">
     <h2>Gestion des habilitations des chercheurs</h2>
     <form method="get" class="search-form">

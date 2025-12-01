@@ -70,12 +70,12 @@ button {
 
 .main-content {
     display: grid;
-    grid-template-columns: 2fr 1.5fr 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: 2fr 1.5fr 1fr; 
+    grid-template-rows: auto auto; 
     gap: 1.5rem;
     grid-template-areas:
         "site team aside"
-        "tools tools aside";
+        "tools tools aside"; 
 }
 
 @media (max-width: 1400px) {

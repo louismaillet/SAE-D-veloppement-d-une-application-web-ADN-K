@@ -1,16 +1,14 @@
-/* Conteneur principal centré avec un léger fond */
 .add-materiel-container {
     max-width: 600px;
-    margin: 40px auto; /* Centré horizontalement */
+    margin: 40px auto;
     padding: 30px;
     background-color: #f9f9f9;
     border: 1px solid #ddd;
-    border-radius: 8px; /* Coins arrondis */
+    border-radius: 8px;
     font-family: sans-serif;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-/* Titres */
 .add-materiel-container h2, 
 .add-materiel-container h3 {
     text-align: center;
@@ -18,12 +16,10 @@
     margin-bottom: 20px;
 }
 
-/* Espacement des champs du formulaire */
 .form-group {
     margin-bottom: 15px;
 }
 
-/* Labels en gras */
 .form-label {
     display: block;
     margin-bottom: 5px;
@@ -31,20 +27,18 @@
     color: #555;
 }
 
-/* Champs de saisie propres */
 .form-control {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Empêche le débordement */
+    box-sizing: border-box;
 }
 
-/* Bouton principal (Ajouter) */
 .btn-primary {
     width: 100%;
     padding: 12px;
-    background-color: #007bff; /* Bleu standard */
+    background-color: #007bff;
     color: white;
     border: none;
     border-radius: 4px;
@@ -57,9 +51,8 @@
     background-color: #0056b3;
 }
 
-/* Liste du matériel existant */
 ul {
-    list-style: none; /* Enlève les puces */
+    list-style: none;
     padding: 0;
 }
 
@@ -68,11 +61,10 @@ li {
     border-bottom: 1px solid #eee;
     padding: 10px;
     display: flex;
-    justify-content: space-between; /* Texte à gauche, bouton à droite */
+    justify-content: space-between;
     align-items: center;
 }
 
-/* Bouton de suppression (rouge petit) */
 .btn-delete {
     background-color: #dc3545;
     color: white;
@@ -87,7 +79,6 @@ li {
     background-color: #a71d2a;
 }
 
-/* Lien de retour (style bouton gris) */
 a.btn {
     display: block;
     text-align: center;

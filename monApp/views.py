@@ -1,7 +1,6 @@
 from hashlib import sha256
 from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session, g
-# Import des modèles de la base de données
 from .app import db, app
 from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon, Maintenance, Necessiter
 from sqlalchemy import or_, func, extract
@@ -16,7 +15,6 @@ import os
 from sqlalchemy.exc import OperationalError
 from flask import flash
 
-# Ajouter le dossier adn au path pour importer le module adn
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'adn'))
 from adn import Adn, fichier_to_lst, reconstruire_arbre
 
@@ -66,28 +64,21 @@ def connexion():
 @app.route('/campagne/')
 @app.route('/campagne/<int:id_campagne>', methods=['GET', 'POST'])
 def campagne(id_campagne=None):
-        # Coordonnées approximatives pour les villes françaises
 
         if id_campagne:
-            # Mode planification d'une campagne existante
             campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
         else:
-            # Mode création : on crée un objet Campagne vide pour le template
             campagne_selectionnee = Campagne(nom="Nouvelle Campagne")
 
         chercheurs_mobilises = campagne_selectionnee.mobiliser
         
-        # Récupérer TOUS les chercheurs pour le formulaire de création (partie gauche)
         tous_les_chercheurs = Chercheur.query.order_by(Chercheur.nom).all()
 
-        # Chercheurs déjà mobilisés pour cette campagne
         chercheurs_mobilises_ids = [m.idChercheur for m in chercheurs_mobilises]
         chercheurs_disponibles = [c for c in tous_les_chercheurs if c.idChercheur not in chercheurs_mobilises_ids]
 
-        # Récupérer toutes les plateformes pour la liste déroulante
         toutes_les_plateformes = Plateforme.query.all()
 
-        # Pré-charger les habilitations pour le filtrage côté client
         for chercheur in chercheurs_disponibles:
             chercheur.habilitations_ids = ",".join(str(p.idH) for p in chercheur.posseder)
 
@@ -112,14 +103,9 @@ def creer_campagne():
     lg.warning(f'Request.form keys: {list(request.form.keys())}')
     for key, value in request.form.items():
         lg.warning(f'Form data - {key}: {value}')
-    nom_campagne = request.form.get('nom_campagne') # Nom de la campagne
+    nom_campagne = request.form.get('nom_campagne')
     start_date_str = request.form.get('start_date')
     end_date_str = request.form.get('end_date')
-    #chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
-
-    #if not all([nom_campagne, start_date_str, end_date_str, plateforme_id]):
-    #    flash("Données manquantes pour créer la campagne.", "error")
-    #    return redirect(url_for('campagne'))
     start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
     end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
     lg.warning(int((end_date - start_date).days + 1))
@@ -133,10 +119,8 @@ def creer_campagne():
         idChercheurPatron=current_user.idChercheur
     )
     db.session.add(campagne)
-    # flush to get campagne.id_campagne without committing yet
     db.session.flush()
 
-    # Récupérer et valider la plateforme fournie par le formulaire
     plateforme_id = request.form.get('plateforme_id')
     if not plateforme_id:
         db.session.rollback()
@@ -156,7 +140,6 @@ def creer_campagne():
     appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=plateforme_obj.idPlate)
     db.session.add(appartenance)
 
-    # Vérification du nombre de chercheurs par rapport à la capacité de la plateforme
     chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
     if plateforme_obj.minNbPers and len(chercheurs_a_ajouter_ids) > plateforme_obj.minNbPers:
         db.session.rollback()
@@ -164,7 +147,6 @@ def creer_campagne():
         return redirect(url_for('campagne'))
 
 
-    # Ajout des chercheurs sélectionnés (vérifier qu'ils existent)
     for chercheur_id in chercheurs_a_ajouter_ids:
         if not chercheur_id:
             continue
@@ -176,7 +158,6 @@ def creer_campagne():
             mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=cid)
             db.session.add(mobilisation)
 
-    # Tout est prêt, commit
     try:
         db.session.commit()
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par l'utilisateur {current_user.identifiant}.")
@@ -195,7 +176,6 @@ def creer_campagne():
 @login_required
 def ajouter_chercheurs_campagne(id_campagne):
     campagne = Campagne.query.get_or_404(id_campagne)
-    # Gère l'ajout depuis une liste (getlist) ou un seul ajout (get)
     ids_chercheurs_a_ajouter_list = request.form.getlist('chercheurs_a_ajouter')
     id_chercheur_unique = request.form.get('chercheur_id')
 
@@ -206,7 +186,7 @@ def ajouter_chercheurs_campagne(id_campagne):
     try:
         chercheurs_ids = ids_chercheurs_a_ajouter_list + ([id_chercheur_unique] if id_chercheur_unique else [])
         for chercheur_id in chercheurs_ids:
-            if chercheur_id: # S'assurer que l'ID n'est pas vide
+            if chercheur_id:
                 mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=int(chercheur_id))
                 db.session.add(mobilisation)
         db.session.commit()
@@ -331,8 +311,6 @@ def logout():
 @app.route('/inscription/', methods=['GET', 'POST'])
 def inscription():
     if request.method == 'POST':
-        # --- LOGIQUE SIMPLIFIÉE ---
-        # 1. Récupérer les données directement depuis le formulaire
         nom = request.form.get('nom')
         prenom = request.form.get('prenom')
         identifiant = request.form.get('identifiant')
@@ -340,7 +318,6 @@ def inscription():
         confirmation_mdp = request.form.get('confirmation_mdp')
         tarif_horaire = request.form.get('tarif_horaire')
 
-        # 2. Validations manuelles simples
         if not all([nom, prenom, identifiant, mdp, confirmation_mdp, tarif_horaire]):
             flash("Tous les champs sont obligatoires.", "error")
             return render_template("inscription.html")
@@ -354,7 +331,6 @@ def inscription():
             flash("Cet identifiant est déjà utilisé. Veuillez en choisir un autre.", "error")
             return render_template("inscription.html")
 
-        # 3. Hachage du mot de passe et création
         from hashlib import sha256
         m = sha256()
         m.update(mdp.encode())
@@ -379,7 +355,6 @@ def inscription():
             flash(f"Une erreur est survenue lors de la création du compte : {e}", "error")
             return render_template("inscription.html")
 
-    # Si la méthode est GET, on affiche simplement le formulaire
     return render_template("inscription.html")
 
 @app.route('/home_chercheur/')
@@ -440,9 +415,7 @@ def budget_mensuel():
     budgets = query.order_by(BudgetMensuel.annee.desc(), BudgetMensuel.mois.desc()).all()
     annees_disponibles = db.session.query(BudgetMensuel.annee).distinct().order_by(BudgetMensuel.annee.desc()).all()
     annees_disponibles = [a[0] for a in annees_disponibles]
-    
-    # Pour chaque budget, calculer la somme des budgets des campagnes qui commencent ce mois
-    # (en excluant les campagnes avec statut "En attente")
+
     for budget in budgets:
         somme = db.session.query(func.sum(Campagne.budget)).filter(
             extract('month', Campagne.date_debut) == budget.mois,
@@ -795,7 +768,6 @@ def parametres():
 def ajouter_chercheur_fouille(id_campagne, id_chercheur):
     campagne = Campagne.query.get_or_404(id_campagne)
     chercheur = Chercheur.query.get_or_404(id_chercheur)
-    # Vérifier si le chercheur est déjà mobilisé sur cette campagne
     deja_mobilise = Mobiliser.query.filter_by(id_campagne=id_campagne, idChercheur=id_chercheur).first()
     if deja_mobilise:
         flash("Ce chercheur est déjà mobilisé sur cette campagne.", "warning")
@@ -803,7 +775,7 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
     try:
         mobilisation = Mobiliser(id_campagne=id_campagne, idChercheur=id_chercheur)
         db.session.add(mobilisation)
-        db.session.commit()  # Ici le Trigger SQL peut bloquer si le chercheur est occupé ailleurs
+        db.session.commit() #  Ici le Trigger SQL peut bloquer si le chercheur est occupé ailleurs
         flash("Chercheur ajouté avec succès !", "success")
     except OperationalError as e:
         db.session.rollback()
@@ -846,18 +818,15 @@ def reconstruction_arbre():
                 sequence_lst = fichier_to_lst(filepath)
                 adn_obj = Adn(len(sequence_lst))
                 adn_obj.sequence = sequence_lst
-                # On attache le nom de l'échantillon à l'objet Adn pour l'affichage
                 adn_obj.nom_espece = ech.nom 
                 sequences_adn.append(adn_obj)
 
-            # Choix de la fonction de distance
             methode_distance = request.form.get('distance_func', 'naif')
             if methode_distance == 'levenshtein':
                 fonction_distance = Adn.distance_levenshtein
             else:
                 fonction_distance = Adn.distance_naif
 
-            # Reconstruction de l'arbre
             racine_arbre = reconstruire_arbre(sequences_adn, fonction_distance)
             arbre_resultat = repr(racine_arbre)
 
@@ -881,12 +850,10 @@ def maintenance():
 @technique_required
 def planifier_maintenance(idPlate):
     try:
-        # Crée un enregistrement de maintenance et la relation necessiter pour déclencher le trigger
         nouvelle = Maintenance(dateRealise=datetime.now().date(), commentaire=request.form.get('commentaire', 'Planifiée via interface'))
         db.session.add(nouvelle)
         db.session.commit()
 
-        # Lier la maintenance à la plateforme
         assoc = Necessiter(idMaintenance=nouvelle.idMaintenance, idPlate=idPlate)
         db.session.add(assoc)
         db.session.commit()

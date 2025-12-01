@@ -72,7 +72,6 @@ body {
     max-width: 280px; 
 }
 
-/* compatibility: anciennes classes */
 .form-group,
 .login-form-group {
     margin-bottom: 25px;
@@ -121,7 +120,6 @@ body {
     font-weight: bold;
 }
 
-/* compatibility: nouveau nom de bouton et texte d'inscription */
 .connect-button,
 .login-form-button {
     width: 100%;
