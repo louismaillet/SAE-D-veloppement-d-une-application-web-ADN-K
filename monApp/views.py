@@ -3,7 +3,7 @@ from .app import app
 from flask import abort, render_template, request, url_for, redirect, flash, session, g
 # Import des modèles de la base de données
 from .app import db, app
-from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon
+from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon, Maintenance, Necessiter
 from sqlalchemy import or_, func, extract
 import logging as lg
 from .forms import ConnexionForm
@@ -807,6 +807,7 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
         else:
             raise e
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
+
 @app.route('/reconstruction_arbre/', methods=['GET', 'POST'])
 @login_required
 def reconstruction_arbre():
@@ -863,3 +864,32 @@ def reconstruction_arbre():
                          echantillons=echantillons, 
                          arbre_resultat=arbre_resultat,
                          echantillons_selectionnes=echantillons_selectionnes)
+
+@app.route('/maintenance/')
+@technique_required
+def maintenance():
+    plateformes = Plateforme.query.order_by(Plateforme.jour_avant_maintenance).all()
+    return render_template('maintenance.html', plateformes=plateformes)
+
+
+@app.route('/maintenance/planifier/<int:idPlate>', methods=['POST'])
+@technique_required
+def planifier_maintenance(idPlate):
+    try:
+        # Crée un enregistrement de maintenance et la relation necessiter pour déclencher le trigger
+        nouvelle = Maintenance(dateRealise=datetime.now().date(), commentaire=request.form.get('commentaire', 'Planifiée via interface'))
+        db.session.add(nouvelle)
+        db.session.commit()
+
+        # Lier la maintenance à la plateforme
+        assoc = Necessiter(idMaintenance=nouvelle.idMaintenance, idPlate=idPlate)
+        db.session.add(assoc)
+        db.session.commit()
+
+        flash("Maintenance planifiée avec succès.", "success")
+    except Exception as e:
+        db.session.rollback()
+        lg.error(f"Erreur lors de la planification de la maintenance: {e}")
+        flash(f"Erreur lors de la planification de la maintenance : {e}", "danger")
+
+    return redirect(url_for('maintenance'))
