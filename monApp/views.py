@@ -87,13 +87,21 @@ def campagne(id_campagne=None):
         # Récupérer toutes les plateformes pour la liste déroulante
         toutes_les_plateformes = Plateforme.query.all()
 
+        # Pré-charger les habilitations pour le filtrage côté client
+        for chercheur in chercheurs_disponibles:
+            chercheur.habilitations_ids = ",".join(str(p.idH) for p in chercheur.posseder)
+
+        for plateforme in toutes_les_plateformes:
+            plateforme.habilitations_requises_ids = ",".join(str(r.idH) for r in plateforme.requerir)
+
         return render_template(
                 "campagne.html",
                 campagne_selectionnee=campagne_selectionnee,
                 chercheurs_mobilises=chercheurs_mobilises,
                 tous_les_chercheurs=tous_les_chercheurs,
                 chercheurs_disponibles=chercheurs_disponibles,
-                toutes_les_plateformes=toutes_les_plateformes
+                toutes_les_plateformes=toutes_les_plateformes,
+                chercheur=current_user
         )
 
 @app.route('/campagne/creer', methods=['POST'])
@@ -107,47 +115,81 @@ def creer_campagne():
     nom_campagne = request.form.get('nom_campagne') # Nom de la campagne
     start_date_str = request.form.get('start_date')
     end_date_str = request.form.get('end_date')
-    plateforme_id = request.form.get('plateforme_id')
     #chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
 
     #if not all([nom_campagne, start_date_str, end_date_str, plateforme_id]):
     #    flash("Données manquantes pour créer la campagne.", "error")
     #    return redirect(url_for('campagne'))
+    start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
+    end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+    lg.warning(int((end_date - start_date).days + 1))
+
+    campagne = Campagne(
+        nom=nom_campagne,
+        budget=0.0,
+        date_debut=start_date,
+        duree_jour=int((end_date - start_date).days + 1),
+        statut="En attente",
+        idChercheurPatron=current_user.idChercheur
+    )
+    db.session.add(campagne)
+    # flush to get campagne.id_campagne without committing yet
+    db.session.flush()
+
+    # Récupérer et valider la plateforme fournie par le formulaire
+    plateforme_id = request.form.get('plateforme_id')
+    if not plateforme_id:
+        db.session.rollback()
+        flash("Aucune plateforme sélectionnée.", "error")
+        return redirect(url_for('campagne'))
 
     try:
-        campagne = Campagne.query.get(campagne_id)
-        if not campagne:
-            return {"success": False, "error": "Campagne non trouvée"}, 404
+        plateforme_obj = Plateforme.query.get(int(plateforme_id))
+    except Exception:
+        plateforme_obj = None
 
-        start_date = datetime.fromisoformat(start_date_str.replace('Z', '+00:00')).date()
-        end_date = datetime.fromisoformat(end_date_str.replace('Z', '+00:00')).date()
+    if not plateforme_obj:
+        db.session.rollback()
+        flash("Plateforme introuvable.", "error")
+        return redirect(url_for('campagne'))
 
-        campagne.date_debut = start_date
-        campagne.duree_jours = (end_date - start_date).days + 1
-        campagne.statut = 'En attente'
-        campagne.idChercheurPatron = current_user.idChercheur
+    appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=plateforme_obj.idPlate)
+    db.session.add(appartenance)
 
-        relation_existante = Appartenir.query.filter_by(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id)).first()
-        if relation_existante:
-            return {"success": False, "error": "La relation entre cette campagne et cette plateforme existe déjà."}, 400
+    # Vérification du nombre de chercheurs par rapport à la capacité de la plateforme
+    chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
+    if plateforme_obj.nbPers and len(chercheurs_a_ajouter_ids) > plateforme_obj.nbPers:
+        db.session.rollback()
+        flash(f"Erreur : Le nombre de chercheurs ({len(chercheurs_a_ajouter_ids)}) dépasse la capacité de la plateforme '{plateforme_obj.nom}' ({plateforme_obj.nbPers}).", "error")
+        return redirect(url_for('campagne'))
 
 
-        appartenance = Appartenir(id_campagne=campagne.id_campagne, idPlate=int(plateforme_id))
-        db.session.add(appartenance)
+    # Ajout des chercheurs sélectionnés (vérifier qu'ils existent)
+    for chercheur_id in chercheurs_a_ajouter_ids:
+        if not chercheur_id:
+            continue
+        try:
+            cid = int(chercheur_id)
+        except ValueError:
+            continue
+        if Chercheur.query.get(cid):
+            mobilisation = Mobiliser(id_campagne=campagne.id_campagne, idChercheur=cid)
+            db.session.add(mobilisation)
+
+    # Tout est prêt, commit
+    try:
         db.session.commit()
-
-        # Ajout des chercheurs sélectionnés
-        #for chercheur_id in chercheurs_a_ajouter_ids:
-        #    mobilisation = Mobiliser(id_campagne=nouvelle_campagne.id_campagne, idChercheur=int(chercheur_id))
-        #    db.session.add(mobilisation)
-
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par l'utilisateur {current_user.identifiant}.")
         flash("Campagne créée avec succès !", "success")
         return redirect(url_for('home_chercheur'))
-    except Exception as e:
+    except OperationalError as e:
         db.session.rollback()
-        flash(f"Erreur lors de la création de la campagne : {str(e)}", "error")
+        if 'plateforme est déjà mobilisée' in str(e):
+            flash("Impossible de créer la campagne : la plateforme sélectionnée est déjà utilisée sur ces dates.", "error")
+        else:
+            flash(f"Une erreur de base de données est survenue : {e}", "error")
         return redirect(url_for('campagne'))
+
 
 @app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
 @login_required
