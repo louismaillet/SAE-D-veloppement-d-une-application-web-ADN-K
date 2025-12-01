@@ -7,34 +7,40 @@ h1 {
 .search-form {
     max-width: 800px;
     margin: 0 auto 3rem;
-    padding: 1.5rem;
+    padding: 0.5rem;
     background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 8px;
+    align-items: center;
 }
 
-.search-form input[type="text"] { /* obliger de mettre input[type="text"] sinon ca fonctionne pas mdr */
-    width: 100%;
-    padding: 0.8rem;
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.7rem 0.9rem;
     border: 1px solid #ddd;
-    border-radius: 5px;
-    margin-bottom: 1rem;
+    border-radius: 6px;
+    margin: 0;
     font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: #66afe9;
+    box-shadow: 0 0 0 4px rgba(102,175,233,0.08);
 }
 
 .search-form button {
-    width: 100%;
-    padding: 0.8rem;
+    padding: 0.68rem 1rem;
     background: #007bff;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 1rem;
-}
-
-.search-form button:hover {
-    background: #0056b3;
+    white-space: nowrap;
 }
 
 .campagnes-list {

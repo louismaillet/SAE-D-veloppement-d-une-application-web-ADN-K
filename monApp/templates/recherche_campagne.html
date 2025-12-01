@@ -1,5 +1,4 @@
-{% extends "base.html" %}
-{% block title %}Recherche Campagne{% endblock %}
+{% extends "base_technique.html" %}
 {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='recherche_campagne.css') }}">
 {% endblock %}
@@ -24,7 +23,7 @@
 <div class="campagnes-list">
     {% for campagne in lst_campagnes %}
     <div class="campagne-card">
-        <h2><a href="{{ url_for('detail_campagne', id_campagne=campagne.id_campagne) }}">{{ campagne.nom }}</a></h2>
+        <h2><a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}">{{ campagne.nom }}</a></h2>
         <h3>{{ campagne.lieu }}</h3>
         <p>Date : {{ campagne.date_debut }}</p>
         <p>Patron : {{ campagne.chercheur_patron.prenom }} {{ campagne.chercheur_patron.nom }}</p>
