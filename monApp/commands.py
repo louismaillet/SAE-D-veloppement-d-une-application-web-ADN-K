@@ -108,7 +108,7 @@ def loaddb(filename):
             nom=entry.get('nom'),
             cout_par_jour=entry.get('cout_journalier'),
             jour_avant_maintenance=entry.get('jour_avant_maintenance'),
-            nbPers=entry.get('capacite')
+            minNbPers=entry.get('minNbPers')
         )
         db.session.merge(obj)
     db.session.commit()

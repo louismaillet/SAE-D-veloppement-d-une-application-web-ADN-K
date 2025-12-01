@@ -158,9 +158,9 @@ def creer_campagne():
 
     # Vérification du nombre de chercheurs par rapport à la capacité de la plateforme
     chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
-    if plateforme_obj.nbPers and len(chercheurs_a_ajouter_ids) > plateforme_obj.nbPers:
+    if plateforme_obj.minNbPers and len(chercheurs_a_ajouter_ids) > plateforme_obj.minNbPers:
         db.session.rollback()
-        flash(f"Erreur : Le nombre de chercheurs ({len(chercheurs_a_ajouter_ids)}) dépasse la capacité de la plateforme '{plateforme_obj.nom}' ({plateforme_obj.nbPers}).", "error")
+        flash(f"Erreur : Le nombre de chercheurs ({len(chercheurs_a_ajouter_ids)}) dépasse la capacité de la plateforme '{plateforme_obj.nom}' ({plateforme_obj.minNbPers}).", "error")
         return redirect(url_for('campagne'))
 
 

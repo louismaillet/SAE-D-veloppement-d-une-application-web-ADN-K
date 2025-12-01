@@ -40,7 +40,7 @@ class Plateforme(db.Model):
 
     idPlate = db.Column(db.Integer, primary_key=True)
     nom = db.Column(db.String(50), unique=True)
-    nbPers = db.Column(db.Integer)
+    minNbPers = db.Column(db.Integer)
     cout_par_jour = db.Column(db.Numeric(15, 2))
     jour_avant_maintenance = db.Column(db.Integer)
 
