@@ -21,7 +21,6 @@
 
 .budget-content{ display:grid; gap:24px; }
 
-/* Form Section */
 .budget-form-section{ background:var(--bg-white); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); }
 .budget-form-section h2{ font-size:1.3rem; font-weight:700; color:var(--primary); margin-bottom:20px; }
 
@@ -40,7 +39,6 @@
 .alert-success{ background:#d4edda; color:#155724; border-left:4px solid var(--success); }
 .alert-danger{ background:#f8d7da; color:#721c24; border-left:4px solid var(--danger); }
 
-/* List Section */
 .budget-list-section{ background:var(--bg-white); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); }
 .list-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:16px; }
 .budget-list-section h2{ font-size:1.3rem; font-weight:700; color:var(--primary); margin:0; }
@@ -59,12 +57,10 @@
 .month-cell{ font-weight:600; }
 .amount-cell{ font-weight:700; color:var(--primary); }
 
-/* Progress Bar */
 .progress-bar{ position:relative; width:200px; height:24px; background:#e9ecef; border-radius:12px; overflow:hidden; }
 .progress-fill{ height:100%; background:linear-gradient(90deg, var(--success), #20c997); transition:width .3s; }
 .progress-text{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:.8rem; font-weight:600; color:#212529; }
 
-/* Badges */
 .badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:.75rem; font-weight:600; }
 .badge-success{ background:var(--success); color:#fff; }
 .badge-warning{ background:var(--warning); color:#212529; }
@@ -75,7 +71,6 @@
 
 .empty-state{ text-align:center; padding:40px; color:var(--text-muted); font-size:1.05rem; }
 
-/* Responsive */
 @media (max-width:768px){
   .budget-form .form-row{ grid-template-columns:1fr; }
   .progress-bar{ width:100%; }

@@ -1,11 +1,9 @@
-/* ====================
-   Variables & Reset
-   ==================== */
+
 :root {
     --bg-page: #f0f2f5;
     --bg-container: #ffffff;
-    --bg-card: #fdfdfd; /* Très léger gris pour les cartes internes */
-    --bg-card-alt: #f5f5f5; /* Pour les éléments "actifs" ou grisés */
+    --bg-card: #fdfdfd; 
+    --bg-card-alt: #f5f5f5; 
     --text-primary: #333333;
     --text-secondary: #757575;
     --border-color: #eeeeee;
@@ -52,9 +50,6 @@ button {
     background-color: transparent;
 }
 
-/* ====================
-   Layout principal
-   ==================== */
 .dashboard-container {
     max-width: 1600px;
     margin: 0 auto;
@@ -73,24 +68,22 @@ button {
 
 .main-content {
     display: grid;
-    grid-template-columns: 2fr 1.5fr 1fr; /* 3 colonnes de tailles différentes */
-    grid-template-rows: auto auto; /* 2 lignes */
+    grid-template-columns: 2fr 1.5fr 1fr; 
+    grid-template-rows: auto auto; 
     gap: 1.5rem;
     grid-template-areas:
         "site team aside"
-        "tools tools aside"; /* Les outils prennent 2 colonnes, l'aside reste */
+        "tools tools aside"; 
 }
 
-/* Fallback pour une meilleure répartition */
 @media (max-width: 1400px) {
     .main-content {
         grid-template-areas:
             "site team aside"
-            "tools tools tools"; /* Les outils prennent 3 colonnes en bas */
+            "tools tools tools"; 
     }
 }
 
-/* Responsive (simplifié) */
 @media (max-width: 1100px) {
     .main-content {
         grid-template-columns: 1fr 1fr;
@@ -116,11 +109,6 @@ button {
 }
 
 
-/* ====================
-   Composants
-   ==================== */
-
-/* Styles de carte générique */
 .card {
     background-color: var(--bg-card);
     border-radius: var(--border-radius-card);
@@ -129,7 +117,6 @@ button {
     border: 1px solid var(--border-color);
 }
 
-/* Boutons */
 .btn {
     padding: 0.6rem 1rem;
     border-radius: 10px;
@@ -156,7 +143,7 @@ button {
 }
 
 .icon-button {
-    font-size: 1.5rem; /* Ajustez si vous utilisez de vraies icônes */
+    font-size: 1.5rem;
     color: var(--text-secondary);
 }
 .avatar-small {
@@ -166,9 +153,6 @@ button {
     object-fit: cover;
 }
 
-/* ====================
-   Header
-   ==================== */
 .logo {
     display: flex;
     align-items: center;
@@ -203,7 +187,7 @@ button {
     color: var(--text-primary);
 }
 .main-nav a.active {
-    background-color: white; /* Comme sur la maquette */
+    background-color: white;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     font-weight: 600;
 }
@@ -220,11 +204,6 @@ button {
     object-fit: cover;
 }
 
-/* ====================
-   Contenu
-   ==================== */
-
-/* 1. Site Info */
 .site-info-card {
     grid-area: site;
     display: flex;
@@ -246,17 +225,15 @@ button {
 .location {
     color: var(--text-secondary);
     margin-bottom: 1rem;
-    /* TODO: Ajouter une icône de localisation en flex */
 }
 .supervisor {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
-    font-size: 0.9rem; /* Ajustement pour une meilleure lisibilité */
+    font-size: 0.9rem;
 }
 
-/* 2. Team Management */
 .team-management-card {
     grid-area: team;
     display: flex;
@@ -294,12 +271,11 @@ button {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 1rem; /* Ajuster */
+    font-size: 1rem; 
     display: grid;
     place-items: center;
 }
 
-/* 3. Sidebar */
 .sidebar {
     grid-area: aside;
     display: flex;
@@ -367,7 +343,6 @@ button {
     color: var(--text-secondary);
 }
 
-/* 4. Tool Grid */
 .tool-grid {
     grid-area: tools;
     display: grid;
@@ -407,9 +382,6 @@ button {
     border-radius: 4px;
 }
 
-/* ====================
-   Add Researcher Section
-   ==================== */
 .add-researcher-section {
     margin-top: 1.5rem;
     padding-top: 1.5rem;

@@ -1,9 +1,3 @@
-/* ==========================
-     style_base.css (navbar améliorée)
-     - modern, centered links, responsive
-     - works with `base_chercheur.html` markup
-     ========================== */
-
 :root{
     --bg-page: #f6f7fb;
     --nav-bg: #ffffff;
@@ -14,7 +8,6 @@
     --shadow: 0 6px 18px rgba(15,23,42,0.06);
 }
 
-/* page padding so content isn't hidden under fixed header */
 body{
     padding-top: 84px;
     background: var(--bg-page);
@@ -23,7 +16,6 @@ body{
     -webkit-font-smoothing:antialiased;
 }
 
-/* NAVBAR container */
 .navbar{
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -42,10 +34,8 @@ body{
 .nav-left a{ display:inline-flex; align-items:center; }
 .nav-logo{ height: 200px; width:auto; display:block; }
 
-/* center navigation (ul.nav-links > li > a) */
 nav{ flex:1; display:flex; justify-content:center; }
 .nav-links{ list-style:none; display:flex; gap:8px; align-items:center; margin:0; padding:0; }
-.nav-links li{ }
 .nav-links li a{
     display:inline-block;
     padding:10px 14px;
@@ -66,13 +56,11 @@ nav{ flex:1; display:flex; justify-content:center; }
     box-shadow: 0 6px 18px rgba(37,99,235,0.12);
 }
 
-/* right section: notifications + user */
 .nav-right{ display:flex; align-items:center; gap:14px; }
 .nav-right p{ margin:0; font-weight:600; color:var(--muted); }
 .notification-icon{ height:22px; opacity:.85; cursor:pointer; }
 .avatar{ height:40px; width:40px; border-radius:50%; object-fit:cover; border:2px solid rgba(15,23,42,0.06); }
 
-/* small screens: stack nav links into a compact row and reduce spacing */
 @media (max-width:880px){
     .nav-logo{ height:40px; }
     .nav-links{ gap:6px; }
@@ -86,5 +74,4 @@ nav{ flex:1; display:flex; justify-content:center; }
     .navbar{ padding:0 12px; }
 }
 
-/* utility */
 .sr-only{ position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
