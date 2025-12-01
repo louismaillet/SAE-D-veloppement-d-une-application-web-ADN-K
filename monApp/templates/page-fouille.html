@@ -1,38 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - {{ campagne.lieu if campagne else 'Campagne inconnue' }}</title>
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Page Fouille</title>{% endblock %}
+
+{% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='page-fouille.css') }}">
-    </head>
-<body>
+{% endblock %}
 
-    <div class="dashboard-container">
-        
-        <header class="main-header">
-            <div class="logo">
-                <img src="{{ url_for('static', filename='Images/logo_index.png') }}" alt="Logo Laboratoire de Paléontologie" class="logo-img">
-                <div class="logo-text">
-                    <strong>Laboratoire de Paléontologie</strong>
-                    <span>UNIVERSITÉ D'ORLÉANS</span>
-                </div>
-            </div>
-
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#" class="active">Accueil</a></li>
-                    <li><a href="#">Paramètres</a></li>
-                    <li><a href="#">Se déconnecter</a></li>
-                </ul>
-            </nav>
-
-            <div class="user-controls">
-                <button class="icon-button" aria-label="Notifications">🔔</button>
-                <img src="{{ url_for('static', filename='Images/avatar-user.jpg') }}" alt="Avatar utilisateur" class="user-avatar">
-            </div>
-        </header>
-
+{% block main %}
         <main class="main-content">
             {% if campagne %}
             <section class="card site-info-card">
@@ -61,7 +35,6 @@
                         </div>
                         <div class="user-actions">
                             <form action="{{ url_for('retirer_chercheur', id_campagne=campagne.id_campagne, id_chercheur=membre.idChercheur) }}" method="POST" style="display: inline;">
-                                <button class="icon-button role-icon" aria-label="Rôle" type="button">👤</button>
                                 <button type="submit" class="btn btn-delete">Supprimer</button>
                             </form>
                         </div>
@@ -131,5 +104,5 @@
         </main>
     </div>
 
-</body>
-</html>
+
+{% endblock %}
