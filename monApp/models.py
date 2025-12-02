@@ -3,7 +3,7 @@
 # apostrophes which are easier to keep with double-quoted literals).
 # pylint: disable=inconsistent-quotes
 from sqlalchemy import event, DDL
-from .app import db
+from .app import db, login_manager
 from flask_login import UserMixin
 
 
@@ -36,7 +36,9 @@ class Chercheur(db.Model, UserMixin):
         return f"<Chercheur {self.nom} {self.prenom} ({self.idChercheur})>"
 
 
+@login_manager.user_loader
 def load_user(identifiant):
+    """Retourne l'utilisateur correspondant à l'identifiant pour Flask-Login."""
     return Chercheur.query.filter_by(identifiant=identifiant).first()
 
 
