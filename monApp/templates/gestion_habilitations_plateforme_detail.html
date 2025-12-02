@@ -1,0 +1,258 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Habilitations - {{ plateforme.nom }}</title>{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='creation_plateforme.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <header class="page-header">
+        <h1>🎓 Habilitations Requises</h1>
+        <p class="subtitle">Plateforme : <strong>{{ plateforme.nom }}</strong></p>
+        <a href="{{ url_for('gestion_habilitations_plateforme') }}" class="btn-back">← Retour à la liste</a>
+    </header>
+
+    <section class="info-section">
+        <h2>📋 Informations</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Nom :</span>
+                <span class="info-value">{{ plateforme.nom }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Minimum personnes :</span>
+                <span class="info-value">{{ plateforme.minNbPers }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Coût par jour :</span>
+                <span class="info-value">{{ '%0.2f'|format(plateforme.cout_par_jour|float) }} €</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>➕ Ajouter une Habilitation</h2>
+        
+        {% if habilitations_disponibles %}
+        <div class="habilitations-grid">
+            {% for hab in habilitations_disponibles %}
+            <a href="{{ url_for('ajouter_habilitation_plateforme', id_plateforme=plateforme.idPlate, id_habilitation=hab.idH) }}" 
+               class="btn-add-hab">
+                ➕ {{ hab.types }}
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">Toutes les habilitations disponibles sont déjà requises.</p>
+        {% endif %}
+    </section>
+
+    <section class="liste-section">
+        <h2>📊 Habilitations Requises ({{ habilitations_requises|length }})</h2>
+        
+        {% if habilitations_requises %}
+        <div class="habilitations-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type d'Habilitation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hab in habilitations_requises %}
+                    <tr>
+                        <td>{{ hab.idH }}</td>
+                        <td><strong>{{ hab.types }}</strong></td>
+                        <td>
+                            <a href="{{ url_for('supprimer_habilitation_plateforme', id_plateforme=plateforme.idPlate, id_habilitation=hab.idH) }}" 
+                               class="btn-remove-table">
+                                🗑️ Retirer
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="no-data">Aucune habilitation requise pour cette plateforme.</p>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+.btn-back {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2d5016;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 2px solid #2d5016;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    background: #2d5016;
+    color: white;
+}
+
+.info-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+}
+
+.info-section h2 {
+    font-size: 1.3rem;
+    color: #2d5016;
+    margin-bottom: 16px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: #212529;
+}
+
+.form-group-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+.btn-add {
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-add:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.habilitations-table {
+    overflow-x: auto;
+}
+
+.habilitations-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.habilitations-table th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2d5016;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.habilitations-table td {
+    padding: 12px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.habilitations-table tr:hover {
+    background: #f8f9fa;
+}
+
+.btn-remove-table {
+    background: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-remove-table:hover {
+    background: #c82333;
+}
+
+.no-data {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 40px;
+}
+
+.btn-remove-table {
+    background: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-hab {
+    background: #28a745;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-add-hab:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.habilitations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+</style>
+{% endblock %}

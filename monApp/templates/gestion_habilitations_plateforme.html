@@ -1,0 +1,102 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Gestion des Habilitations - Plateformes</title>{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='creation_plateforme.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <header class="page-header">
+        <h1>🎓 Gestion des Habilitations</h1>
+        <p class="subtitle">Sélectionnez une plateforme pour gérer ses habilitations requises</p>
+    </header>
+
+    <section class="liste-section">
+        <h2>🏭 Sélectionner une Plateforme</h2>
+        
+        {% if plateformes %}
+        <div class="plateformes-grid">
+            {% for p in plateformes %}
+            <a href="{{ url_for('gestion_habilitations_plateforme_detail', id_plateforme=p.idPlate) }}" class="plateforme-card-link">
+                <div class="plateforme-card">
+                    <h3>{{ p.nom }}</h3>
+                    <div class="plateforme-info">
+                        <p><strong>👥 Min personnes:</strong> {{ p.minNbPers }}</p>
+                        <p><strong>💰 Coût/jour:</strong> {{ '%0.2f'|format(p.cout_par_jour|float) }} €</p>
+                        <p><strong>🎓 Habilitations:</strong> 
+                            {% if p.requerir %}
+                                <span class="badge-count">{{ p.requerir|length }}</span>
+                            {% else %}
+                                <span class="badge-none">Aucune</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="card-action">
+                        <span class="btn-link">Gérer les habilitations →</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">Aucune plateforme disponible.</p>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+.plateforme-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.plateforme-card {
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.plateforme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(45, 80, 22, 0.15);
+    border-color: #2d5016;
+}
+
+.card-action {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+}
+
+.btn-link {
+    color: #2d5016;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.badge-count {
+    display: inline-block;
+    background: #2d5016;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-none {
+    color: #6c757d;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.no-data {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 40px;
+}
+</style>
+{% endblock %}

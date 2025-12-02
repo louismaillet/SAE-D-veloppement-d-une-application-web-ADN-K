@@ -9,7 +9,7 @@ from flask import render_template, request, url_for, redirect, flash
 from .app import app, db
 from .models import Campagne, Chercheur, Mobiliser, Materiel, Utiliser, Habilitation, Posseder, Requerir, Plateforme, Appartenir, BudgetMensuel, Echantillon, Maintenance, Necessiter, Obtenir
 import logging as lg
-from .forms import ConnexionForm
+from .forms import ConnexionForm, CreationPlateformeForm
 from flask_login import login_user, logout_user, login_required, current_user
 from functools import wraps
 from collections import defaultdict
@@ -975,3 +975,98 @@ def planifier_maintenance(idPlate):
               "danger")
 
     return redirect(url_for('maintenance'))
+
+@app.route('/creation-plateforme/', methods=['GET', 'POST'])
+@technique_required
+def creation_plateforme():
+    form = CreationPlateformeForm()
+    
+    if form.validate_on_submit():
+        plateforme_existante = Plateforme.query.filter_by(nom=form.nom.data).first()
+        if plateforme_existante:
+            return render_template("creation_plateforme.html", form=form)
+        
+        nouvelle_plateforme = Plateforme(
+            nom=form.nom.data,
+            minNbPers=form.minNbPers.data,
+            cout_par_jour=form.cout_par_jour.data,
+            jour_avant_maintenance=100
+        )
+        
+        try:
+            db.session.add(nouvelle_plateforme)
+            db.session.commit()
+            return redirect(url_for('creation_plateforme'))
+        except Exception as e:
+            db.session.rollback()
+    
+    return render_template("creation_plateforme.html", form=form)
+
+
+@app.route('/gestion-habilitations-plateforme/', methods=['GET'])
+@technique_required
+def gestion_habilitations_plateforme():
+    plateformes = Plateforme.query.order_by(Plateforme.nom).all()
+    return render_template("gestion_habilitations_plateforme.html", plateformes=plateformes)
+
+
+@app.route('/gestion-habilitations-plateforme/<int:id_plateforme>/', methods=['GET'])
+@technique_required
+def gestion_habilitations_plateforme_detail(id_plateforme):
+    plateforme = Plateforme.query.get_or_404(id_plateforme)
+    
+    habilitations_requises = [req.habilitation for req in plateforme.requerir]
+    ids_requises = [hab.idH for hab in habilitations_requises]
+    
+    habilitations_disponibles = Habilitation.query.filter(
+        ~Habilitation.idH.in_(ids_requises) if ids_requises else True
+    ).order_by(Habilitation.types).all()
+    
+    return render_template(
+        "gestion_habilitations_plateforme_detail.html",
+        plateforme=plateforme,
+        habilitations_requises=habilitations_requises,
+        habilitations_disponibles=habilitations_disponibles
+    )
+
+
+@app.route('/ajouter-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
+@technique_required
+def ajouter_habilitation_plateforme(id_plateforme, id_habilitation):
+    plateforme = Plateforme.query.get_or_404(id_plateforme)
+    habilitation = Habilitation.query.get_or_404(id_habilitation)
+    
+    requerir_existant = Requerir.query.filter_by(
+        idH=id_habilitation,
+        idPlate=id_plateforme
+    ).first()
+    
+    if not requerir_existant:
+        try:
+            nouveau_requerir = Requerir(idH=id_habilitation, idPlate=id_plateforme)
+            db.session.add(nouveau_requerir)
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+    
+    return redirect(url_for('gestion_habilitations_plateforme_detail', id_plateforme=id_plateforme))
+
+
+@app.route('/supprimer-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
+@technique_required
+def supprimer_habilitation_plateforme(id_plateforme, id_habilitation):
+    plateforme = Plateforme.query.get_or_404(id_plateforme)
+    
+    try:
+        requerir = Requerir.query.filter_by(
+            idH=id_habilitation,
+            idPlate=id_plateforme
+        ).first()
+        
+        if requerir:
+            db.session.delete(requerir)
+            db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+    
+    return redirect(url_for('gestion_habilitations_plateforme_detail', id_plateforme=id_plateforme))

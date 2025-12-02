@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
-from wtforms.fields import StringField, HiddenField, SelectField, PasswordField
-from wtforms.validators import DataRequired
+from wtforms.fields import StringField, HiddenField, SelectField, PasswordField, IntegerField, DecimalField
+from wtforms.validators import DataRequired, NumberRange, Optional
 from monApp import db
 from monApp.models import Campagne, Chercheur
 from hashlib import sha256
@@ -39,3 +39,11 @@ class TeleversementForm(FlaskForm):
             (c.id_campagne, f"{c.nom} - {c.date_debut}")
             for c in Campagne.query.order_by(Campagne.date_debut.desc()).all()
         ]
+
+class CreationPlateformeForm(FlaskForm):
+    nom = StringField('Nom de la plateforme', validators=[DataRequired()])
+    minNbPers = IntegerField('Nombre minimum de personnes', 
+                            validators=[DataRequired(), NumberRange(min=1, message='Minimum 1 personne')])
+    cout_par_jour = DecimalField('Coût par jour (€)', 
+                                validators=[DataRequired(), NumberRange(min=0, message='Le coût doit être positif')],
+                                places=2)
