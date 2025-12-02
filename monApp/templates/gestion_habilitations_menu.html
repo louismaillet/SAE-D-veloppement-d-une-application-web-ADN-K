@@ -1,0 +1,79 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Gestion des Habilitations</title>{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='creation_plateforme.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <header class="page-header">
+        <h1>🎓 Gestion des Habilitations</h1>
+        <p class="subtitle">Choisissez le type de gestion</p>
+    </header>
+
+    <section class="menu-section">
+        <div class="menu-grid">
+            <a href="{{ url_for('gestion_habilitations_plateforme') }}" class="menu-card">
+                <div class="menu-icon">🏭</div>
+                <h2>Plateformes</h2>
+                <p>Gérer les habilitations requises pour les plateformes</p>
+            </a>
+
+            <a href="{{ url_for('gestion_habilitations') }}" class="menu-card">
+                <div class="menu-icon">👨‍🔬</div>
+                <h2>Chercheurs</h2>
+                <p>Gérer les habilitations des chercheurs</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<style>
+.menu-section {
+    margin-top: 40px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(45,80,22,0.15);
+    border-color: #2d5016;
+}
+
+.menu-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.menu-card h2 {
+    color: #2d5016;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+</style>
+{% endblock %}

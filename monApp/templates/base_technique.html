@@ -23,16 +23,17 @@
                         <a href="{{ url_for('home_technique') }}">Accueil</a>
                     </li>
                     <li >
-                        <a href="#">Planifier Maintenance</a>
+                        <a href="{{ url_for('maintenance') }}">Planifier Maintenance</a>
                     </li>
                     <li >
                         <a href="#">Gérer campagnes</a>
                     </li>
                     <li >
-                        <a href="{{ url_for('gestion_habilitations') }}">Gérer habilitations</a>
+                        <a href="{{ url_for('menu_gestion_habilitations') }}">Gérer habilitations</a>
                     </li>
                     <li >
                         <a href="{{ url_for('recherche_campagne') }}">Consulter campagnes</a>
+                    </li>
                     <li>
                         <a href="{{ url_for('logout') }}">Se déconnecter</a>
                     </li>

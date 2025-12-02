@@ -21,7 +21,7 @@
             </article>
 
             <article class="card">
-                <a class="card-link" href="#">
+                <a class="card-link" href="{{ url_for('recherche_campagne') }}">
                     <h3>ENREGISTRER CHANGEMENT ⚙️</h3>
                     <p>Lance le formulaire pour ajouter/modifier du matériel ou du personnel.</p>
                     <small class="small-muted">Objectif : Gérer le matériel (coût, habilitations, intervalle).</small>
@@ -30,7 +30,7 @@
             </article>
 
             <article class="card">
-                <a class="card-link" href="{{ url_for('gestion_habilitations') }}">
+                <a class="card-link" href="{{ url_for('menu_gestion_habilitations') }}">
                     <h3>GÉRER HABILITATIONS 👥</h3>
                     <p>Visualiser et mettre à jour les habilitations de sécurité du personnel.</p>
                     <small class="small-muted">Objectif : S'assurer du respect des règles d'utilisation.</small>
@@ -53,15 +53,6 @@
                     <p>Crée une nouvelle platforme.</p>
                     <small class="small-muted">Objectif : Créer une nouvelle plateforme de fouille pour les chercheurs.</small>
                     <div><span class="btn">Créer</span></div>
-                </a>
-            </article>
-
-            <article class="card">
-                <a class="card-link" href="{{ url_for('gestion_habilitations_plateforme') }}">
-                    <h3>GERER LES HABILITATION D'UNE PLATEFORME</h3>
-                    <p>Gérer les habilitations requises pour une plateforme spécifique.</p>
-                    <small class="small-muted">Objectif : Assurer la conformité des habilitations pour chaque plateforme.</small>
-                    <div><span class="btn">Gérer</span></div>
                 </a>
             </article>
         </section>

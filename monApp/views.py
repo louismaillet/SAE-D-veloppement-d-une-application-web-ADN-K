@@ -1009,6 +1009,11 @@ def gestion_habilitations_plateforme():
     plateformes = Plateforme.query.order_by(Plateforme.nom).all()
     return render_template("gestion_habilitations_plateforme.html", plateformes=plateformes)
 
+@app.route('/menu-gestion-habilitations/')
+@technique_required
+def menu_gestion_habilitations():
+    return render_template("gestion_habilitations_menu.html")
+
 
 @app.route('/gestion-habilitations-plateforme/<int:id_plateforme>/', methods=['GET'])
 @technique_required
