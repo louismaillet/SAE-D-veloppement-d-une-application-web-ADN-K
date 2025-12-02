@@ -11,16 +11,6 @@
 <div class="login-container">
     <div class="form-section">
         <h2>Créer un compte Chercheur</h2>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}" role="alert">
-                        {% if category == 'success' %}<i class="fas fa-check-circle"></i>{% endif %}
-                        <span>{{ message }}</span>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
  
         <form method="POST" action="{{ url_for('inscription') }}">
             <div class="login-form-group">

@@ -15,16 +15,6 @@
       <p class="subtitle">Importez vos fichiers de séquences ADN (format .adn)</p>
     </header>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category }}">
-            {{ message }}
-          </div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
-
     <div class="main-grid">
       <section class="upload-card">
         <h2>Nouveau téléversement</h2>

@@ -80,14 +80,6 @@
           <button type="submit" class="btn btn-primary">🌿 Construire l'Arbre</button>
         </div>
       </form>
-
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">{{ message }}</div>
-          {% endfor %}
-        {% endif %}
-      {% endwith %}
     </section>
 
     {% if arbre_resultat %}
