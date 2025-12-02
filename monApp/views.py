@@ -34,7 +34,7 @@ def admin_required(f):
         if not current_user.is_authenticated or current_user.role != 'admin':
             flash("Vous n'avez pas les droits pour accéder à cette page.",
                   "error")
-            return redirect(url_for('index'))
+            return redirect(url_for('connexion'))
         return f(*args, **kwargs)
 
     return decorated_function
@@ -47,7 +47,7 @@ def technique_required(f):
         if not current_user.is_authenticated or current_user.role != 'technique':
             flash("Vous n'avez pas les droits pour accéder à cette page.",
                   "error")
-            return redirect(url_for('index'))
+            return redirect(url_for('connexion'))
         return f(*args, **kwargs)
 
     return decorated_function
@@ -217,7 +217,7 @@ def page_fouille(id_campagne):
     campagne_info = Campagne.query.get(id_campagne)
 
     if not campagne_info:
-        return redirect(url_for('index'))
+        return redirect(url_for('home_chercheur'))
 
     equipe = Chercheur.query.join(Mobiliser).filter(
         Mobiliser.id_campagne == id_campagne).all()
