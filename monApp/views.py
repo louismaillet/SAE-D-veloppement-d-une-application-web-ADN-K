@@ -82,7 +82,7 @@ def connexion():
 def campagne(id_campagne=None):
 
     if id_campagne:
-        campagne_selectionnee = Campagne.query.get_or_404(id_campagne)
+        campagne_selectionnee = Campagne.query.get(id_campagne)
     else:
         campagne_selectionnee = Campagne(nom="Nouvelle Campagne")
 
@@ -143,7 +143,6 @@ def creer_campagne():
     plateforme_id = request.form.get('plateforme_id')
     if not plateforme_id:
         db.session.rollback()
-        flash("Aucune plateforme sélectionnée.", "error")
         return redirect(url_for('campagne'))
 
     try:
@@ -153,7 +152,6 @@ def creer_campagne():
 
     if not plateforme_obj:
         db.session.rollback()
-        flash("Plateforme introuvable.", "error")
         return redirect(url_for('campagne'))
 
     appartenance = Appartenir(id_campagne=campagne.id_campagne,
@@ -164,10 +162,6 @@ def creer_campagne():
     if plateforme_obj.minNbPers and len(
             chercheurs_a_ajouter_ids) > plateforme_obj.minNbPers:
         db.session.rollback()
-        flash(
-            f"Erreur : Le nombre de chercheurs ({len(chercheurs_a_ajouter_ids)}) "
-            f"dépasse la capacité de la plateforme '{plateforme_obj.nom}' "
-            f"({plateforme_obj.minNbPers}).", "error")
         return redirect(url_for('campagne'))
 
     for chercheur_id in chercheurs_a_ajouter_ids:
@@ -186,31 +180,21 @@ def creer_campagne():
         db.session.commit()
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par "
                    f"l'utilisateur {current_user.identifiant}.")
-        flash("Campagne créée avec succès !", "success")
         return redirect(url_for('home_chercheur'))
     except OperationalError as e:
         db.session.rollback()
-        if 'plateforme est déjà mobilisée' in str(e):
-            flash(
-                "Impossible de créer la campagne : " \
-                "la plateforme sélectionnée est déjà utilisée sur ces dates.",
-                "error")
-        else:
-            flash(f"Une erreur de base de données est survenue : {e}", "error")
         return redirect(url_for('campagne'))
 
 
 @app.route('/campagne/ajouter_chercheurs/<int:id_campagne>', methods=['POST'])
 @login_required
 def ajouter_chercheurs_campagne(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
+    campagne = Campagne.query.get(id_campagne)
     ids_chercheurs_a_ajouter_list = request.form.getlist(
         'chercheurs_a_ajouter')
     id_chercheur_unique = request.form.get('chercheur_id')
 
     if not ids_chercheurs_a_ajouter_list and not id_chercheur_unique:
-        flash("Veuillez sélectionner au moins un chercheur à ajouter.",
-              "warning")
         return redirect(url_for('campagne', id_campagne=id_campagne))
 
     try:
@@ -222,12 +206,8 @@ def ajouter_chercheurs_campagne(id_campagne):
                                          idChercheur=int(chercheur_id))
                 db.session.add(mobilisation)
         db.session.commit()
-        flash(
-            f"Chercheur(s) ajouté(s) avec succès à la campagne {campagne.nom}.",
-            "success")
     except Exception as e:
         db.session.rollback()
-        flash(f"Erreur lors de l'ajout des chercheurs : {e}", "danger")
 
     return redirect(url_for('campagne', id_campagne=id_campagne))
 
@@ -237,7 +217,6 @@ def page_fouille(id_campagne):
     campagne_info = Campagne.query.get(id_campagne)
 
     if not campagne_info:
-        flash(f"Campagne {id_campagne} non trouvée.", "error")
         return redirect(url_for('index'))
 
     equipe = Chercheur.query.join(Mobiliser).filter(
@@ -315,15 +294,12 @@ def retirer_chercheur(id_campagne, id_chercheur):
     if mobilisation:
         db.session.delete(mobilisation)
         db.session.commit()
-        flash("Chercheur retiré de la campagne.", "success")
-    else:
-        flash("Ce chercheur n'est pas mobilisé sur cette campagne.", "error")
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
 
 
 @app.route('/ajouter-materiel/<int:id_campagne>', methods=['GET', 'POST'])
 def ajouter_materiel(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
+    campagne = Campagne.query.get(id_campagne)
     materiels_utilises_ids = [
         u.idMat
         for u in Utiliser.query.filter_by(id_campagne=id_campagne).all()
@@ -333,14 +309,10 @@ def ajouter_materiel(id_campagne):
     if request.method == 'POST':
         id_mat = request.form.get('idMat')
         if id_mat:
-            if Utiliser.query.filter_by(id_campagne=id_campagne,
+            if not Utiliser.query.filter_by(id_campagne=id_campagne,
                                         idMat=id_mat).first():
-                flash("Ce matériel est déjà utilisé dans la campagne.",
-                      "error")
-            else:
                 db.session.add(Utiliser(id_campagne=id_campagne, idMat=id_mat))
                 db.session.commit()
-                flash("Matériel ajouté à la campagne.", "success")
         return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
     return render_template('ajouter_materiel.html',
                            campagne=campagne,
@@ -355,9 +327,6 @@ def retirer_materiel(id_campagne, id_materiel):
     if utilisation:
         db.session.delete(utilisation)
         db.session.commit()
-        flash("Matériel retiré de la campagne.", "success")
-    else:
-        flash("Ce matériel n'est pas associé à la campagne.", "error")
     return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
 
 
@@ -365,7 +334,6 @@ def retirer_materiel(id_campagne, id_materiel):
 @login_required
 def logout():
     logout_user()
-    flash("Vous avez été déconnecté.", "success")
     return redirect(url_for('connexion'))
 
 
@@ -381,19 +349,14 @@ def inscription():
 
         if not all(
             [nom, prenom, identifiant, mdp, confirmation_mdp, tarif_horaire]):
-            flash("Tous les champs sont obligatoires.", "error")
             return render_template("inscription.html")
 
         if mdp != confirmation_mdp:
-            flash("Les mots de passe ne correspondent pas.", "error")
             return render_template("inscription.html")
 
         chercheur_existant = Chercheur.query.filter_by(
             identifiant=identifiant).first()
         if chercheur_existant:
-            flash(
-                "Cet identifiant est déjà utilisé. Veuillez en choisir un autre.",
-                "error")
             return render_template("inscription.html")
 
         m = sha256()
@@ -409,15 +372,9 @@ def inscription():
                                    role='chercheur')
             db.session.add(new_client)
             db.session.commit()
-            flash(
-                "Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.",
-                "success")
             return redirect(url_for('connexion'))
         except Exception as e:
             db.session.rollback()
-            flash(
-                f"Une erreur est survenue lors de la création du compte : {e}",
-                "error")
             return render_template("inscription.html")
 
     return render_template("inscription.html")
@@ -456,23 +413,11 @@ def budget_mensuel():
 
         if budget_existant:
             if float(montant_budget) < budget_utilise:
-                flash(
-                    f"Erreur : Impossible de modifier le budget à {montant_budget}€."
-                    f"Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€."
-                    f"Vous devez définir un budget supérieur ou égal au budget utilisé.",
-                    "danger")
                 return redirect(url_for('budget_mensuel'))
 
             budget_existant.montant_budget = float(montant_budget)
-            flash(f"Budget pour {mois}/{annee} mis à jour avec succès !",
-                  "success")
         else:
             if float(montant_budget) < budget_utilise:
-                flash(
-                    f"Erreur : Impossible de créer un budget de {montant_budget}€."
-                    f"Le budget déjà utilisé pour ce mois est de {budget_utilise:.2f}€."
-                    f"Vous devez définir un budget supérieur ou égal au budget utilisé.",
-                    "danger")
                 return redirect(url_for('budget_mensuel'))
 
             nouveau_budget = BudgetMensuel(
@@ -480,7 +425,6 @@ def budget_mensuel():
                 annee=int(annee),
                 montant_budget=float(montant_budget))
             db.session.add(nouveau_budget)
-            flash(f"Budget pour {mois}/{annee} créé avec succès !", "success")
 
         db.session.commit()
         return redirect(url_for('budget_mensuel'))
@@ -537,7 +481,7 @@ def recherche_campagne():
 
 @app.route('/detail-campagne/<int:id_campagne>')
 def detail_campagne(id_campagne):
-    campagne = Campagne.query.get_or_404(id_campagne)
+    campagne = Campagne.query.get(id_campagne)
     return render_template('detail_campagne.html', campagne=campagne)
 
 
@@ -551,7 +495,6 @@ def televersement():
         filename = secure_filename(fichier.filename)
 
         if not filename.endswith('.adn'):
-            flash("Le fichier doit avoir l'extension .adn", "error")
             return redirect(url_for('televersement'))
 
         upload_folder = os.path.join(app.root_path, 'static', 'uploads')
@@ -570,8 +513,6 @@ def televersement():
         db.session.add(obtenir)
         db.session.commit()
 
-        flash(f"L'échantillon '{form.nom.data}' a été téléversé avec succès !",
-              "success")
         return redirect(url_for('televersement'))
 
     return render_template("televersement.html", form=form)
@@ -596,11 +537,9 @@ def gestion_habilitations():
     if request.method == 'POST':
         chercheur_id = request.form.get('chercheur_id')
         if not chercheur_id:
-            flash("Aucun chercheur sélectionné.", 'error')
             return redirect(url_for('gestion_habilitations'))
         chercheur = Chercheur.query.get(int(chercheur_id))
         if not chercheur:
-            flash("Chercheur introuvable.", 'error')
             return redirect(url_for('gestion_habilitations'))
         selected_h = request.form.getlist('habilitations')
         db.session.query(Posseder).filter_by(
@@ -613,9 +552,6 @@ def gestion_habilitations():
             newp = Posseder(idChercheur=chercheur.idChercheur, idH=h_id)
             db.session.add(newp)
         db.session.commit()
-        flash(
-            f"Habilitations mises à jour pour {chercheur.prenom} {chercheur.nom}.",
-            'success')
         return redirect(
             url_for('gestion_habilitations', id=chercheur.idChercheur))
     if selected_id:
@@ -735,16 +671,13 @@ def comparaison_adn():
         id_ech2 = request.form.get('echantillon2')
 
         if not id_ech1 or not id_ech2:
-            flash("Veuillez sélectionner deux échantillons.", "danger")
             return redirect(url_for('comparaison_adn'))
 
         if id_ech1 == id_ech2:
-            flash("Veuillez sélectionner deux échantillons différents.",
-                  "danger")
             return redirect(url_for('comparaison_adn'))
 
-        echantillon1 = Echantillon.query.get_or_404(int(id_ech1))
-        echantillon2 = Echantillon.query.get_or_404(int(id_ech2))
+        echantillon1 = Echantillon.query.get(int(id_ech1))
+        echantillon2 = Echantillon.query.get(int(id_ech2))
 
         try:
             upload_folder = os.path.join(app.root_path, 'static', 'uploads')
@@ -754,15 +687,9 @@ def comparaison_adn():
                                     echantillon2.nom_fichier_sequence)
 
             if not os.path.exists(fichier1):
-                flash(
-                    f"Fichier ADN introuvable pour l'échantillon {echantillon1.nom}",
-                    "danger")
                 return redirect(url_for('comparaison_adn'))
 
             if not os.path.exists(fichier2):
-                flash(
-                    f"Fichier ADN introuvable pour l'échantillon {echantillon2.nom}",
-                    "danger")
                 return redirect(url_for('comparaison_adn'))
 
             sequence1 = fichier_to_lst(fichier1)
@@ -801,7 +728,6 @@ def comparaison_adn():
             }
 
         except Exception as e:
-            flash(f"Erreur lors de la comparaison : {str(e)}", "danger")
             return redirect(url_for('comparaison_adn'))
 
     return render_template("comparaison_adn.html",
@@ -840,9 +766,6 @@ def ajoute_technique():
 
         except Exception:
             db.session.rollback()
-            flash(
-                f"Erreur lors de l'ajout du personnel technique.{ Exception }",
-                "danger")
 
     return render_template('ajoute_technique.html')
 
@@ -860,7 +783,6 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
     deja_mobilise = Mobiliser.query.filter_by(
         id_campagne=id_campagne, idChercheur=id_chercheur).first()
     if deja_mobilise:
-        flash("Ce chercheur est déjà mobilisé sur cette campagne.", "warning")
         return redirect(url_for('page_fouille', id_campagne=id_campagne))
     try:
         mobilisation = Mobiliser(id_campagne=id_campagne,
@@ -868,14 +790,9 @@ def ajouter_chercheur_fouille(id_campagne, id_chercheur):
         db.session.add(mobilisation)
         db.session.commit(
         )  #  Ici le Trigger SQL peut bloquer si le chercheur est occupé ailleurs
-        flash("Chercheur ajouté avec succès !", "success")
     except OperationalError as e:
         db.session.rollback()
-        if '1644' in str(e):
-            flash(
-                "Impossible : Ce chercheur est déjà occupé sur une autre campagne !",
-                "danger")
-        else:
+        if '1644' not in str(e):
             raise e
     return redirect(url_for('page_fouille', id_campagne=id_campagne))
 
@@ -892,9 +809,6 @@ def reconstruction_arbre():
         echantillons_selectionnes = [int(id) for id in ids_echantillons]
 
         if len(ids_echantillons) < 2:
-            flash(
-                "Veuillez sélectionner au moins deux échantillons pour construire un arbre.",
-                "danger")
             return render_template(
                 "reconstruction_arbre.html",
                 echantillons=echantillons,
@@ -912,9 +826,6 @@ def reconstruction_arbre():
                 filepath = os.path.join(upload_folder,
                                         ech.nom_fichier_sequence)
                 if not os.path.exists(filepath):
-                    flash(
-                        f"Fichier ADN introuvable pour l'échantillon '{ech.nom}'",
-                        "danger")
                     return redirect(url_for('reconstruction_arbre'))
 
                 sequence_lst = fichier_to_lst(filepath)
@@ -933,9 +844,6 @@ def reconstruction_arbre():
             arbre_resultat = repr(racine_arbre)
 
         except Exception as e:
-            flash(
-                f"Une erreur est survenue lors de la reconstruction de l'arbre : {str(e)}",
-                "danger")
             lg.error(f"Erreur reconstruction arbre: {e}")
 
     return render_template("reconstruction_arbre.html",
@@ -967,12 +875,9 @@ def planifier_maintenance(idPlate):
         db.session.add(assoc)
         db.session.commit()
 
-        flash("Maintenance planifiée avec succès.", "success")
     except Exception as e:
         db.session.rollback()
         lg.error(f"Erreur lors de la planification de la maintenance: {e}")
-        flash(f"Erreur lors de la planification de la maintenance : {e}",
-              "danger")
 
     return redirect(url_for('maintenance'))
 
@@ -1018,7 +923,7 @@ def menu_gestion_habilitations():
 @app.route('/gestion-habilitations-plateforme/<int:id_plateforme>/', methods=['GET'])
 @technique_required
 def gestion_habilitations_plateforme_detail(id_plateforme):
-    plateforme = Plateforme.query.get_or_404(id_plateforme)
+    plateforme = Plateforme.query.get(id_plateforme)
     
     habilitations_requises = [req.habilitation for req in plateforme.requerir]
     ids_requises = [hab.idH for hab in habilitations_requises]
@@ -1038,9 +943,6 @@ def gestion_habilitations_plateforme_detail(id_plateforme):
 @app.route('/ajouter-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
 @technique_required
 def ajouter_habilitation_plateforme(id_plateforme, id_habilitation):
-    plateforme = Plateforme.query.get_or_404(id_plateforme)
-    habilitation = Habilitation.query.get_or_404(id_habilitation)
-    
     requerir_existant = Requerir.query.filter_by(
         idH=id_habilitation,
         idPlate=id_plateforme
@@ -1060,8 +962,6 @@ def ajouter_habilitation_plateforme(id_plateforme, id_habilitation):
 @app.route('/supprimer-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
 @technique_required
 def supprimer_habilitation_plateforme(id_plateforme, id_habilitation):
-    plateforme = Plateforme.query.get_or_404(id_plateforme)
-    
     try:
         requerir = Requerir.query.filter_by(
             idH=id_habilitation,
