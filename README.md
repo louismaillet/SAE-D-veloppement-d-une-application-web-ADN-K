@@ -12,7 +12,9 @@ Bienvenue dans Le parc du Jurassique (en Sologne), une application web développ
 
 4. Lancement de l'application
 
-5. A propos
+5. Formatage du code 
+
+6. À propos
 
 ## 1. Prérequis
 - Python 3.10+ (ou 3.8+ compatible avec les dépendances)
@@ -71,6 +73,20 @@ flask run
 
 puis ouvrir [http://localhost:5000](http://localhost:5000)
 
-## 6. A propos de ce projet
+
+## 6. Formatage du code 
+Le code source de ce projet utilise `yapf` pour le formatage automatique.
+
+Pour l'analyse statique et la vérification de la qualité du code, nous utilisons pylint.
+vous pouvez exécuter pylint sur le répertoire `monApp` avec la commande suivante :
+
+```bash
+pylint --rcfile=./monApp/tests/pylintrc.google monApp/
+```
+
+et vous aurez un manifique 10/10 !!!
+
+
+## 7. À propos de ce projet
 
 Ce projet a été réalisé par Louis Maillet, Nathan Joubert, Antonin Lubin et Mehdi Akhenkham dans le cadre d'un projet en 2ème année de BUT Informatique à l'IUT d'Orléans.

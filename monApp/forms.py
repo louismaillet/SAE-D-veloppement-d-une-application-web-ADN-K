@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired
 from wtforms.fields import StringField, HiddenField, SelectField, PasswordField, IntegerField, DecimalField
-from wtforms.validators import DataRequired, NumberRange, Optional
+from wtforms.validators import DataRequired, NumberRange
 from monApp import db
 from monApp.models import Campagne, Chercheur
 from hashlib import sha256

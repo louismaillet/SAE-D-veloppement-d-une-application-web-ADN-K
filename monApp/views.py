@@ -181,7 +181,7 @@ def creer_campagne():
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par "
                    f"l'utilisateur {current_user.identifiant}.")
         return redirect(url_for('home_chercheur'))
-    except OperationalError as e:
+    except OperationalError:
         db.session.rollback()
         return redirect(url_for('campagne'))
 
@@ -206,7 +206,7 @@ def ajouter_chercheurs_campagne(id_campagne):
                                          idChercheur=int(chercheur_id))
                 db.session.add(mobilisation)
         db.session.commit()
-    except Exception as e:
+    except Exception:
         db.session.rollback()
 
     return redirect(url_for('campagne', id_campagne=id_campagne))
@@ -373,7 +373,7 @@ def inscription():
             db.session.add(new_client)
             db.session.commit()
             return redirect(url_for('connexion'))
-        except Exception as e:
+        except Exception:
             db.session.rollback()
             return render_template("inscription.html")
 
@@ -727,7 +727,7 @@ def comparaison_adn():
                 'methode': methode_calcul
             }
 
-        except Exception as e:
+        except Exception:
             return redirect(url_for('comparaison_adn'))
 
     return render_template("comparaison_adn.html",
@@ -843,7 +843,7 @@ def reconstruction_arbre():
             racine_arbre = reconstruire_arbre(sequences_adn, fonction_distance)
             arbre_resultat = repr(racine_arbre)
 
-        except Exception as e:
+        except Exception:
             lg.error(f"Erreur reconstruction arbre: {e}")
 
     return render_template("reconstruction_arbre.html",
@@ -875,7 +875,7 @@ def planifier_maintenance(idPlate):
         db.session.add(assoc)
         db.session.commit()
 
-    except Exception as e:
+    except Exception:
         db.session.rollback()
         lg.error(f"Erreur lors de la planification de la maintenance: {e}")
 
@@ -902,7 +902,7 @@ def creation_plateforme():
             db.session.add(nouvelle_plateforme)
             db.session.commit()
             return redirect(url_for('creation_plateforme'))
-        except Exception as e:
+        except Exception:
             db.session.rollback()
 
     return render_template("creation_plateforme.html", form=form)
@@ -955,7 +955,7 @@ def ajouter_habilitation_plateforme(id_plateforme, id_habilitation):
                                         idPlate=id_plateforme)
             db.session.add(nouveau_requerir)
             db.session.commit()
-        except Exception as e:
+        except Exception:
             db.session.rollback()
 
     return redirect(
@@ -975,7 +975,7 @@ def supprimer_habilitation_plateforme(id_plateforme, id_habilitation):
         if requerir:
             db.session.delete(requerir)
             db.session.commit()
-    except Exception as e:
+    except Exception:
         db.session.rollback()
 
     return redirect(
