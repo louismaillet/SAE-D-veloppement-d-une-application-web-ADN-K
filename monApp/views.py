@@ -310,7 +310,7 @@ def ajouter_materiel(id_campagne):
         id_mat = request.form.get('idMat')
         if id_mat:
             if not Utiliser.query.filter_by(id_campagne=id_campagne,
-                                        idMat=id_mat).first():
+                                            idMat=id_mat).first():
                 db.session.add(Utiliser(id_campagne=id_campagne, idMat=id_mat))
                 db.session.commit()
         return redirect(url_for('ajouter_materiel', id_campagne=id_campagne))
@@ -881,30 +881,30 @@ def planifier_maintenance(idPlate):
 
     return redirect(url_for('maintenance'))
 
+
 @app.route('/creation-plateforme/', methods=['GET', 'POST'])
 @technique_required
 def creation_plateforme():
     form = CreationPlateformeForm()
-    
+
     if form.validate_on_submit():
-        plateforme_existante = Plateforme.query.filter_by(nom=form.nom.data).first()
+        plateforme_existante = Plateforme.query.filter_by(
+            nom=form.nom.data).first()
         if plateforme_existante:
             return render_template("creation_plateforme.html", form=form)
-        
-        nouvelle_plateforme = Plateforme(
-            nom=form.nom.data,
-            minNbPers=form.minNbPers.data,
-            cout_par_jour=form.cout_par_jour.data,
-            jour_avant_maintenance=100
-        )
-        
+
+        nouvelle_plateforme = Plateforme(nom=form.nom.data,
+                                         minNbPers=form.minNbPers.data,
+                                         cout_par_jour=form.cout_par_jour.data,
+                                         jour_avant_maintenance=100)
+
         try:
             db.session.add(nouvelle_plateforme)
             db.session.commit()
             return redirect(url_for('creation_plateforme'))
         except Exception as e:
             db.session.rollback()
-    
+
     return render_template("creation_plateforme.html", form=form)
 
 
@@ -912,7 +912,9 @@ def creation_plateforme():
 @technique_required
 def gestion_habilitations_plateforme():
     plateformes = Plateforme.query.order_by(Plateforme.nom).all()
-    return render_template("gestion_habilitations_plateforme.html", plateformes=plateformes)
+    return render_template("gestion_habilitations_plateforme.html",
+                           plateformes=plateformes)
+
 
 @app.route('/menu-gestion-habilitations/')
 @technique_required
@@ -920,58 +922,62 @@ def menu_gestion_habilitations():
     return render_template("gestion_habilitations_menu.html")
 
 
-@app.route('/gestion-habilitations-plateforme/<int:id_plateforme>/', methods=['GET'])
+@app.route('/gestion-habilitations-plateforme/<int:id_plateforme>/',
+           methods=['GET'])
 @technique_required
 def gestion_habilitations_plateforme_detail(id_plateforme):
     plateforme = Plateforme.query.get(id_plateforme)
-    
+
     habilitations_requises = [req.habilitation for req in plateforme.requerir]
     ids_requises = [hab.idH for hab in habilitations_requises]
-    
+
     habilitations_disponibles = Habilitation.query.filter(
         ~Habilitation.idH.in_(ids_requises) if ids_requises else True
     ).order_by(Habilitation.types).all()
-    
-    return render_template(
-        "gestion_habilitations_plateforme_detail.html",
-        plateforme=plateforme,
-        habilitations_requises=habilitations_requises,
-        habilitations_disponibles=habilitations_disponibles
-    )
+
+    return render_template("gestion_habilitations_plateforme_detail.html",
+                           plateforme=plateforme,
+                           habilitations_requises=habilitations_requises,
+                           habilitations_disponibles=habilitations_disponibles)
 
 
-@app.route('/ajouter-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
+@app.route(
+    '/ajouter-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/'
+)
 @technique_required
 def ajouter_habilitation_plateforme(id_plateforme, id_habilitation):
     requerir_existant = Requerir.query.filter_by(
-        idH=id_habilitation,
-        idPlate=id_plateforme
-    ).first()
-    
+        idH=id_habilitation, idPlate=id_plateforme).first()
+
     if not requerir_existant:
         try:
-            nouveau_requerir = Requerir(idH=id_habilitation, idPlate=id_plateforme)
+            nouveau_requerir = Requerir(idH=id_habilitation,
+                                        idPlate=id_plateforme)
             db.session.add(nouveau_requerir)
             db.session.commit()
         except Exception as e:
             db.session.rollback()
-    
-    return redirect(url_for('gestion_habilitations_plateforme_detail', id_plateforme=id_plateforme))
+
+    return redirect(
+        url_for('gestion_habilitations_plateforme_detail',
+                id_plateforme=id_plateforme))
 
 
-@app.route('/supprimer-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/')
+@app.route(
+    '/supprimer-habilitation-plateforme/<int:id_plateforme>/<int:id_habilitation>/'
+)
 @technique_required
 def supprimer_habilitation_plateforme(id_plateforme, id_habilitation):
     try:
-        requerir = Requerir.query.filter_by(
-            idH=id_habilitation,
-            idPlate=id_plateforme
-        ).first()
-        
+        requerir = Requerir.query.filter_by(idH=id_habilitation,
+                                            idPlate=id_plateforme).first()
+
         if requerir:
             db.session.delete(requerir)
             db.session.commit()
     except Exception as e:
         db.session.rollback()
-    
-    return redirect(url_for('gestion_habilitations_plateforme_detail', id_plateforme=id_plateforme))
+
+    return redirect(
+        url_for('gestion_habilitations_plateforme_detail',
+                id_plateforme=id_plateforme))

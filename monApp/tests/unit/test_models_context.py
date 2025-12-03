@@ -14,7 +14,7 @@ def test_chercheur_is_admin(testapp):
     with testapp.app_context():
         admin = db.session.get(Chercheur, 99)
         assert admin.is_admin() is True
-        
+
         chercheur = db.session.get(Chercheur, 1)
         assert chercheur.is_admin() is False
 
@@ -54,7 +54,8 @@ def test_habilitation_repr(testapp):
     """Test la représentation string d'une habilitation"""
     with testapp.app_context():
         habilitation = db.session.get(Habilitation, 1)
-        assert repr(habilitation) == "<Habilitation Manipulation génétique niveau 1 (1)>"
+        assert repr(habilitation
+                    ) == "<Habilitation Manipulation génétique niveau 1 (1)>"
         assert habilitation.types == 'Manipulation génétique niveau 1'
 
 
@@ -216,10 +217,10 @@ def test_chercheur_query_by_role(testapp):
     with testapp.app_context():
         chercheurs = Chercheur.query.filter_by(role='chercheur').all()
         assert len(chercheurs) == 2  # user1 et user2
-        
+
         techniques = Chercheur.query.filter_by(role='technique').all()
         assert len(techniques) == 1
-        
+
         admins = Chercheur.query.filter_by(role='admin').all()
         assert len(admins) == 1
 
@@ -230,7 +231,7 @@ def test_campagne_query_statut(testapp):
         validees = Campagne.query.filter_by(statut='Validee').all()
         assert len(validees) == 1
         assert validees[0].nom == 'Campagne Test 1'
-        
+
         en_attente = Campagne.query.filter_by(statut='En attente').all()
         assert len(en_attente) == 1
         assert en_attente[0].nom == 'Campagne Test 2'
