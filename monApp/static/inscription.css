@@ -164,12 +164,3 @@
     font-size: 0.875rem;
     color: #dc3545;
 }
-
-@media (max-width: 520px) {
-    .form-section {
-        padding: 2rem 1.5rem;
-    }
-    .form-section h2 {
-        font-size: 1.75rem;
-    }
-}

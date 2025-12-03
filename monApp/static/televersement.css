@@ -281,17 +281,3 @@
   font-weight: bold;
   margin-right: 0.5rem;
 }
-
-@media (max-width: 768px) {
-  .main-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .page-header h1 {
-    font-size: 2rem;
-  }
-  
-  .televersement-container {
-    padding: 1rem;
-  }
-}

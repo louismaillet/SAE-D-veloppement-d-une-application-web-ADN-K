@@ -20,15 +20,6 @@
     border-radius: 12px;
 }
 
-@media (min-width: 992px) {
-    .dashboard-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .team-list-card {
-        grid-column: 1 / -1;
-    }
-}
-
 .card {
     background-color: var(--card-background-color);
     border-radius: 12px;

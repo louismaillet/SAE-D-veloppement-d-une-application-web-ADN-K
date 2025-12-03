@@ -76,8 +76,3 @@
 .small-muted{ color:var(--muted); }
 
 .alert-danger{ color:var(--danger); margin-top:0.5rem; }
-
-@media (max-width:900px){
-  .action-cards{ grid-template-columns:repeat(1,1fr); }
-  .panels{ grid-template-columns:1fr; }
-}
