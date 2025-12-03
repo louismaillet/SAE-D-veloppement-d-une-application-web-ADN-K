@@ -39,11 +39,3 @@
 .btn-planifier:hover {
 	background-color: #145fa8;
 }
-
-@media (max-width: 640px) {
-	.maintenance-table thead { display: none; }
-	.maintenance-table, .maintenance-table tbody, .maintenance-table tr, .maintenance-table td { display: block; width: 100%; }
-	.maintenance-table tr { margin-bottom: 12px; }
-	.maintenance-table td { text-align: right; padding-left: 50%; position: relative; }
-	.maintenance-table td::before { content: attr(data-label); position: absolute; left: 12px; width: calc(50% - 24px); text-align: left; font-weight: 600; }
-}
