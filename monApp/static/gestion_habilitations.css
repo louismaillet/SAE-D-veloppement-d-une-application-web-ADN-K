@@ -1,0 +1,81 @@
+.habilitation-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 32px 40px;
+}
+.habilitation-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #2c3e50;
+}
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.search-form button {
+    padding: 8px 18px;
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.search-results {
+    margin-bottom: 24px;
+}
+.search-results ul {
+    list-style: none;
+    padding: 0;
+}
+.search-results li {
+    margin-bottom: 8px;
+}
+.search-results a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 500;
+}
+.habilitation-form {
+    background: #f8f8f8;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.habilitations-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 18px;
+}
+.habilitation-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eaf6fb;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+.btn-update {
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-update:hover {
+    background: #219150;
+}

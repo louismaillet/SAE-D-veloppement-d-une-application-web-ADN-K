@@ -1,0 +1,42 @@
+{% block base %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% block title %}{% endblock %}
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_base.css') }}">
+        {% block styles %}{% endblock %}
+
+    </head>
+
+    <body>
+        <header class="navbar" role="banner">
+            <div class="nav-left">
+                <a href="{{ url_for('connexion') }}" title="Accueil">
+                    <img src="{{ url_for('static', filename='images/logo_index.png') }}" alt="Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('connexion') }}" class="nav-link {% if request.endpoint == 'connexion' %}active{% endif %}">Accueil</a></li>
+                    <li><a href="{{ url_for('campagne') }}" class="nav-link {% if request.endpoint == 'campagne' %}active{% endif %}">Campagnes</a></li>
+                    <li><a href="{{ url_for('parametres') }}" class="nav-link {% if request.endpoint == 'parametres' %}active{% endif %}">Paramètres</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-right">
+                <p>{{ current_user.nom }} {{ current_user.prenom }}</p>
+                <img src="{{ url_for('static', filename='images/avatar_placeholder.png') }}" alt="Avatar" class="avatar">
+                <a href="{{ url_for('logout') }}" class="nav-link">Se déconnecter</a>
+            </div>
+        </header>
+
+        <main role="main">
+            {% block main %}{% endblock %}
+        </main>
+    </body>
+</html>
+{% endblock %}

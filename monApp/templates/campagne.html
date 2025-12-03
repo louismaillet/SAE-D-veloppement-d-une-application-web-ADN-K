@@ -1,0 +1,111 @@
+{% extends "base_chercheur.html" %}
+
+{% block title %}<title>Gestion de Campagne</title>{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='campagne.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block main %}
+<form id="form-creer-campagne" class="dashboard-container" method="POST" action="{{ url_for('creer_campagne') }}" onsubmit="return confirm('Confirmez-vous cette action ?');">
+    <div class="card">
+        <h4><i class="fas fa-calendar-alt icon"></i> Planification</h4>
+        <div class="form-group">
+            <label for="nom_campagne">Nom de la campagne</label>
+            <input type="text" id="nom_campagne" name="nom_campagne" value="{{ campagne_selectionnee.nom if campagne_selectionnee.id_campagne else '' }}" placeholder="Ex: Fouilles de la Vallée Perdue" required>
+        </div>
+    </div>
+    <div class="card">
+        <div class="form-group">
+            <label for="start_date">Date de début</label>
+            <input type="date" id="start_date" name="start_date" value="{{ campagne_selectionnee.date_debut.isoformat() if campagne_selectionnee.date_debut else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label for="end_date">Date de fin</label>
+            <input type="date" id="end_date" name="end_date" value="{{ (campagne_selectionnee.date_debut + campagne_selectionnee.duree_jour|days) if campagne_selectionnee.date_debut and campagne_selectionnee.duree_jour else '' }}" required>
+        </div>
+    </div>
+
+    <div class="card">
+        <h4><i class="fas fa-map-marker-alt icon"></i> Plateforme</h4>
+        <div class="form-group">
+            <label for="plateforme_id">Choisir une plateforme</label>
+            <select id="plateforme_id" name="plateforme_id" required>
+                <option value="">-- Sélectionnez une plateforme --</option>
+                {% for p in toutes_les_plateformes %}
+                    <option value="{{ p.idPlate }}" data-habilitations-requises="{{ p.habilitations_requises_ids }}">{{ p.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="card team-list-card available">
+        <h4><i class="fas fa-users icon"></i> Équipe</h4>
+        <div class="team-selection-wrapper">
+            <div class="form-group researcher-search-group">
+                <label for="search-chercheur">Filtrer les chercheurs disponibles</label>
+                <input type="text" id="search-chercheur" class="researcher-search-input" placeholder="Rechercher par nom ou prénom...">
+            </div>
+            <div class="researcher-grid">
+                {% for chercheur in chercheurs_disponibles %}
+                <label class="researcher-card" data-habilitations="{{ chercheur.habilitations_ids }}">
+                    <input type="checkbox" name="chercheurs_a_ajouter" value="{{ chercheur.idChercheur }}" class="researcher-checkbox">
+                    <img src="{{ url_for('static', filename='images/person.jpeg') }}" alt="Photo de {{ chercheur.prenom }} {{ chercheur.nom }}" class="profile-photo">
+                    <span class="name">{{ chercheur.prenom }} {{ chercheur.nom }}</span>
+                    <div class="selection-indicator"><i class="fas fa-check"></i></div>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn-primary">Créer la campagne</button>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-chercheur');
+    const researcherCards = document.querySelectorAll('.researcher-card');
+    const plateformeSelect = document.getElementById('plateforme_id');
+
+    function filterResearchers() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedPlateforme = plateformeSelect.options[plateformeSelect.selectedIndex];
+        const requiredHabilitations = selectedPlateforme.dataset.habilitationsRequises ? selectedPlateforme.dataset.habilitationsRequises.split(',').filter(id => id) : [];
+
+        researcherCards.forEach(card => {
+            const name = card.querySelector('.name').textContent.toLowerCase();
+            const researcherHabilitations = card.dataset.habilitations ? card.dataset.habilitations.split(',') : [];
+
+            // Condition 1: Le nom du chercheur correspond à la recherche
+            const nameMatch = name.includes(searchTerm);
+
+            // Condition 2: Le chercheur a les habilitations requises
+            let habilitationMatch = false;
+            if (requiredHabilitations.length === 0) {
+                // Si aucune plateforme n'est sélectionnée, ou si la plateforme ne requiert aucune habilitation,
+                // tous les chercheurs sont considérés comme "compatibles" à ce stade.
+                habilitationMatch = true;
+            } else {
+                // Le chercheur doit avoir AU MOINS UNE des habilitations requises par la plateforme.
+                habilitationMatch = requiredHabilitations.some(reqId => researcherHabilitations.includes(reqId));
+            }
+
+            // La carte du chercheur n'est affichée que si les deux conditions sont vraies.
+            if (nameMatch && habilitationMatch) {
+                card.style.display = ''; // Affiche la carte
+            } else {
+                card.style.display = 'none'; // Masque la carte
+            }
+        });
+    }
+
+    // Appliquer le filtre dès qu'on tape un nom ou qu'on change de plateforme
+    searchInput.addEventListener('input', filterResearchers);
+    plateformeSelect.addEventListener('change', filterResearchers);
+
+    // Lancer un premier filtre au chargement de la page
+    filterResearchers();
+});
+</script>
+{% endblock %}

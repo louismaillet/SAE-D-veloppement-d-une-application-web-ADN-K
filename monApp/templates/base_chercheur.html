@@ -1,0 +1,59 @@
+{% block base_chercheur %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% block title %}{% endblock %}
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_base.css') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <style>
+            .nav-logo {
+                height: 200px; 
+            }
+
+    
+        </style>
+        {% block styles %}{{ super() }}{% endblock %}
+    </head>
+
+    <body>
+        <header class="navbar" role="banner">
+            <div class="nav-left">
+                <a href="{{ url_for('home_chercheur') }}" title="Accueil Chercheur">
+                    <img src="{{ url_for('static', filename='images/logo_index.png') }}" alt="Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="{{ url_for('home_chercheur') }}" class="nav-link {% if request.endpoint == 'home_chercheur' %}active{% endif %}">Accueil</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('campagne') }}" class="nav-link {% if request.endpoint == 'campagne' %}active{% endif %}">Campagnes de Fouilles</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('televersement') }}" class="nav-link {% if request.endpoint == 'televersement' %}active{% endif %}">Téléverser un échantillon</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('comparaison_adn') }}" class="nav-link {% if request.endpoint == 'comparaison_adn' %}active{% endif %}">Outils d'Analyse ADN</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('logout') }}" class="nav-link" title="Se déconnecter">Se déconnecter</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <div class="user-info">
+                    <span class="user-name">{{ current_user.prenom }} {{ current_user.nom }}</span>
+                    <i class="fa-solid fa-user-circle avatar-icon"></i>
+                </div>
+            </div>
+        </header>
+        <main role="main">
+            {% block main %} {% endblock %}
+        </main>
+    </body>
+</html>
+{% endblock %}

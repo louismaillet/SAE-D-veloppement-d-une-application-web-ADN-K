@@ -1,0 +1,108 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Page Fouille</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='page-fouille.css') }}">
+{% endblock %}
+
+{% block main %}
+        <main class="main-content">
+            {% if campagne %}
+            <section class="card site-info-card">
+                <img src="{{ url_for('static', filename='Images/fouille-test.jpg') }}" alt="Image du site de fouille" class="site-image">
+                <div class="site-details">
+                    <h2>{{ campagne.nom }}</h2>
+                    <p class="location">
+                        Début: {{ campagne.date_debut.strftime('%d/%m/%Y') }} | Statut: {{ campagne.statut }}
+                    </p>
+                    {% if campagne.chercheur_patron %}
+                    <div class="supervisor">
+                        <img src="{{ url_for('static', filename='Images/avatar.png') }}" alt="Avatar du superviseur" class="avatar-small">
+                        <span>Dr. {{ campagne.chercheur_patron.prenom }} {{ campagne.chercheur_patron.nom }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="card team-management-card">
+                <ul class="team-list">
+                    {% for membre in equipe %}
+                    <li class="team-member">
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename='Images/avatar.png') }}" alt="Avatar de {{ membre.prenom }}" class="avatar-small">
+                            <span>{{ membre.prenom }} {{ membre.nom }}</span>
+                        </div>
+                        <div class="user-actions">
+                            <form action="{{ url_for('retirer_chercheur', id_campagne=campagne.id_campagne, id_chercheur=membre.idChercheur) }}" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-delete">Supprimer</button>
+                            </form>
+                        </div>
+                    </li>
+                    {% else %}
+                    <li>Aucun chercheur mobilisé pour cette campagne.</li>
+                    {% endfor %}
+                </ul>
+                <a href="{{ url_for('select_chercheur', id_campagne=campagne.id_campagne) }}" class="btn btn-primary btn-full-width">Ajouter un chercheur</a>
+            </section>
+
+            <aside class="sidebar">
+                <div class="card notification-card">
+                    <div class="notification-header">
+                        <span>Budget Calculé: {{ "%.2f"|format(calculated_budget) }} €</span>
+                    </div>
+                </div>
+
+                <div class="card activity-feed-card">
+                    <ul class="activity-list">
+                        {% for echantillon in echantillons %}
+                            <li class="activity-item">
+                                <span class="activity-icon">🧬</span>
+                                <div class="activity-details">
+                                    <strong>{{ echantillon.fichier_sequence }}</strong>
+                                    {% for lien in echantillon.obtenir %}
+                                        <span class="meta">Chercheur: <strong>{{ lien.chercheur.prenom }} {{ lien.chercheur.nom }}</strong></span>
+                                    {% endfor %}
+                                </div>
+                            </li>
+                        {% else %}
+                            <li class="activity-item">
+                                <p>Aucun échantillon trouvé pour cette campagne.</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="card tool-grid">
+                <div style="margin-bottom: 16px;">
+                    <a href="{{ url_for('ajouter_materiel', id_campagne=campagne.id_campagne) }}" class="btn btn-primary">Ajouter du matériel</a>
+                </div>
+                {% for outil in outils %}
+                <div class="tool-card">
+                    <h3>{{ outil.nomMat }}</h3>
+                    {% if 'pelle' in outil.nomMat|lower %}
+                        <img src="{{ url_for('static', filename='Images/pelle.png') }}" alt="{{ outil.nom_materiel }}">
+                    {% elif 'burin' in outil.nomMat|lower %}
+                        <img src="{{ url_for('static', filename='Images/burin.png') }}" alt="{{ outil.nom_materiel }}">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='Images/seau.png') }}" alt="{{ outil.nom_materiel }}">
+                    {% endif %}
+                    <small>Durabilité: {{ outil.durabilite }} jours</small>
+                    <form action="{{ url_for('retirer_materiel', id_campagne=campagne.id_campagne, id_materiel=outil.idMat) }}" method="POST" style="margin-top: 8px;">
+                        <button type="submit" class="btn btn-delete">Retirer</button>
+                    </form>
+                </div>
+                {% else %}
+                <p>Aucun outil utilisé pour cette campagne.</p>
+                {% endfor %}
+            </section>
+            {% else %}
+            <p>Impossible de charger les informations pour cette campagne.</p>
+            {% endif %}
+
+        </main>
+    </div>
+
+
+{% endblock %}

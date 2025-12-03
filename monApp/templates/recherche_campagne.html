@@ -1,0 +1,36 @@
+{% extends "base_technique.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='recherche_campagne.css') }}">
+{% endblock %}
+{% block main %}
+
+<h1>Recherche Campagne</h1>
+<form action="{{ url_for('recherche_campagne') }}" method="GET" class="search-form">
+    <input type="text" name="rech" placeholder="Rechercher une campagne..." value="{{ request.args.get('rech', '') }}">
+    <div class="tri-options">
+        <label>
+            <input type="radio" name="tri" value="recent" onchange="this.form.submit()" {% if request.args.get('tri', 'recent') == 'recent' %}checked{% endif %}> <!-- https://stackoverflow.com/questions/7231157/how-to-submit-form-on-change-of-dropdown-list -->
+            Plus récent
+        </label>
+        <label>
+            <input type="radio" name="tri" value="ancien" onchange="this.form.submit()" {% if request.args.get('tri') == 'ancien' %}checked{% endif %}>
+            Plus ancien
+        </label>
+    </div>
+    <button type="submit">Rechercher</button>
+</form>
+
+<div class="campagnes-list">
+    {% for campagne in lst_campagnes %}
+    <div class="campagne-card">
+        <h2><a href="{{ url_for('page_fouille', id_campagne=campagne.id_campagne) }}">{{ campagne.nom }}</a></h2>
+        <h3>{{ campagne.lieu }}</h3>
+        <p>Date : {{ campagne.date_debut }}</p>
+        <p>Patron : {{ campagne.chercheur_patron.prenom }} {{ campagne.chercheur_patron.nom }}</p>
+        <p>Durée (jours) : {{ campagne.duree_jour }}</p>
+        <p>Budget : {{ campagne.budget if campagne.budget is not none else '0.00' }} €</p>
+        <p>Statut : {{ campagne.statut }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

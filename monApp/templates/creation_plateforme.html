@@ -1,0 +1,53 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Création de Plateforme</title>{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='creation_plateforme.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <header class="page-header">
+        <h1>🏭 Création de Plateforme</h1>
+        <p class="subtitle">Ajouter une nouvelle plateforme d'analyse</p>
+    </header>
+
+    <section class="form-section">
+        <h2>📋 Nouvelle Plateforme</h2>
+        <form method="POST" action="{{ url_for('creation_plateforme') }}" class="creation-form">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                <label for="nom" class="form-label">{{ form.nom.label.text }} *</label>
+                {{ form.nom(class="form-control", placeholder="Ex: Plateforme Séquençage ADN") }}
+                {% if form.nom.errors %}
+                    <div class="error-message">{{ form.nom.errors[0] }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="minNbPers" class="form-label">{{ form.minNbPers.label.text }} *</label>
+                    {{ form.minNbPers(class="form-control", placeholder="Ex: 3") }}
+                    {% if form.minNbPers.errors %}
+                        <div class="error-message">{{ form.minNbPers.errors[0] }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="cout_par_jour" class="form-label">{{ form.cout_par_jour.label.text }} *</label>
+                    {{ form.cout_par_jour(class="form-control", placeholder="Ex: 2500.00", step="0.01") }}
+                    {% if form.cout_par_jour.errors %}
+                        <div class="error-message">{{ form.cout_par_jour.errors[0] }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">✅ Créer la Plateforme</button>
+                <a href="{{ url_for('home_technique') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base_admin.html" %}
+
+{% block title %}<title>Home Admin</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_admin.css') }}">
+{% endblock %}
+
+{% block main %}
+<header style="text-align: center;">
+    <h1>Bienvenue, Administrateur</h1>
+    <p>Gérez les campagnes, le budget et le personnel technique depuis votre tableau de bord.</p>
+</header>
+<div class="home-admin-container">
+    <div class="home-admin-content">
+
+        <section class="action-cards">
+            <article class="card">
+                <a class="card-link" href="{{ url_for('campagne_validee') }}">
+                    <h3>CAMPAGNES À VALIDER</h3>
+                    <p>Accède à la liste des campagnes planifiées par les chercheurs en attente d'approbation finale.</p>
+                    <div><span class="btn" style="margin-top:0.75rem;">Voir</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('budget_mensuel') }}">
+                    <h3>FIXER LE BUDGET MENSUEL</h3>
+                    <p>Lance le formulaire pour définir la limite budgétaire pour le mois prochain.</p>
+                    <small class="small-muted">Objectif : Assurer la contrainte budgétaire.</small>
+                    <div><span class="btn" style="margin-top:0.75rem;">Fixer</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('ajoute_technique') }}">
+                    <h3>Ajouter un Personel technique</h3>
+                    <p>Vous pouvez ajouter un nouveau Personel technique à la base de données.</p>
+                    <div><span class="btn" style="margin-top:0.75rem;">Ajouter</span></div>
+                </a>
+            </article>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base_technique.html" %}
+
+{% block title %}<title>Home Technique</title>{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_technique.css') }}">
+{% endblock %}
+
+{% block main %}
+<div class="home-tech-container">
+    <div class="home-tech-content">
+
+        <section class="action-cards">
+            <article class="card">
+                <a class="card-link" href="{{ url_for('maintenance') }}">
+                    <h3>PLANIFIER MAINTENANCE 🛠️</h3>
+                    <p>Lance le formulaire pour prévoir une opération de maintenance sur une plate-forme.</p>
+                    <small class="small-muted">Objectif : Gérer l'intervalle de maintenance.</small>
+                    <div><span class="btn">Planifier</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('recherche_campagne') }}">
+                    <h3>GÉRER LES CAMPAGNES</h3>
+                    <p>Lance le formulaire pour ajouter/supprimer du matériel ou du personnel.</p>
+                    <div><span class="btn">Enregistrer</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('menu_gestion_habilitations') }}">
+                    <h3>GÉRER HABILITATIONS 👥</h3>
+                    <p>Visualiser et mettre à jour les habilitations de sécurité du personnel.</p>
+                    <small class="small-muted">Objectif : S'assurer du respect des règles d'utilisation.</small>
+                    <div><span class="btn">Gérer</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('inscription') }}">
+                    <h3>CRÉER COMPTE CHERCHEUR 🧑‍🔬</h3>
+                    <p>Crée un nouveau compte pour un chercheur.</p>
+                    <small class="small-muted">Objectif : Permettre aux nouveaux chercheurs d'accéder à la plateforme.</small>
+                    <div><span class="btn">Créer</span></div>
+                </a>
+            </article>
+
+            <article class="card">
+                <a class="card-link" href="{{ url_for('creation_plateforme') }}">
+                    <h3>CRÉER UNE PLATEFORME </h3>
+                    <p>Crée une nouvelle platforme.</p>
+                    <small class="small-muted">Objectif : Créer une nouvelle plateforme de fouille pour les chercheurs.</small>
+                    <div><span class="btn">Créer</span></div>
+                </a>
+            </article>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

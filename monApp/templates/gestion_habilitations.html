@@ -1,0 +1,42 @@
+{% extends 'base_technique.html' %}
+{% block main %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='gestion_habilitations.css') }}">
+{% endblock %}
+<div class="habilitation-container">
+    <h2>Gestion des habilitations des chercheurs</h2>
+    <form method="get" class="search-form">
+        <input type="text" name="q" placeholder="Rechercher un employé (nom, prénom, identifiant)" value="{{ q }}" />
+        <button type="submit">Rechercher</button>
+    </form>
+    {% if lst_chercheurs %}
+        <div class="search-results">
+            <h3>Résultats de la recherche :</h3>
+            <ul>
+            {% for c in lst_chercheurs %}
+                <li>
+                    <a href="{{ url_for('gestion_habilitations', id=c.idChercheur, q=q) }}">{{ c.prenom }} {{ c.nom }} ({{ c.identifiant }})</a>
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    {% if chercheur %}
+        <div class="habilitation-form">
+            <h3>Modifier les habilitations de {{ chercheur.prenom }} {{ chercheur.nom }}</h3>
+            <form method="post">
+                <input type="hidden" name="chercheur_id" value="{{ chercheur.idChercheur }}" />
+                <div class="habilitations-list">
+                {% for h in toutes_habilitations %}
+                    <label class="habilitation-item">
+                        <input type="checkbox" name="habilitations" value="{{ h.idH }}" {% if h.idH in habilitations_possedees_ids %}checked{% endif %} />
+                        {{ h.types }}
+                    </label>
+                {% endfor %}
+                </div>
+                <button type="submit" class="btn-update">Mettre à jour</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
