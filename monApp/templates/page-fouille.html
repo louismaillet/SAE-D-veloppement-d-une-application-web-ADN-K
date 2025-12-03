@@ -12,9 +12,9 @@
             <section class="card site-info-card">
                 <img src="{{ url_for('static', filename='Images/fouille-test.jpg') }}" alt="Image du site de fouille" class="site-image">
                 <div class="site-details">
-                    <h2>Site de fouille préhistorique<br><strong>Campagne à {{ campagne.lieu }}</strong></h2>
+                    <h2>{{ campagne.nom }}</h2>
                     <p class="location">
-                        Début: {{ campagne.date_debut.strftime('%d/%m/%Y') }} | Statut: {{ campagne.status_ }}
+                        Début: {{ campagne.date_debut.strftime('%d/%m/%Y') }} | Statut: {{ campagne.statut }}
                     </p>
                     {% if campagne.chercheur_patron %}
                     <div class="supervisor">

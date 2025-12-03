@@ -41,8 +41,8 @@ CHERCHEUR:
     nom: 'Dupont'
     prenom: 'Marie'
     tarif_horaire: 450.00
-    identifiant: 'user1'
-    mdp: 'pwd1'
+    identifiant: 'chercheur1'
+    mdp: 'chercheur1'
     role: 'chercheur'
   - id_chercheur: 2
     nom: 'Martin'
@@ -398,8 +398,8 @@ CHERCHEUR:
     nom: 'Maillet'
     prenom: 'Louis'
     tarif_horaire: 490.00
-    identifiant: 'louis'
-    mdp: 'louis'
+    identifiant: 'tech1'
+    mdp: 'tech1'
     role: 'technique'
 
 # Insertion des données dans la table PLATEFORME (20 insertions)
