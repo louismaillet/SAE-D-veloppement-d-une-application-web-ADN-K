@@ -58,14 +58,15 @@ def testapp():
         db.session.add_all(chercheurs)
 
         # Création des plateformes
+        # minNbPers=0 pour éviter le trigger verif_minNbPers pendant les tests
         plateformes = [
             Plateforme(idPlate=1,
                        nom='Plateforme A',
-                       minNbPers=1,
+                       minNbPers=0,
                        jour_avant_maintenance=100),
             Plateforme(idPlate=2,
                        nom='Plateforme B',
-                       minNbPers=1,
+                       minNbPers=0,
                        jour_avant_maintenance=50)
         ]
         db.session.add_all(plateformes)

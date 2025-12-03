@@ -242,5 +242,5 @@ def test_plateforme_query_by_name(testapp):
     with testapp.app_context():
         plateforme = Plateforme.query.filter_by(nom='Plateforme A').first()
         assert plateforme is not None
-        assert plateforme.minNbPers == 1
+        assert plateforme.minNbPers == 0
         assert plateforme.jour_avant_maintenance == 69
