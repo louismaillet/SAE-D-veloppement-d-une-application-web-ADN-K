@@ -24,7 +24,7 @@
               <option value="">-- Sélectionner --</option>
               {% for ech in echantillons %}
                 <option value="{{ ech.idE }}" {% if echantillon1 and echantillon1.idE == ech.idE %}selected{% endif %}>
-                  {{ ech.nom }} (Campagne: {{ ech.campagne.lieu if ech.campagne else 'N/A' }})
+                  {{ ech.nom }} (Campagne: {{ ech.campagne.nom if ech.campagne else 'N/A' }})
                 </option>
               {% endfor %}
             </select>
@@ -36,7 +36,7 @@
               <option value="">-- Sélectionner --</option>
               {% for ech in echantillons %}
                 <option value="{{ ech.idE }}" {% if echantillon2 and echantillon2.idE == ech.idE %}selected{% endif %}>
-                  {{ ech.nom }} (Campagne: {{ ech.campagne.lieu if ech.campagne else 'N/A' }})
+                  {{ ech.nom }} (Campagne: {{ ech.campagne.nom if ech.campagne else 'N/A' }})
                 </option>
               {% endfor %}
             </select>

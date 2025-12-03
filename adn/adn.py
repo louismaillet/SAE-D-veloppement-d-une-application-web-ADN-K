@@ -172,6 +172,9 @@ class EspeceHypothetique(Espece):
 def _format_espece(espece, prefix: str = "") -> list:
     if isinstance(espece, EspeceAveree):
         seq = "".join(espece.adn.sequence)
+        # Limiter l'affichage à 50 nucléotides
+        if len(seq) > 75:
+            seq = seq[:75] + "..."
         return [f"{prefix}{espece.nom} [{seq}]"]
     lines = [f"{prefix}Ancêtre"]
     for i, child in enumerate(espece.filles):
