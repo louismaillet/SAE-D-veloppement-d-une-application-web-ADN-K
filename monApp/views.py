@@ -160,7 +160,7 @@ def creer_campagne():
 
     chercheurs_a_ajouter_ids = request.form.getlist('chercheurs_a_ajouter')
     if plateforme_obj.minNbPers and len(
-            chercheurs_a_ajouter_ids) > plateforme_obj.minNbPers:
+            chercheurs_a_ajouter_ids) < plateforme_obj.minNbPers:
         db.session.rollback()
         return redirect(url_for('campagne'))
 
@@ -179,7 +179,7 @@ def creer_campagne():
     try:
         db.session.commit()
         lg.warning(f"Campagne '{nom_campagne}' créée avec succès par "
-                   f"l'utilisateur {current_user.identifiant}.")
+               f"l'utilisateur {current_user.identifiant}.")
         return redirect(url_for('home_chercheur'))
     except OperationalError:
         db.session.rollback()
@@ -338,6 +338,7 @@ def logout():
 
 
 @app.route('/inscription/', methods=['GET', 'POST'])
+@technique_required
 def inscription():
     if request.method == 'POST':
         nom = request.form.get('nom')
@@ -372,7 +373,7 @@ def inscription():
                                    role='chercheur')
             db.session.add(new_client)
             db.session.commit()
-            return redirect(url_for('connexion'))
+            return redirect(url_for('home_technique'))
         except Exception:
             db.session.rollback()
             return render_template("inscription.html")
@@ -901,7 +902,7 @@ def creation_plateforme():
         try:
             db.session.add(nouvelle_plateforme)
             db.session.commit()
-            return redirect(url_for('creation_plateforme'))
+            return redirect(url_for('home_technique'))
         except Exception:
             db.session.rollback()
 

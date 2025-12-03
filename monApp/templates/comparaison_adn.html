@@ -59,7 +59,7 @@
           <div class="echantillon-info">
             <p><strong>ID:</strong> {{ echantillon1.idE }}</p>
             <p><strong>Fichier:</strong> {{ echantillon1.nom_fichier_sequence }}</p>
-            <p><strong>Campagne:</strong> {{ echantillon1.campagne.lieu if echantillon1.campagne else 'N/A' }}</p>
+            <p><strong>Campagne:</strong> {{ echantillon1.campagne.nom if echantillon1.campagne else 'N/A' }}</p>
             <p><strong>Taille séquence:</strong> {{ resultat.taille1 }} nucléotides</p>
           </div>
           <div class="sequence-preview">
@@ -73,7 +73,7 @@
           <div class="echantillon-info">
             <p><strong>ID:</strong> {{ echantillon2.idE }}</p>
             <p><strong>Fichier:</strong> {{ echantillon2.nom_fichier_sequence }}</p>
-            <p><strong>Campagne:</strong> {{ echantillon2.campagne.lieu if echantillon2.campagne else 'N/A' }}</p>
+            <p><strong>Campagne:</strong> {{ echantillon2.campagne.nom if echantillon2.campagne else 'N/A' }}</p>
             <p><strong>Taille séquence:</strong> {{ resultat.taille2 }} nucléotides</p>
           </div>
           <div class="sequence-preview">

@@ -559,8 +559,10 @@ event.listen(Appartenir.__table__, 'after_create',
 trigger_verif_minNbPers_campagne_update = DDL('''
 CREATE TRIGGER verif_minNbPers_campagne_update BEFORE UPDATE ON CAMPAGNE FOR EACH ROW
 BEGIN
-    IF (SELECT COUNT(*) FROM APPARTENIR WHERE id_campagne = NEW.id_campagne) < (SELECT minNbPers FROM PLATEFORME WHERE idPlate = (SELECT idPlate FROM APPARTENIR WHERE id_campagne = NEW.id_campagne)) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Erreur : Le nombre de plateformes associées à la campagne ne respecte pas le minimum requis de personnel.';
+    IF (SELECT STATUT FROM CAMPAGNE WHERE id_campagne = NEW.id_campagne) = 'Validee' THEN
+        IF (SELECT COUNT(*) FROM MOBILISER WHERE id_campagne = NEW.id_campagne) < (SELECT minNbPers FROM PLATEFORME WHERE idPlate = (SELECT idPlate FROM APPARTENIR WHERE id_campagne = NEW.id_campagne)) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Erreur : Le nombre de plateformes associées à la campagne ne respecte pas le minimum requis de personnel.';
+        END IF;
     END IF;
 END ;''')
 
